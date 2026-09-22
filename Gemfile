@@ -71,5 +71,5 @@ gem "tailwindcss-rails", "~> 4.6"
 
 gem "phlex-rails", "~> 2.4"
 
-gem "rspec-rails", "~> 8.0", groups: [:development, :test]
-gem "factory_bot_rails", "~> 6.5", groups: [:development, :test]
+gem "rspec-rails", "~> 8.0", groups: [ :development, :test ]
+gem "factory_bot_rails", "~> 6.5", groups: [ :development, :test ]
