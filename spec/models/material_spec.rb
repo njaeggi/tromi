@@ -36,7 +36,7 @@ RSpec.describe Material, type: :model do
       expect(material_2.errors.full_messages).to eq [ "Sku has already been taken" ]
     end
 
-    it "is invalid without quantiry" do
+    it "is invalid without quantity" do
       material.quantity = nil
 
       expect(material).to be_invalid
