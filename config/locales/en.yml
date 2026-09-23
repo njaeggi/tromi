@@ -1,5 +1,10 @@
 en:
   hello: "Hello world"
+  header:
+    sign_out: "Sign out"
+  left_nav:
+    dashboard: "Dashboard"
+    materials: "Materials"
   sessions:
     new:
       email_placeholder: "Enter your email address"
