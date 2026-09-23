@@ -1,0 +1,14 @@
+module ViewContextHelper
+  def view_context
+    @view_context ||= begin
+      controller = ApplicationController.new
+      controller.set_request!(ActionDispatch::TestRequest.create)
+      controller.set_response!(ApplicationController.make_response!(controller.request))
+      controller.view_context
+    end
+  end
+end
+
+RSpec.configure do |config|
+  config.include ViewContextHelper, file_path: %r{spec/(components|views)/}
+end
