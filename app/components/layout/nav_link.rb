@@ -14,7 +14,7 @@ class Components::Layout::NavLink < Components::Base
 
   def view_template
     a(href: @href, class: link_classes) do
-      span(class: icon_classes) { render Components::Ui::Icon.new(@icon) }
+      span(class: icon_classes) { render PhlexIcons::Icon.new(@icon) }
       plain @title
     end
   end

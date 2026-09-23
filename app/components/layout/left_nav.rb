@@ -2,8 +2,8 @@
 
 class Components::Layout::LeftNav < Components::Base
   MENU_ITEMS = [
-    { i18n_key: :dashboard, path: :root_path, icon: :dashboard },
-    { i18n_key: :materials, path: :materials_path, icon: :materials }
+    { i18n_key: :dashboard, path: :root_path, icon: "layout-dashboard" },
+    { i18n_key: :materials, path: :materials_path, icon: "boxes" }
   ].freeze
 
   def view_template
