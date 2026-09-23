@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class Components::LeftNav < Components::Base
+class Components::Layout::LeftNav < Components::Base
   MENU_ITEMS = [
     { i18n_key: :dashboard, path: :root_path, icon: :dashboard },
     { i18n_key: :materials, path: :materials_path, icon: :materials }
@@ -21,7 +21,7 @@ class Components::LeftNav < Components::Base
   def nav_link_for(item)
     path = public_send(item[:path])
 
-    Components::NavLink.new(
+    Components::Layout::NavLink.new(
       title: t("left_nav.#{item[:i18n_key]}"),
       href: path,
       icon: item[:icon],

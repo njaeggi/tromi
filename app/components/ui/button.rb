@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class Components::Button < Components::Base
+class Components::Ui::Button < Components::Base
   BASE_CLASSES = "flex items-center gap-1.5 text-sm rounded-md px-2.5 py-1.5 border-0 cursor-pointer transition-colors bg-primary text-secondary hover:bg-primary/90"
 
   def initialize(title, url, **html_options)

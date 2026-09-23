@@ -20,10 +20,10 @@
   </head>
 
   <body class="bg-secondary text-primary">
-    <%= render Components::Header.new %>
+    <%= render Components::Layout::Header.new %>
 
     <div class="flex min-h-screen">
-      <%= render Components::LeftNav.new %>
+      <%= render Components::Layout::LeftNav.new %>
       <main class="flex-1 min-w-0 container mx-auto px-5 mt-8">
         <%= yield %>
       </main>

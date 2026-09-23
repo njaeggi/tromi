@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe Components::Header do
+RSpec.describe Components::Layout::Header do
   subject(:html) { described_class.new.render_in(view_context) }
 
   it "title links to the root page" do

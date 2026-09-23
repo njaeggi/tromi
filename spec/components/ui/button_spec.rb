@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe Components::Button do
+RSpec.describe Components::Ui::Button do
   subject(:html) { described_class.new("Some Button Text", "/foo").render_in(view_context) }
 
   it "renders a button_to form with the title" do

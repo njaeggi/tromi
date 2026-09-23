@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class Components::Icon < Components::Base
+class Components::Ui::Icon < Components::Base
   ICONS_PATH = Rails.root.join("app/assets/images/icons")
 
   def initialize(name)

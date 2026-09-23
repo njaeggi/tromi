@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe Components::Icon do
+RSpec.describe Components::Ui::Icon do
   it "renders SVG file" do
     html = described_class.new(:dashboard).call
 

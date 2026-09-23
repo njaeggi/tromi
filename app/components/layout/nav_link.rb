@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class Components::NavLink < Components::Base
+class Components::Layout::NavLink < Components::Base
   BASE_CLASSES = "flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm transition-colors"
   ACTIVE_CLASSES = "bg-primary/[0.07] text-primary font-medium"
   INACTIVE_CLASSES = "text-primary/70 hover:bg-primary/[0.04] hover:text-primary"
@@ -14,7 +14,7 @@ class Components::NavLink < Components::Base
 
   def view_template
     a(href: @href, class: link_classes) do
-      span(class: icon_classes) { render Components::Icon.new(@icon) }
+      span(class: icon_classes) { render Components::Ui::Icon.new(@icon) }
       plain @title
     end
   end

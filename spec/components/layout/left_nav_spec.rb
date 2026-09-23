@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe Components::LeftNav do
+RSpec.describe Components::Layout::LeftNav do
   subject(:html) { described_class.new.render_in(view_context) }
 
   it "renders link for each menu item" do
