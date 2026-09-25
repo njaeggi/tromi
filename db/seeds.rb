@@ -1,3 +1,3 @@
-User.find_or_create_by!(email_address: "test@tromi.local") do |user|
-  user.password = "password123"
+if Rails.env.development?
+  Dir[Rails.root.join("db/seeds/*.rb")].sort.each { |file| load file }
 end

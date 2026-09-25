@@ -10,7 +10,7 @@ RSpec.describe "Sessions", type: :request do
     end
   end
 
-  describe "POST" do
+  describe "POST#create" do
     it "signs in with valid credentials" do
       post session_path, params: { email_address: user.email_address, password: "password" }
 
@@ -26,7 +26,7 @@ RSpec.describe "Sessions", type: :request do
     end
   end
 
-  describe "DELETE" do
+  describe "DELETE#destroy" do
     it "signs out" do
       sign_in_as(user)
 

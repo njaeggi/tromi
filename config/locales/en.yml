@@ -1,10 +1,58 @@
 en:
-  hello: "Hello world"
-  header:
-    sign_out: "Sign out"
-  left_nav:
-    dashboard: "Dashboard"
-    materials: "Materials"
+  activerecord:
+    models:
+      material/fabric: "Fabric"
+      material/ribbon: "Ribbon"
+      material/thread: "Thread"
+      material/trim: "Trim"
+    attributes:
+      material:
+        name: "Name"
+        sku: "SKU"
+        quantity: "Quantity"
+        unit_cost: "Unit cost"
+        composition: "Composition"
+        weight: "Weight"
+        width: "Width"
+
+  number:
+    currency:
+      format:
+        unit: "CHF"
+        delimiter: "'"
+        separator: "."
+        precision: 2
+        format: "%u %n"
+
+  global:
+    new: "New"
+    save: Save
+
+  components:
+    ui:
+      crud_table:
+        actions: "Actions"
+        empty: "No entries found"
+
+  layout:
+    header:
+      sign_out: "Sign out"
+    left_nav:
+      dashboard: "Dashboard"
+      materials: "Materials"
+  views:
+    materials:
+      index:
+        title: "Materials"
+        table:
+          material: "Material / SKU"
+          quantity: "Quantity"
+          cost_per_unit: "Cost / Unit"
+          confirm_destroy: "Are you sure you want to delete this matrial?"
+      new:
+        title: "New material"
+      edit:
+        title: "Edit material"
   sessions:
     new:
       email_placeholder: "Enter your email address"
