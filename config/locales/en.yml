@@ -48,7 +48,7 @@ en:
           material: "Material / SKU"
           quantity: "Quantity"
           cost_per_unit: "Cost / Unit"
-          confirm_destroy: "Are you sure you want to delete this matrial?"
+          confirm_destroy: "Are you sure you want to delete this material?"
       new:
         title: "New material"
       edit:
