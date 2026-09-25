@@ -3,6 +3,7 @@
 class Components::Ui::DropdownButton < Components::Base
   MENU_CLASSES = "absolute right-0 z-10 mt-1 min-w-40 rounded-md border border-gray-200 bg-white py-1 shadow-md"
   ITEM_CLASSES = "block px-3 py-1.5 text-sm text-primary hover:bg-gray-50"
+  DATA_ACTIONS = "click@window->dropdown-close#closeOnOutsideClick keydown.esc@window->dropdown-close#close"
 
   def initialize(title:, icon: nil)
     @title = title
@@ -10,7 +11,7 @@ class Components::Ui::DropdownButton < Components::Base
   end
 
   def view_template(&)
-    details(class: "relative") do
+    details(class: "relative", data: { controller: "dropdown-close", action: DATA_ACTIONS }) do
       summary(class: Components::Ui::ActionButton::BASE_CLASSES) do
         render PhlexIcons::Icon.new(@icon, class: "size-4") if @icon
         plain @title
