@@ -1,10 +1,12 @@
+# frozen_string_literal: true
+
 class Material < ApplicationRecord
-  TYPES = %w[
-    Material::Fabric
-    Material::Ribbon
-    Material::Thread
-    Material::Trim
-].freeze
+  TYPES = [
+    "Material::Fabric",
+    "Material::Ribbon",
+    "Material::Thread",
+    "Material::Trim"
+  ].freeze
 
   validates :name, :sku, :type, presence: true
   validates :sku, uniqueness: true

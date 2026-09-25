@@ -9,7 +9,7 @@ class Components::Ui::DropdownButton < Components::Base
     @icon = icon
   end
 
-  def view_template(&block)
+  def view_template(&)
     details(class: "relative") do
       summary(class: Components::Ui::ActionButton::BASE_CLASSES) do
         render PhlexIcons::Icon.new(@icon, class: "size-4") if @icon

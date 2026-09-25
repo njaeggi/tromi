@@ -1,6 +1,8 @@
+# frozen_string_literal: true
+
 FactoryBot.define do
   factory :fabric, class: "Material::Fabric" do
-    sequence(:sku) { "FABRIC-#{_1}" }
+    sequence(:sku) { "FABRIC-#{it}" }
     quantity { 10 }
     unit_cost { 10.5 }
     name { "Black Washed Denim" }
@@ -10,7 +12,7 @@ FactoryBot.define do
   end
 
   factory :thread, class: "Material::Thread" do
-    sequence(:sku) { "THREAD-#{_1}" }
+    sequence(:sku) { "THREAD-#{it}" }
     quantity { 40 }
     unit_cost { 41.25 }
     name { "Silk Thread" }
@@ -19,7 +21,7 @@ FactoryBot.define do
   end
 
   factory :ribbon, class: "Material::Ribbon" do
-    sequence(:sku) { "RIBBON-#{_1}" }
+    sequence(:sku) { "RIBBON-#{it}" }
     quantity { 425 }
     unit_cost { 3.70 }
     name { "Cotton Twill Ribbon" }
@@ -28,7 +30,7 @@ FactoryBot.define do
   end
 
   factory :trim, class: "Material::Trim" do
-    sequence(:sku) { "TRIM-#{_1}" }
+    sequence(:sku) { "TRIM-#{it}" }
     quantity { 2310 }
     unit_cost { 0.3 }
     name { "Corozo Button" }

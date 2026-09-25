@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class MaterialsController < ApplicationController
   def index
     render Views::Materials::Index.new(materials:)
@@ -5,6 +7,10 @@ class MaterialsController < ApplicationController
 
   def new
     render Views::Materials::New.new(material:)
+  end
+
+  def edit
+    render Views::Materials::Edit.new(material:)
   end
 
   def create
@@ -15,10 +21,6 @@ class MaterialsController < ApplicationController
     else
       render Views::Materials::New.new(material:), status: :unprocessable_content
     end
-  end
-
-  def edit
-    render Views::Materials::Edit.new(material:)
   end
 
   def update
@@ -50,6 +52,6 @@ class MaterialsController < ApplicationController
     )
   end
 
-  def material = @material ||= params[:id] ? Material.find(params[:id]) : build_material
+  def material = @material ||= params[:id] ? Material.find(params.expect(:id)) : build_material
   def materials = @materials ||= Material.order(:name)
 end

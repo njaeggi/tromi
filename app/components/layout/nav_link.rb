@@ -26,6 +26,6 @@ class Components::Layout::NavLink < Components::Base
   end
 
   def icon_classes
-    "size-4 shrink-0 #{@active ? "text-primary" : "text-primary/50"}"
+    "size-4 shrink-0 #{@active ? 'text-primary' : 'text-primary/50'}"
   end
 end

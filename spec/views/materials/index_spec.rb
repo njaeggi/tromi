@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe Views::Materials::Index do
@@ -34,7 +36,8 @@ RSpec.describe Views::Materials::Index do
 
   it "renders destroy button in action cell" do
     expect(page).to have_selector(
-      "form[method=\"post\"][action=\"#{material_path(fabric)}\"] input[name=\"_method\"][value=\"delete\"]", visible: false
+      "form[method=\"post\"][action=\"#{material_path(fabric)}\"] input[name=\"_method\"][value=\"delete\"]",
+      visible: false
     )
   end
 end

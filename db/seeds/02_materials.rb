@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 Material::Fabric.create!(
   sku: "FABRIC-001",
   name: "Black Washed Denim",

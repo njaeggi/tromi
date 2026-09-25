@@ -10,24 +10,24 @@ class Components::Ui::CrudTable < Components::Base
     @action_header = action_header
   end
 
-  def view_template(&block)
+  def view_template(&)
     div(class: "w-full overflow-x-auto rounded-lg border border-gray-200 bg-white") do
       table(class: "w-full text-sm text-left") do
         render_head
-        render_body(&block)
+        render_body(&)
       end
     end
   end
 
-  def cell(**html_options, &block)
-    html_options[:class] = [ CELL_CLASSES, html_options[:class] ].compact.join(" ")
-    td(**html_options, &block)
+  def cell(**html_options, &)
+    html_options[:class] = [CELL_CLASSES, html_options[:class]].compact.join(" ")
+    td(**html_options, &)
   end
 
-  def actions_cell(**html_options, &block)
-    html_options[:class] = [ "whitespace-nowrap", html_options[:class] ].compact.join(" ")
+  def actions_cell(**html_options, &)
+    html_options[:class] = ["whitespace-nowrap", html_options[:class]].compact.join(" ")
     cell(**html_options) do
-      div(class: "flex items-center justify-end gap-2", &block)
+      div(class: "flex items-center justify-end gap-2", &)
     end
   end
 
@@ -41,7 +41,7 @@ class Components::Ui::CrudTable < Components::Base
         end
 
         if @action_header
-          th(class: [ HEADER_CELL_CLASSES, "text-right" ].join(" ")) do
+          th(class: [HEADER_CELL_CLASSES, "text-right"].join(" ")) do
             t("components.ui.crud_table.actions")
           end
         end
@@ -49,7 +49,7 @@ class Components::Ui::CrudTable < Components::Base
     end
   end
 
-  def render_body(&block)
+  def render_body(&)
     tbody(class: "divide-y divide-gray-200") do
       if @records.any?
         @records.each do |record|

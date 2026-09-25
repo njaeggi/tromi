@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module ViewContextHelper
   def view_context
     @view_context ||= begin

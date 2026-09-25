@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 class Views::Materials::Index < Views::Base
-  TABLE_HEADERS = %w[
-    views.materials.index.table.material
-    views.materials.index.table.quantity
-    views.materials.index.table.cost_per_unit
+  TABLE_HEADERS = [
+    "views.materials.index.table.material",
+    "views.materials.index.table.quantity",
+    "views.materials.index.table.cost_per_unit"
   ].freeze
 
   def initialize(materials:)
@@ -31,7 +31,8 @@ class Views::Materials::Index < Views::Base
   end
 
   def render_table
-    render Components::Ui::CrudTable.new(@materials, table_headers: TABLE_HEADERS, action_header: true) do |material, table|
+    render Components::Ui::CrudTable.new(@materials, table_headers: TABLE_HEADERS,
+                                                     action_header: true) do |material, table|
       table.cell do
         div(class: "font-medium") { material.name }
         div(class: "text-xs text-gray-500") { material.sku }

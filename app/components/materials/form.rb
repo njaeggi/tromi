@@ -3,39 +3,39 @@
 class Components::Materials::Form < Components::Base
   FIELDS = {
     "Material::Fabric" => [
-      [ :hidden_field, :type ],
-      [ :text_field, :name ],
-      [ :text_field, :sku ],
-      [ :text_field, :composition ],
-      [ :number_field, :quantity, { step: "0.05" } ],
-      [ :number_field, :unit_cost, { step: "0.05" } ],
-      [ :number_field, :width, { step: "1" } ],
-      [ :number_field, :weight ]
+      [:hidden_field, :type],
+      [:text_field, :name],
+      [:text_field, :sku],
+      [:text_field, :composition],
+      [:number_field, :quantity, { step: "0.05" }],
+      [:number_field, :unit_cost, { step: "0.05" }],
+      [:number_field, :width, { step: "1" }],
+      [:number_field, :weight]
     ],
     "Material::Ribbon" => [
-      [ :hidden_field, :type ],
-      [ :text_field, :name ],
-      [ :text_field, :sku ],
-      [ :text_field, :composition ],
-      [ :number_field, :quantity, { step: "0.05" } ],
-      [ :number_field, :unit_cost, { step: "0.05" } ],
-      [ :number_field, :width, { step: "1" } ]
+      [:hidden_field, :type],
+      [:text_field, :name],
+      [:text_field, :sku],
+      [:text_field, :composition],
+      [:number_field, :quantity, { step: "0.05" }],
+      [:number_field, :unit_cost, { step: "0.05" }],
+      [:number_field, :width, { step: "1" }]
     ],
     "Material::Thread" => [
-      [ :hidden_field, :type ],
-      [ :text_field, :name ],
-      [ :text_field, :sku ],
-      [ :text_field, :composition ],
-      [ :number_field, :quantity, { step: "0.05" } ],
-      [ :number_field, :unit_cost, { step: "0.05" } ],
-      [ :number_field, :weight ]
+      [:hidden_field, :type],
+      [:text_field, :name],
+      [:text_field, :sku],
+      [:text_field, :composition],
+      [:number_field, :quantity, { step: "0.05" }],
+      [:number_field, :unit_cost, { step: "0.05" }],
+      [:number_field, :weight]
     ],
     "Material::Trim" => [
-      [ :hidden_field, :type ],
-      [ :text_field, :name ],
-      [ :text_field, :sku ],
-      [ :number_field, :quantity, { step: "0.05" } ],
-      [ :number_field, :unit_cost, { step: "0.05" } ]
+      [:hidden_field, :type],
+      [:text_field, :name],
+      [:text_field, :sku],
+      [:number_field, :quantity, { step: "0.05" }],
+      [:number_field, :unit_cost, { step: "0.05" }]
     ]
   }.freeze
 

@@ -1,3 +1,3 @@
-if Rails.env.development?
-  Dir[Rails.root.join("db/seeds/*.rb")].sort.each { |file| load file }
-end
+# frozen_string_literal: true
+
+Rails.root.glob("db/seeds/*.rb").each { |file| load file } if Rails.env.development?

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe Components::Ui::CrudTable do
@@ -7,8 +9,8 @@ RSpec.describe Components::Ui::CrudTable do
   context "with records" do
     subject(:html) do
       described_class.new(
-        [ fabric, trim ],
-        table_headers: %w[views.materials.index.table.material]
+        [fabric, trim],
+        table_headers: ["views.materials.index.table.material"]
       ).render_in(view_context) do |record, table|
         table.cell { record.name }
       end
@@ -37,7 +39,7 @@ RSpec.describe Components::Ui::CrudTable do
     subject(:html) do
       described_class.new(
         [],
-        table_headers: %w[views.materials.index.table.material]
+        table_headers: ["views.materials.index.table.material"]
       ).render_in(view_context) do |record, table|
         table.cell { record.name }
       end
@@ -51,8 +53,8 @@ RSpec.describe Components::Ui::CrudTable do
   context "action header and cell" do
     subject(:html) do
       described_class.new(
-        [ fabric, trim ],
-        table_headers: %w[views.materials.index.table.material],
+        [fabric, trim],
+        table_headers: ["views.materials.index.table.material"],
         action_header: true
       ).render_in(view_context) do |record, table|
         table.cell { record.name }
