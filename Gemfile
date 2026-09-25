@@ -26,7 +26,7 @@ gem "thruster", require: false
 
 gem "image_processing", "~> 1.2"
 
-gem "json", "< 3"
+gem "json", "< 4"
 
 gem "phlex-icons-lucide", "~> 2.56"
 gem "phlex-rails", "~> 2.4"
