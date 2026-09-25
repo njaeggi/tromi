@@ -1,11 +1,80 @@
-inherit_gem:
-  rubocop-rails-omakase: rubocop.yml
+require:
+  - rubocop-rails
+  - rubocop-performance
 
 AllCops:
+  NewCops: enable
+  SuggestExtensions: false
   Exclude:
-    - "db/schema.rb"
-    - "bin/*"
-    - "node_modules/**/*"
+    - 'db/schema.rb'
+    - 'node_modules/**/*'
+    - 'vendor/**/*'
+    - 'bin/*'
+
+Layout/LineLength:
+  Max: 120
+  Exclude:
+    - 'config/initializers/*'
+
+Metrics/MethodLength:
+  Max: 20
+  CountComments: false
+  Exclude:
+    - 'db/migrate/*'
+    - 'app/components/**/*' 
+    - 'app/views/**/*'
+
+Metrics/BlockLength:
+  Max: 25
+  Exclude:
+    - 'config/routes.rb'
+    - 'config/environments/*'
+    - 'spec/**/*'
+    - 'app/components/**/*'
+    - 'db/*'
+
+Metrics/AbcSize:
+  Max: 25
+  Exclude:
+    - 'db/migrate/*'
+    - 'app/components/**/*'
+
+Metrics/ClassLength:
+  Max: 150
+  Exclude:
+    - 'spec/**/*'
+
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+
+Style/SymbolArray:
+  EnforcedStyle: brackets
+Style/WordArray:
+  EnforcedStyle: brackets
+
+Style/EndlessMethod:
+  EnforcedStyle: allow_single_line
 
 Style/Documentation:
   Enabled: false
+
+Style/ClassAndModuleChildren:
+  Enabled: false
+
+Style/OneClassPerFile:
+  Exclude:
+    - 'config/initializers/phlex.rb'
+
+Rails/SkipsModelValidations:
+  Enabled: true
+
+Rails/FindBy:
+  Enabled: true
+
+Rails/Output:
+  Enabled: true
+
+Lint/MissingSuper:
+  Exclude:
+    - 'app/components/**/*'
+    - 'app/views/**/*'
