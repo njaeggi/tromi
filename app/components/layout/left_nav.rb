@@ -22,7 +22,7 @@ class Components::Layout::LeftNav < Components::Base
     path = public_send(item[:path])
 
     Components::Layout::NavLink.new(
-      title: t("left_nav.#{item[:i18n_key]}"),
+      title: t("layout.left_nav.#{item[:i18n_key]}"),
       href: path,
       icon: item[:icon],
       active: current_page?(path)

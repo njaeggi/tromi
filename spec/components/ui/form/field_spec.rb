@@ -1,0 +1,50 @@
+require "rails_helper"
+
+RSpec.describe Components::Ui::Form::Field do
+  let(:material) { build(:fabric) }
+
+  let(:field_class) do
+    Class.new(described_class) do
+      def render_input
+        @form.text_field(@attribute, **@html_options, class: input_classes)
+      end
+    end
+  end
+
+  subject(:html) do
+    Components::Ui::BasicForm.new(model: material, path: materials_path, scope: "material") do |form|
+      form.field_for(field_class, :name, **field_options)
+    end.render_in(view_context)
+  end
+
+  let(:field_options) { {} }
+
+  context "valid" do
+    it "renders input with default label" do
+      expect(page).to have_field("Name", type: "text")
+    end
+
+    it "does not render error message" do
+      expect(page).to have_no_selector(".text-red-600")
+    end
+
+    context "with custom label" do
+      let(:field_options) { { label: "Custom Label" } }
+
+      it "renders custom label" do
+        expect(page).to have_selector("label", text: "Custom Label")
+      end
+    end
+  end
+
+  context "invalid" do
+    before do
+      material.name = ""
+      expect(material).not_to be_valid
+    end
+
+    it "renders input field with error" do
+      expect(page).to have_selector(".text-red-600", text: "can't be blank")
+    end
+  end
+end

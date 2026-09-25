@@ -1,5 +1,12 @@
 class Material < ApplicationRecord
+  TYPES = %w[
+    Material::Fabric
+    Material::Ribbon
+    Material::Thread
+    Material::Trim
+].freeze
+
   validates :name, :sku, :type, presence: true
   validates :sku, uniqueness: true
-  validates :quantity, numericality: { greater_than_or_equal_to: 0 }
+  validates :quantity, :unit_cost, numericality: { greater_than_or_equal_to: 0 }
 end

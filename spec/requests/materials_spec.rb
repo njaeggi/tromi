@@ -1,0 +1,89 @@
+require "rails_helper"
+
+RSpec.describe "Materials", type: :request do
+  let(:user) { create(:user) }
+  let(:fabric) { create(:fabric) }
+  let(:trim) { create(:trim) }
+
+  before do
+    sign_in_as(user)
+    fabric
+    trim
+  end
+
+  describe "GET#index" do
+    it "renders table" do
+      get materials_path
+
+      expect(response).to have_http_status(:success)
+      expect(response.body).to include("Black Washed Denim")
+    end
+  end
+
+  describe "GET#new" do
+    it "renders form for given type" do
+      get new_material_path(type: Material::Ribbon.sti_name)
+
+      expect(response).to have_http_status(:success)
+      expect(response.body).to include("name=\"material[type]\"")
+      expect(response.body).to include("value=\"#{Material::Ribbon.sti_name}\"")
+    end
+  end
+
+  describe "POST#create" do
+    it "creates material" do
+      expect do
+        post materials_path, params: {
+          material: { name: "Metal Button", sku: "TRIM-99", unit_cost: 0.5, type: "Material::Trim" }
+        }
+      end.to change(Material::Trim, :count).by(1)
+      expect(response).to redirect_to(materials_path)
+    end
+
+    it "renders form again when invalid" do
+      expect do
+        post materials_path, params: {
+          material: { name: "", sku: "", unit_cost: 1, type: "Material::Fabric" }
+        }
+      end.not_to change(Material::Trim, :count)
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.body).to include("New material")
+    end
+  end
+
+  describe "GET#edit" do
+    it "renders form with prefilled fields" do
+      get edit_material_path(fabric)
+
+      expect(response).to have_http_status(:success)
+      expect(response.body).to include(fabric.sku)
+    end
+  end
+
+  describe "PATCH#update" do
+    it "updates material" do
+      expect do
+        patch material_path(fabric), params: { material: { name: "Updated Denim" } }
+      end.to change { fabric.reload.name }.to "Updated Denim"
+
+      expect(response).to redirect_to(materials_path)
+    end
+
+    it "renders form again when invalid" do
+      patch material_path(fabric), params: { material: { name: "" } }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.body).to include("Edit material")
+    end
+  end
+
+  describe "DELETE#destroy" do
+    it "deletes material" do
+      expect do
+        delete material_path(trim)
+      end.to change(Material, :count).by(-1)
+      expect(response).to redirect_to(materials_path)
+    end
+  end
+end

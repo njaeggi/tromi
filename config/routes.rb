@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   resource :session
-  resources :materials, only: [ :index ]
+  resources :materials, except: :show
 
   get "up" => "rails/health#show", as: :rails_health_check
 

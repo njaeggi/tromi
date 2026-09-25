@@ -26,14 +26,14 @@ RSpec.describe Material, type: :model do
       material.sku = nil
 
       expect(material).to be_invalid
-      expect(material.errors.full_messages).to eq [ "Sku can't be blank" ]
+      expect(material.errors.full_messages).to eq [ "SKU can't be blank" ]
     end
 
     it "is invalid with duplicate sku" do
       material_2 = build(:trim, sku: material.sku)
 
       expect(material_2).to be_invalid
-      expect(material_2.errors.full_messages).to eq [ "Sku has already been taken" ]
+      expect(material_2.errors.full_messages).to eq [ "SKU has already been taken" ]
     end
 
     it "is invalid without quantity" do
@@ -48,6 +48,20 @@ RSpec.describe Material, type: :model do
 
       expect(material).to be_invalid
       expect(material.errors.full_messages).to eq [ "Quantity must be greater than or equal to 0" ]
+    end
+
+    it "is invalid without unit_cost" do
+      material.unit_cost = nil
+
+      expect(material).to be_invalid
+      expect(material.errors.full_messages).to eq [ "Unit cost is not a number" ]
+    end
+
+    it "is invalid with negative unit_cost" do
+      material.unit_cost = -1
+
+      expect(material).to be_invalid
+      expect(material.errors.full_messages).to eq [ "Unit cost must be greater than or equal to 0" ]
     end
   end
 end
