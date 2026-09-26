@@ -12,8 +12,8 @@ class Views::Materials::Index < Views::Base
   end
 
   def view_template
-    div(class: "mb-6 flex items-center justify-between") do
-      h1(class: "text-2xl font-semibold") { t(".title") }
+    div(class: "mb-6 flex items-end justify-between gap-4") do
+      h1(class: "text-2xl font-semibold tracking-tight") { t(".title") }
       render_new_material_button
     end
 
@@ -35,7 +35,7 @@ class Views::Materials::Index < Views::Base
                                                      action_header: true) do |material, table|
       table.cell do
         div(class: "font-medium") { material.name }
-        div(class: "text-xs text-gray-500") { material.sku }
+        div(class: "mt-0.5 font-mono text-xs text-muted") { material.sku }
       end
 
       table.cell do
@@ -57,7 +57,8 @@ class Views::Materials::Index < Views::Base
     render Components::Ui::ActionButton.new(
       edit_material_path(material),
       icon: "pencil",
-      method: :get
+      method: :get,
+      variant: :outline
     )
   end
 
@@ -66,6 +67,7 @@ class Views::Materials::Index < Views::Base
       material_path(material),
       icon: "trash-2",
       method: :delete,
+      variant: :outline,
       data: { turbo_confirm: t(".table.confirm_destroy") }
     )
   end

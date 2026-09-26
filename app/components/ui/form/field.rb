@@ -1,11 +1,16 @@
 # frozen_string_literal: true
 
 class Components::Ui::Form::Field < Components::Base
-  WRAPPER_CLASSES = "mb-4"
-  LABEL_CLASSES = "block text-sm font-medium text-gray-700 mb-1"
-  INPUT_CLASSES = "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary " \
-                  "focus:ring-primary"
-  ERROR_CLASSES = "mt-1 text-xs text-red-600"
+  WRAPPER_CLASSES = "flex flex-col gap-1.5"
+
+  LABEL_CLASSES = "text-sm font-medium text-primary"
+
+  INPUT_CLASSES = "block h-10 w-full rounded-lg border bg-surface px-3 text-sm text-primary shadow-xs " \
+                  "transition-all duration-150 placeholder:text-muted/70 focus:outline-none focus:ring-4"
+  VALID_INPUT_CLASSES = "border-border hover:border-primary/25 focus:border-secondary focus:ring-secondary/10"
+  INVALID_INPUT_CLASSES = "border-red-300 bg-red-50/40 focus:border-red-500 focus:ring-red-500/10"
+
+  ERROR_CLASSES = "flex items-center gap-1 text-xs font-medium text-red-600"
 
   def initialize(form:, attribute:, label: nil, **html_options)
     @form = form
@@ -43,10 +48,14 @@ class Components::Ui::Form::Field < Components::Base
   def render_errors
     return if errors.empty?
 
-    div(class: ERROR_CLASSES) { errors.join(", ") }
+    div(class: ERROR_CLASSES) do
+      span(class: "size-3.5 shrink-0") { render PhlexIcons::Icon.new("circle-alert") }
+      plain errors.join(", ")
+    end
   end
 
   def input_classes
-    [INPUT_CLASSES, @html_options[:class]].compact.join(" ")
+    validation_classes = errors.empty? ? VALID_INPUT_CLASSES : INVALID_INPUT_CLASSES
+    [INPUT_CLASSES, validation_classes, @html_options[:class]].compact.join(" ")
   end
 end

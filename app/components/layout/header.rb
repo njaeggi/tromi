@@ -2,16 +2,17 @@
 
 class Components::Layout::Header < Components::Base
   def view_template
-    header(class: "w-full bg-white border-b border-primary/10") do
-      div(class: "flex items-center justify-between h-14 pl-[22px] pr-5") do
+    header(class: "sticky top-0 z-30 w-full border-b border-border bg-surface/80 backdrop-blur-md") do
+      div(class: "flex h-14 items-center justify-between px-5") do
         a(href: root_path, class: "text-sm font-semibold tracking-tight text-primary") { "Tromi" }
 
         nav(class: "flex items-center gap-3") do
           render Components::Ui::ActionButton.new(
             session_path,
             title: t("layout.header.sign_out"),
+            icon: "log-out",
             method: :delete,
-            class: "-mr-2.5"
+            variant: :outline
           )
         end
       end

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Components::Ui::CrudTable < Components::Base
-  HEADER_CELL_CLASSES = "px-5 py-3 text-xs font-medium text-gray-500 uppercase tracking-wide"
+  HEADER_CELL_CLASSES = "px-5 py-3 text-[11px] font-semibold text-muted uppercase tracking-wider"
   CELL_CLASSES = "px-5 py-3.5 align-middle text-primary"
 
   def initialize(records, table_headers: [], action_header: false)
@@ -11,7 +11,7 @@ class Components::Ui::CrudTable < Components::Base
   end
 
   def view_template(&)
-    div(class: "w-full overflow-x-auto rounded-lg border border-gray-200 bg-white") do
+    div(class: "w-full overflow-x-auto rounded-2xl border border-border bg-surface shadow-sm") do
       table(class: "w-full text-sm text-left") do
         render_head
         render_body(&)
@@ -27,14 +27,14 @@ class Components::Ui::CrudTable < Components::Base
   def actions_cell(**html_options, &)
     html_options[:class] = ["whitespace-nowrap", html_options[:class]].compact.join(" ")
     cell(**html_options) do
-      div(class: "flex items-center justify-end gap-2", &)
+      div(class: "flex items-center justify-end gap-1", &)
     end
   end
 
   private
 
   def render_head
-    thead(class: "bg-gray-50") do
+    thead(class: "border-b border-border bg-background/60") do
       tr do
         @table_headers.each do |header|
           th(class: HEADER_CELL_CLASSES) { t(header) }
@@ -50,10 +50,10 @@ class Components::Ui::CrudTable < Components::Base
   end
 
   def render_body(&)
-    tbody(class: "divide-y divide-gray-200") do
+    tbody(class: "divide-y divide-border") do
       if @records.any?
         @records.each do |record|
-          tr(class: "hover:bg-gray-50") do
+          tr(class: "transition-colors hover:bg-background/60") do
             yield(record, self)
           end
         end
@@ -65,7 +65,12 @@ class Components::Ui::CrudTable < Components::Base
 
   def render_empty_row
     tr do
-      td(colspan: @table_headers.size, class: "py-12 text-center text-gray-500") { t(".empty") }
+      td(colspan: @table_headers.size, class: "px-5 py-16 text-center") do
+        div(class: "mx-auto mb-3 grid size-10 place-items-center rounded-full bg-background text-muted") do
+          span(class: "size-5") { render PhlexIcons::Icon.new("inbox") }
+        end
+        p(class: "text-sm text-muted") { t(".empty") }
+      end
     end
   end
 end

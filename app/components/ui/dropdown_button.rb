@@ -1,8 +1,18 @@
 # frozen_string_literal: true
 
 class Components::Ui::DropdownButton < Components::Base
-  MENU_CLASSES = "absolute right-0 z-10 mt-1 min-w-40 rounded-md border border-gray-200 bg-white py-1 shadow-md"
-  ITEM_CLASSES = "block px-3 py-1.5 text-sm text-primary hover:bg-gray-50"
+  SUMMARY_CLASSES = [
+    Components::Ui::ActionButton::BASE_CLASSES,
+    Components::Ui::ActionButton::VARIANTS[:primary],
+    "list-none"
+  ].join(" ").freeze
+
+  MENU_CLASSES = "absolute right-0 z-20 mt-2 min-w-44 origin-top-right rounded-xl border border-border " \
+                 "bg-surface p-1 shadow-lg shadow-primary/10"
+  ITEM_CLASSES = "flex items-center rounded-lg px-2.5 py-2 text-sm text-primary transition-colors " \
+                 "hover:bg-primary/[0.05]"
+
+  CHEVRON_CLASSES = "size-4 opacity-70 group-open:rotate-180"
   DATA_ACTIONS = "click@window->dropdown-close#closeOnOutsideClick keydown.esc@window->dropdown-close#close"
 
   def initialize(title:, icon: nil)
@@ -11,11 +21,11 @@ class Components::Ui::DropdownButton < Components::Base
   end
 
   def view_template(&)
-    details(class: "relative", data: { controller: "dropdown-close", action: DATA_ACTIONS }) do
-      summary(class: Components::Ui::ActionButton::BASE_CLASSES) do
+    details(class: "group relative", data: { controller: "dropdown-close", action: DATA_ACTIONS }) do
+      summary(class: SUMMARY_CLASSES) do
         render PhlexIcons::Icon.new(@icon, class: "size-4") if @icon
         plain @title
-        render PhlexIcons::Icon.new("chevron-down", class: "size-4")
+        render PhlexIcons::Icon.new("chevron-down", class: CHEVRON_CLASSES)
       end
 
       div(class: MENU_CLASSES) { yield(self) }

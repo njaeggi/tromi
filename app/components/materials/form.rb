@@ -46,15 +46,14 @@ class Components::Materials::Form < Components::Base
 
   def view_template
     render Components::Ui::BasicForm.new(model: @material, path: @path, scope: "material") do |form|
-      fields.each { |kind, attribute, html_options| form.public_send(kind, attribute, **(html_options || {})) }
+      form.fields do
+        FIELDS.fetch(@material.type).each { |kind, attribute, html_options| form.public_send(kind, attribute, **(html_options || {})) }
+      end
 
-      form.submit I18n.t("global.save")
+      form.actions do
+        form.submit I18n.t("global.save")
+        form.cancel I18n.t("global.cancel"), materials_path
+      end
     end
-  end
-
-  private
-
-  def fields
-    FIELDS.fetch(@material.type)
   end
 end

@@ -1,9 +1,11 @@
 # frozen_string_literal: true
 
 class Components::Layout::NavLink < Components::Base
-  BASE_CLASSES = "flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm transition-colors"
-  ACTIVE_CLASSES = "bg-primary/[0.07] text-primary font-medium"
-  INACTIVE_CLASSES = "text-primary/70 hover:bg-primary/[0.04] hover:text-primary"
+  LINK_CLASSES = "group flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-all duration-150"
+  ACTIVE_CLASSES = "bg-surface text-primary font-medium shadow-sm ring-1 ring-border"
+  INACTIVE_CLASSES = "text-muted hover:bg-primary/[0.04] hover:text-primary"
+
+  ICON_CLASSES = "size-4 shrink-0 transition-colors"
 
   def initialize(title:, href:, icon:, active: false)
     @title = title
@@ -22,10 +24,10 @@ class Components::Layout::NavLink < Components::Base
   private
 
   def link_classes
-    "#{BASE_CLASSES} #{@active ? ACTIVE_CLASSES : INACTIVE_CLASSES}"
+    "#{LINK_CLASSES} #{@active ? ACTIVE_CLASSES : INACTIVE_CLASSES}"
   end
 
   def icon_classes
-    "size-4 shrink-0 #{@active ? 'text-primary' : 'text-primary/50'}"
+    "#{ICON_CLASSES} #{@active ? 'text-secondary' : 'text-primary/40 group-hover:text-primary/70'}"
   end
 end

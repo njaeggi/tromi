@@ -13,7 +13,7 @@ RSpec.describe Components::Layout::NavLink do
     it "renders the link with the title and icon" do
       expect(html).to match(%r{<a href="/"[^>]*>.*<svg.*</a>}m)
       expect(html).to include "Dashboard"
-      expect(html).to include "bg-primary/[0.07]"
+      expect(html).to include "bg-surface"
     end
   end
 
@@ -21,7 +21,7 @@ RSpec.describe Components::Layout::NavLink do
     let(:active) { false }
 
     it "does not have active styling" do
-      expect(html).not_to include "bg-primary/[0.07]"
+      expect(html).not_to include "bg-surface"
     end
   end
 end

@@ -27,6 +27,7 @@ en:
   global:
     new: "New"
     save: Save
+    cancel: "Cancel"
 
   components:
     ui:

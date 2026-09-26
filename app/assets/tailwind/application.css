@@ -2,6 +2,12 @@
 
 @theme {
   --color-primary: #141416;
-  --color-secondary: #F4F4F6;
-  --color-tertiary: #6B1426;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #6b1426;
+  --color-secondary-foreground: #ffffff;
+
+  --color-background: #f4f4f6;
+  --color-surface: #ffffff;
+  --color-border: #e4e4e8;
+  --color-muted: #6b6b74;
 }

@@ -11,7 +11,7 @@ RSpec.describe Components::Layout::LeftNav do
   end
 
   it "marks link for current page as active" do
-    expect(page.find_link("Dashboard")[:class]).to include("bg-primary/[0.07]")
-    expect(page.find_link("Materials")[:class]).not_to include("bg-primary/[0.07]")
+    expect(page.find_link("Dashboard")[:class]).to include("bg-surface")
+    expect(page.find_link("Materials")[:class]).not_to include("bg-surface")
   end
 end
