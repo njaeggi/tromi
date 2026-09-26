@@ -20,15 +20,21 @@
   </head>
 
   <body class="bg-background text-primary">
-    <%= render Components::Layout::Header.new %>
+    <% if authenticated? %>
+      <%= render Components::Layout::Header.new %>
 
-    <div class="flex min-h-[calc(100vh-3.5rem)]">
-      <%= render Components::Layout::LeftNav.new %>
-      <main class="flex-1 min-w-0">
-        <div class="px-6 py-6">
-          <%= yield %>
-        </div>
+      <div class="flex min-h-[calc(100vh-3.5rem)]">
+        <%= render Components::Layout::LeftNav.new %>
+        <main class="flex-1 min-w-0">
+          <div class="px-6 py-6">
+            <%= yield %>
+          </div>
+        </main>
+      </div>
+    <% else %>
+      <main class="px-6">
+        <%= yield %>
       </main>
-    </div>
+    <% end %>
   </body>
 </html>

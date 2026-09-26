@@ -10,10 +10,10 @@ class Components::Ui::BasicForm < Components::Base
     Components::Ui::ActionButton::VARIANTS[:primary]
   ].join(" ").freeze
 
-  FIELDS_CLASSES = "flex flex-col gap-5 lg:max-w-1/2"
+  FIELDS_CLASSES = "flex flex-col gap-5"
   ACTIONS_CLASSES = "mt-6 flex items-center gap-2"
 
-  def initialize(model:, path:, **html_options)
+  def initialize(path:, model: false, **html_options)
     @model = model
     @path = path
     @html_options = html_options
@@ -46,6 +46,14 @@ class Components::Ui::BasicForm < Components::Base
     field_for(Components::Ui::Form::NumberField, attribute, **)
   end
 
+  def email_field(attribute, **)
+    field_for(Components::Ui::Form::EmailField, attribute, **)
+  end
+
+  def password_field(attribute, **)
+    field_for(Components::Ui::Form::PasswordField, attribute, **)
+  end
+
   def field_for(field_class, attribute, **)
     render field_class.new(form: @form, attribute:, **)
   end
@@ -54,7 +62,7 @@ class Components::Ui::BasicForm < Components::Base
     a(href:, class: CANCEL_CLASSES) { title }
   end
 
-  def submit(title)
-    button(type: "submit", class: SUBMIT_CLASSES) { title }
+  def submit(title, **html_options)
+    button(type: "submit", **html_options, class: [SUBMIT_CLASSES, html_options[:class]].compact.join(" ")) { title }
   end
 end

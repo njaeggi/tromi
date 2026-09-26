@@ -21,7 +21,7 @@ class Components::Ui::Form::Field < Components::Base
 
   def view_template
     div(class: WRAPPER_CLASSES) do
-      label(for: field_id, class: LABEL_CLASSES) { @label || default_label }
+      label(for: @form.field_id(@attribute), class: LABEL_CLASSES) { @label || default_label }
       render_input
       render_errors
     end
@@ -34,15 +34,11 @@ class Components::Ui::Form::Field < Components::Base
   end
 
   def default_label
-    @form.object.class.human_attribute_name(@attribute)
-  end
-
-  def field_id
-    "#{@form.object_name}_#{@attribute}"
+    @form.object ? @form.object.class.human_attribute_name(@attribute) : @attribute.to_s.humanize
   end
 
   def errors
-    @form.object.errors[@attribute]
+    @form.object ? @form.object.errors[@attribute] : []
   end
 
   def render_errors

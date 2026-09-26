@@ -6,7 +6,13 @@ class SessionsController < ApplicationController
     redirect_to new_session_path, alert: t("sessions.rate_limited")
   }
 
-  def new; end
+  def new
+    render Views::Sessions::New.new(
+      email_address: params[:email_address],
+      alert: flash[:alert],
+      notice: flash[:notice]
+    )
+  end
 
   def create
     if (user = User.authenticate_by(params.permit(:email_address, :password)))

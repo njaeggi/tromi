@@ -7,7 +7,7 @@ class Components::Ui::ActionButton < Components::Base
 
   VARIANTS = {
     primary: "bg-primary text-primary-foreground shadow-sm shadow-primary/20 hover:bg-primary/85",
-    outline: "bg-surface text-primary border border-border shadow-xs hover:bg-background hover:border-primary/20",
+    outline: "bg-surface text-primary border border-border shadow-xs hover:bg-background hover:border-primary/20"
   }.freeze
 
   def initialize(url, title: nil, icon: nil, variant: :primary, **html_options)

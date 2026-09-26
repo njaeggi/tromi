@@ -54,11 +54,13 @@ en:
         title: "New material"
       edit:
         title: "Edit material"
+    sessions:
+      new:
+        title: "Sign in"
+        email_label: "Email address"
+        password_label: "Password"
+        submit: "Sign in"
   sessions:
-    new:
-      email_placeholder: "Enter your email address"
-      password_placeholder: "Enter your password"
-      submit: "Sign in"
     create:
       invalid_credentials: "Try another email address or password."
     rate_limited: "Try again later."
