@@ -10,9 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_22_114053) do
+ActiveRecord::Schema[8.1].define(version: 2026_09_28_091231) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "material_quantity_logs", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "material_id", null: false
+    t.decimal "quantity", precision: 10, scale: 2, null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["material_id", "created_at"], name: "index_material_quantity_logs_on_material_id_and_created_at"
+    t.index ["user_id"], name: "index_material_quantity_logs_on_user_id"
+  end
 
   create_table "materials", force: :cascade do |t|
     t.string "composition"
@@ -46,5 +56,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_22_114053) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "material_quantity_logs", "materials"
+  add_foreign_key "material_quantity_logs", "users"
   add_foreign_key "sessions", "users"
 end

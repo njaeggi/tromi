@@ -8,4 +8,10 @@ RSpec.describe User, type: :model do
   it "downcases and strips the email address" do
     expect(user.email_address).to eq("downcased@example.com")
   end
+
+  it "does not allow to delete user with material quantity logs" do
+    create(:material_quantity_log, user:)
+
+    expect { user.destroy }.to raise_error(ActiveRecord::DeleteRestrictionError)
+  end
 end

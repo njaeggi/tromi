@@ -14,6 +14,14 @@ en:
         composition: "Composition"
         weight: "Weight"
         width: "Width"
+      material/quantity_log:
+        quantity: "Quantity"
+    errors:
+      models:
+        material/quantity_log:
+          attributes:
+            quantity:
+              not_enough_stock: "can't exceed the current stock level"
 
   number:
     currency:
@@ -54,12 +62,20 @@ en:
         title: "New material"
       edit:
         title: "Edit material"
+      cuts:
+        new:
+          quantity_label: "Quantity to cut"
+          submit: "Cut"
     sessions:
       new:
         title: "Sign in"
         email_label: "Email address"
         password_label: "Password"
         submit: "Sign in"
+  materials:
+    cuts:
+      create:
+        success: "Cut %{quantity} from stock."
   sessions:
     create:
       invalid_credentials: "Try another email address or password."

@@ -8,7 +8,19 @@ class Material < ApplicationRecord
     "Material::Trim"
   ].freeze
 
+  has_many :quantity_logs, class_name: "Material::QuantityLog", 
+                           inverse_of: :material, 
+                           dependent: :destroy
+
   validates :name, :sku, :type, presence: true
   validates :sku, uniqueness: true
   validates :quantity, :unit_cost, numericality: { greater_than_or_equal_to: 0 }
+
+  def cut(quantity, user:)
+    with_lock do
+      quantity_logs.create(quantity:, user:).tap do |log|
+        update!(quantity: self.quantity - log.quantity) if log.persisted?
+      end
+    end
+  end
 end

@@ -3,6 +3,7 @@
 require "rails_helper"
 
 RSpec.describe Material, type: :model do
+  let(:user) { create(:user) }
   let(:material) { create(:trim) }
 
   describe "validations" do
@@ -64,6 +65,25 @@ RSpec.describe Material, type: :model do
 
       expect(material).to be_invalid
       expect(material.errors.full_messages).to eq ["Unit cost must be greater than or equal to 0"]
+    end
+  end
+
+  describe "#cut" do
+    let(:last_log) { Material::QuantityLog.last }
+
+    it "logs the cut and decreases quantity" do
+      expect do 
+        material.cut("10.5", user:)
+      end.to change { material.reload.quantity }.by(-10.5)
+
+      expect(last_log).to be_persisted
+      expect(last_log).to have_attributes(quantity: 10.5, user:)
+    end
+
+    it "does not change quantity when invalid" do
+      expect { material.cut(5000, user:) }
+        .to not_change(Material::QuantityLog, :count)
+        .and not_change { material.reload.quantity }
     end
   end
 end
