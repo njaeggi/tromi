@@ -53,6 +53,7 @@ en:
     materials:
       index:
         title: "Materials"
+        qr_codes: "Download QR codes"
         table:
           material: "Material / SKU"
           quantity: "Quantity"

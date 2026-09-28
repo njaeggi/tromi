@@ -15,7 +15,6 @@ gem "bcrypt", "~> 3.1.7"
 
 gem "tzinfo-data", platforms: [:windows, :jruby]
 
-gem "solid_cable"
 gem "solid_cache"
 gem "solid_queue"
 
@@ -29,6 +28,16 @@ gem "image_processing", "~> 1.2"
 
 gem "json", "< 3"
 
+gem "phlex-icons-lucide", "~> 2.56"
+gem "phlex-rails", "~> 2.4"
+gem "tailwindcss-rails", "~> 4.6"
+
+gem "pdf-inspector", "~> 1.3", group: :test, require: "pdf/inspector"
+gem "prawn", "~> 2.4"
+gem "prawn-qrcode", "~> 0.6"
+
+gem "rqrcode", "~> 3.2"
+
 group :development, :test do
   gem "debug", platforms: [:mri, :windows], require: "debug/prelude"
 
@@ -38,7 +47,12 @@ group :development, :test do
 
   gem "brakeman", require: false
 
-  gem "rubocop-rails-omakase", require: false
+  gem "rubocop", require: false
+  gem "rubocop-performance", require: false
+  gem "rubocop-rails", require: false
+
+  gem "factory_bot_rails", "~> 6.5"
+  gem "rspec-rails", "~> 8.0"
 end
 
 group :development do
@@ -49,13 +63,3 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
-
-gem "tailwindcss-rails", "~> 4.6"
-
-gem "phlex-icons-lucide", "~> 2.56"
-gem "phlex-rails", "~> 2.4"
-
-gem "factory_bot_rails", "~> 6.5", groups: [:development, :test]
-gem "rspec-rails", "~> 8.0", groups: [:development, :test]
-
-gem "rqrcode", "~> 3.2"

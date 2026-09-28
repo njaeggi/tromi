@@ -14,13 +14,28 @@ class Views::Materials::Index < Views::Base
   def view_template
     div(class: "mb-6 flex items-end justify-between gap-4") do
       h1(class: "text-2xl font-semibold tracking-tight") { t(".title") }
-      render_new_material_button
+
+      div(class: "flex items-center gap-2") do
+        render_qr_codes_button
+        render_new_material_button
+      end
     end
 
     render_table
   end
 
   private
+
+  def render_qr_codes_button
+    render Components::Ui::ActionButton.new(
+      material_qr_codes_path,
+      title: t(".qr_codes"),
+      icon: "qr-code",
+      method: :get,
+      variant: :outline,
+      form: { data: { turbo: false } }
+    )
+  end
 
   def render_new_material_button
     render Components::Ui::DropdownButton.new(title: t("global.new"), icon: "plus") do |dropdown|

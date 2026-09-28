@@ -1,16 +1,22 @@
 # frozen_string_literal: true
 
 class Materials::QrCodesController < ApplicationController
+  def index
+    send_labels Material.order(:name), filename: "material-qr-codes.pdf"
+  end
+
   def show
-    send_data qr_code_svg, type: "image/svg+xml",
-                           disposition: "attachment",
-                           filename: "#{material.sku}-qr.svg"
+    send_labels [material], filename: "#{material.sku}-qr.pdf"
   end
 
   private
 
-  def qr_code_svg
-    RQRCode::QRCode.new(deduct_url(material)).as_svg(module_size: 8, fill: "fff", standalone: true, use_path: true)
+  def send_labels(materials, filename:)
+    pdf = Pdfs::Materials::QrCodes.new(materials) { |material| deduct_url(material) }
+
+    send_data pdf.render, type: "application/pdf",
+                          disposition: "attachment",
+                          filename:
   end
 
   def material = @material ||= Material.find(params.expect(:material_id))

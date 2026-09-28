@@ -78,3 +78,4 @@ Lint/MissingSuper:
   Exclude:
     - 'app/components/**/*'
     - 'app/views/**/*'
+    - 'app/pdfs/**/*'
