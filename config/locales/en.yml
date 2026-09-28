@@ -62,10 +62,10 @@ en:
         title: "New material"
       edit:
         title: "Edit material"
-      cuts:
+      deductions:
         new:
-          quantity_label: "Quantity to cut"
-          submit: "Cut"
+          quantity_label: "Quantity to deduct"
+          submit: "Deduct"
     sessions:
       new:
         title: "Sign in"
@@ -73,9 +73,9 @@ en:
         password_label: "Password"
         submit: "Sign in"
   materials:
-    cuts:
+    deductions:
       create:
-        success: "Cut %{quantity} from stock."
+        success: "Deducted %{quantity} from stock."
   sessions:
     create:
       invalid_credentials: "Try another email address or password."

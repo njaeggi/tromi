@@ -4,8 +4,8 @@ Rails.application.routes.draw do
   resource :session
   resources :materials, except: :show
 
-  get "cut/:material_id" => "materials/cuts#new", as: :cut
-  post "cut/:material_id" => "materials/cuts#create"
+  get "materials/:material_id/deduct" => "materials/deductions#new", as: :deduct
+  post "materials/:material_id/deduct" => "materials/deductions#create"
 
   get "up" => "rails/health#show", as: :rails_health_check
 

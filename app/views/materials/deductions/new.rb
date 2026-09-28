@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class Views::Materials::Cuts::New < Views::Base
+class Views::Materials::Deductions::New < Views::Base
   def initialize(material:, quantity_log:, notice: nil)
     @material = material
     @quantity_log = quantity_log
@@ -34,7 +34,7 @@ class Views::Materials::Cuts::New < Views::Base
   end
 
   def render_form
-    render Components::Ui::BasicForm.new(model: @quantity_log, path: cut_path(@material),
+    render Components::Ui::BasicForm.new(model: @quantity_log, path: deduct_path(@material),
                                          scope: "material_quantity_log", class: "mt-6") do |form|
       form.fields do
         form.number_field :quantity, label: t(".quantity_label"),

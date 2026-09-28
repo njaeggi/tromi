@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe Views::Materials::Cuts::New do
+RSpec.describe Views::Materials::Deductions::New do
   let(:material) { create(:fabric, quantity: 12.5) }
   subject(:html) do
     described_class.new(material:, quantity_log: material.quantity_logs.new).render_in(view_context)
@@ -14,9 +14,9 @@ RSpec.describe Views::Materials::Cuts::New do
     expect(page).to have_text("12.5")
   end
 
-  it "renders cut form" do
-    expect(page).to have_selector("form[action=\"#{cut_path(material)}\"]")
-    expect(page).to have_field("Quantity to cut", type: "number")
-    expect(page).to have_button("Cut")
+  it "renders deduction form" do
+    expect(page).to have_selector("form[action=\"#{deduct_path(material)}\"]")
+    expect(page).to have_field("Quantity to deduct", type: "number")
+    expect(page).to have_button("Deduct")
   end
 end

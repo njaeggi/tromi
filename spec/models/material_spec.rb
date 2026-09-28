@@ -68,12 +68,12 @@ RSpec.describe Material, type: :model do
     end
   end
 
-  describe "#cut" do
+  describe "#deduct" do
     let(:last_log) { Material::QuantityLog.last }
 
-    it "logs the cut and decreases quantity" do
-      expect do 
-        material.cut("10.5", user:)
+    it "logs the deduction and decreases quantity" do
+      expect do
+        material.deduct("10.5", user:)
       end.to change { material.reload.quantity }.by(-10.5)
 
       expect(last_log).to be_persisted
@@ -81,9 +81,9 @@ RSpec.describe Material, type: :model do
     end
 
     it "does not change quantity when invalid" do
-      expect { material.cut(5000, user:) }
+      expect { material.deduct(5000, user:) }
         .to not_change(Material::QuantityLog, :count)
-        .and not_change { material.reload.quantity }
+        .and(not_change { material.reload.quantity })
     end
   end
 end

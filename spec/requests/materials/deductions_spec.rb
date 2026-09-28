@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Materials::Cuts", type: :request do
+RSpec.describe "Materials::Deductions", type: :request do
   let(:user) { create(:user) }
   let(:fabric) { create(:fabric) }
 
@@ -12,7 +12,7 @@ RSpec.describe "Materials::Cuts", type: :request do
 
   describe "GET#new" do
     it "renders form without navigation" do
-      get cut_path(fabric)
+      get deduct_path(fabric)
 
       expect(response).to have_http_status(:success)
       expect(response.body).to include(fabric.name)
@@ -23,33 +23,33 @@ RSpec.describe "Materials::Cuts", type: :request do
     it "redirects to sign in when unauthenticated" do
       sign_out
 
-      get cut_path(fabric)
+      get deduct_path(fabric)
 
       expect(response).to redirect_to(new_session_path)
     end
   end
 
   describe "POST#create" do
-    it "logs cut and decreases quantity" do
+    it "logs deduction and decreases quantity" do
       expect do
-        post cut_path(fabric), params: { material_quantity_log: { quantity: "2.5" } }
+        post deduct_path(fabric), params: { material_quantity_log: { quantity: "2.5" } }
       end.to change(Material::QuantityLog, :count).by(1)
          .and change { fabric.reload.quantity }.by(-2.5)
 
       last_log = Material::QuantityLog.last
 
       expect(last_log.user).to eq user
-      expect(last_log.material).to eq fabric      
-      expect(response).to redirect_to(cut_path(fabric))
+      expect(last_log.material).to eq fabric
+      expect(response).to redirect_to(deduct_path(fabric))
 
       follow_redirect!
 
-      expect(response.body).to include("Cut 2.5 from stock.")
+      expect(response.body).to include("Deducted 2.5 from stock.")
     end
 
     it "renders form again with unprocessable content if invalid" do
       expect do
-        post cut_path(fabric), params: { material_quantity_log: { quantity: "11" } }
+        post deduct_path(fabric), params: { material_quantity_log: { quantity: "11" } }
       end.not_to change(Material::QuantityLog, :count)
 
       expect(response).to have_http_status(:unprocessable_content)
