@@ -50,6 +50,15 @@ en:
       dashboard: "Dashboard"
       materials: "Materials"
   views:
+    dashboard:
+      show:
+        title: "Dashboard"
+        month_cost:
+          title: "Consumption this month"
+          subtitle: "Total cost of materials used this month"
+        stock_value:
+          title: "Stock value"
+          subtitle: "Current value of all materials in stock"
     materials:
       index:
         title: "Materials"

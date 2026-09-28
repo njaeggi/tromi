@@ -1,0 +1,22 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Components::Ui::Card do
+  context "with title and subtitle" do
+    subject(:html) do
+      described_class.new(title: "Stock", subtitle: "Current levels").render_in(view_context) do
+        "Card body"
+      end
+    end
+
+    it "renders title and subtitle" do
+      expect(page).to have_selector("section h2", text: "Stock")
+      expect(page).to have_selector("section p", text: "Current levels")
+    end
+
+    it "renders block content" do
+      expect(page).to have_selector("section", text: "Card body")
+    end
+  end
+end

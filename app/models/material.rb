@@ -16,6 +16,8 @@ class Material < ApplicationRecord
   validates :sku, uniqueness: true
   validates :quantity, :unit_cost, numericality: { greater_than_or_equal_to: 0 }
 
+  def self.stock_value = sum("quantity * unit_cost").to_d
+
   def deduct(quantity, user:)
     with_lock do
       quantity_logs.create(quantity:, user:).tap do |log|

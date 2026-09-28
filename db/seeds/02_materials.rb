@@ -3,7 +3,7 @@
 Material::Fabric.create!(
   sku: "FABRIC-001",
   name: "Black Washed Denim",
-  quantity: 10,
+  quantity: 180,
   unit_cost: 10.5,
   composition: "100% Wool",
   width: 150,
@@ -13,7 +13,7 @@ Material::Fabric.create!(
 Material::Fabric.create!(
   sku: "FABRIC-002",
   name: "Italian Cotton Denim",
-  quantity: 10,
+  quantity: 150,
   unit_cost: 10.5,
   composition: "100% Cotton",
   width: 80,
@@ -23,7 +23,7 @@ Material::Fabric.create!(
 Material::Thread.create!(
   sku: "THREAD-001",
   name: "Silk Thread",
-  quantity: 40,
+  quantity: 120,
   unit_cost: 41.25,
   composition: "100% Silk",
   weight: 40
@@ -32,7 +32,7 @@ Material::Thread.create!(
 Material::Thread.create!(
   sku: "THREAD-002",
   name: "Waxed Linen Thread",
-  quantity: 40,
+  quantity: 120,
   unit_cost: 41.25,
   composition: "100% Linen",
   weight: 20
@@ -41,7 +41,7 @@ Material::Thread.create!(
 Material::Ribbon.create!(
   sku: "RIBBON-001",
   name: "Cotton Twill Ribbon",
-  quantity: 425,
+  quantity: 900,
   unit_cost: 3.70,
   composition: "100% Cotton",
   width: 3
@@ -50,6 +50,6 @@ Material::Ribbon.create!(
 Material::Trim.create!(
   sku: "TRIM-001",
   name: "Corozo Button",
-  quantity: 2310,
+  quantity: 6000,
   unit_cost: 0.3
 )
