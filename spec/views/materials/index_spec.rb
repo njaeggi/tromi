@@ -30,6 +30,10 @@ RSpec.describe Views::Materials::Index do
     expect(page).to have_link("Trim", href: new_material_path(type: "Material::Trim"), visible: false)
   end
 
+  it "renders qr code download button in action cell" do
+    expect(page).to have_selector("form[method=\"get\"][action=\"#{material_qr_code_path(fabric)}\"]")
+  end
+
   it "renders edit button in action cell" do
     expect(page).to have_selector("form[method=\"get\"][action=\"#{edit_material_path(fabric)}\"]")
   end

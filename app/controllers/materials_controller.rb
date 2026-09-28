@@ -53,5 +53,6 @@ class MaterialsController < ApplicationController
   end
 
   def material = @material ||= params[:id] ? Material.find(params.expect(:id)) : build_material
+
   def materials = @materials ||= Material.order(:name)
 end

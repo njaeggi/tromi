@@ -47,10 +47,21 @@ class Views::Materials::Index < Views::Base
       end
 
       table.actions_cell do
+        qr_code_button(material)
         edit_button(material)
         destroy_button(material)
       end
     end
+  end
+
+  def qr_code_button(material)
+    render Components::Ui::ActionButton.new(
+      material_qr_code_path(material),
+      icon: "qr-code",
+      method: :get,
+      variant: :outline,
+      form: { data: { turbo: false } }
+    )
   end
 
   def edit_button(material)
