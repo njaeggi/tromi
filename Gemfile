@@ -25,6 +25,7 @@ gem "kamal", require: false
 gem "thruster", require: false
 
 gem "image_processing", "~> 2.1"
+gem "ruby-vips", "~> 2.2", require: false
 
 gem "json", "< 3"
 
