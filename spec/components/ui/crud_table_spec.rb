@@ -50,6 +50,22 @@ RSpec.describe Components::Ui::CrudTable do
     end
   end
 
+  describe "#link_cell" do
+    subject(:html) do
+      described_class.new(
+        [fabric],
+        table_headers: ["views.materials.index.table.material"]
+      ).render_in(view_context) do |record, table|
+        table.link_cell("/materials") { record.name }
+      end
+    end
+
+    it "renders link stretched over row" do
+      expect(page).to have_selector("tbody tr.relative td a.after\\:absolute", text: "Black Washed Denim")
+      expect(page).to have_link("Black Washed Denim", href: "/materials")
+    end
+  end
+
   context "action header and cell" do
     subject(:html) do
       described_class.new(

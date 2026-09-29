@@ -10,9 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_28_091231) do
+ActiveRecord::Schema[8.1].define(version: 2026_09_29_092158) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "bill_of_materials", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "material_id", null: false
+    t.bigint "product_id", null: false
+    t.decimal "quantity", precision: 10, scale: 2, null: false
+    t.datetime "updated_at", null: false
+    t.index ["material_id"], name: "index_bill_of_materials_on_material_id"
+    t.index ["product_id", "material_id"], name: "index_bill_of_materials_on_product_id_and_material_id", unique: true
+  end
 
   create_table "material_quantity_logs", force: :cascade do |t|
     t.datetime "created_at", null: false
@@ -39,6 +49,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_28_091231) do
     t.index ["type"], name: "index_materials_on_type"
   end
 
+  create_table "products", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "name", null: false
+    t.string "sku", null: false
+    t.datetime "updated_at", null: false
+    t.index ["sku"], name: "index_products_on_sku", unique: true
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "ip_address"
@@ -56,6 +74,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_28_091231) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "bill_of_materials", "materials"
+  add_foreign_key "bill_of_materials", "products"
   add_foreign_key "material_quantity_logs", "materials"
   add_foreign_key "material_quantity_logs", "users"
   add_foreign_key "sessions", "users"

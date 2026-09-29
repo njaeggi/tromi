@@ -24,6 +24,12 @@ class Components::Ui::CrudTable < Components::Base
     td(**html_options, &)
   end
 
+  def link_cell(href, **html_options, &)
+    cell(**html_options) do
+      a(href:, class: "after:absolute after:inset-0 focus-visible:outline-none", &)
+    end
+  end
+
   def actions_cell(**html_options, &)
     html_options[:class] = ["whitespace-nowrap", html_options[:class]].compact.join(" ")
     cell(**html_options) do
@@ -53,7 +59,7 @@ class Components::Ui::CrudTable < Components::Base
     tbody(class: "divide-y divide-border") do
       if @records.any?
         @records.each do |record|
-          tr(class: "transition-colors hover:bg-background/60") do
+          tr(class: "relative transition-colors hover:bg-background/60 focus-within:bg-background/60") do
             yield(record, self)
           end
         end

@@ -88,6 +88,14 @@ RSpec.describe Material, type: :model do
     end
   end
 
+  describe "#destroy" do
+    it "is prevented when used by product" do
+      create(:bill_of_material, material:)
+
+      expect(material.destroy).to be false
+    end
+  end
+
   describe "#deduct" do
     let(:last_log) { Material::QuantityLog.last }
 

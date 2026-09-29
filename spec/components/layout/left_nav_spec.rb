@@ -8,6 +8,7 @@ RSpec.describe Components::Layout::LeftNav do
   it "renders link for each menu item" do
     expect(page).to have_link("Dashboard", href: "/")
     expect(page).to have_link("Materials", href: "/materials")
+    expect(page).to have_link("Products", href: "/products")
   end
 
   it "marks link for current page as active" do

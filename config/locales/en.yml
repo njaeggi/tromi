@@ -16,6 +16,11 @@ en:
         width: "Width"
       material/quantity_log:
         quantity: "Quantity"
+      product:
+        name: "Name"
+        sku: "SKU"
+      bill_of_material:
+        quantity: "Quantity"
     errors:
       models:
         material/quantity_log:
@@ -49,6 +54,7 @@ en:
     left_nav:
       dashboard: "Dashboard"
       materials: "Materials"
+      products: "Products"
   views:
     dashboard:
       show:
@@ -76,6 +82,21 @@ en:
         new:
           quantity_label: "Quantity to deduct"
           submit: "Deduct"
+    products:
+      index:
+        title: "Products"
+        table:
+          product: "Product / SKU"
+          material_cost: "Material cost"
+      show:
+        material_cost:
+          title: "Material cost"
+          subtitle: "Cost of all materials for one product"
+        table:
+          material: "Material / SKU"
+          quantity: "Quantity"
+          cost_per_unit: "Cost / Unit"
+          cost: "Cost"
     sessions:
       new:
         title: "Sign in"
