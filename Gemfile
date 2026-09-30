@@ -34,7 +34,7 @@ gem "phlex-rails", "~> 2.4"
 gem "tailwindcss-rails", "~> 4.6"
 
 gem "pdf-inspector", "~> 1.3", group: :test, require: "pdf/inspector"
-gem "prawn", "~> 2.4"
+gem "prawn", "~> 2.5"
 gem "prawn-qrcode", "~> 0.6"
 
 gem "rqrcode", "~> 3.2"
