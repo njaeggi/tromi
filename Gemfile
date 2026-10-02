@@ -27,8 +27,6 @@ gem "thruster", require: false
 gem "image_processing", "~> 2.1"
 gem "ruby-vips", "~> 2.2", require: false
 
-gem "json", "< 3"
-
 gem "phlex-icons-lucide", "~> 2.56"
 gem "phlex-rails", "~> 2.4"
 gem "tailwindcss-rails", "~> 4.6"
