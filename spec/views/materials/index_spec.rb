@@ -47,6 +47,6 @@ RSpec.describe Views::Materials::Index do
       "form[method=\"post\"][action=\"#{material_path(fabric)}\"] input[name=\"_method\"][value=\"delete\"]",
       visible: false
     )
-    expect(page).to have_selector("button[data-turbo-confirm=\"Are you sure?\"]")
+    expect(page).to have_selector("button[data-turbo-confirm=\"Are you sure you want to delete this?\"]")
   end
 end
