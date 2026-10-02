@@ -78,6 +78,12 @@ RSpec.describe "Materials", type: :request do
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include("Edit material")
     end
+
+    it "returns bad request without material params" do
+      patch material_path(fabric)
+
+      expect(response).to have_http_status(:bad_request)
+    end
   end
 
   describe "DELETE#destroy" do

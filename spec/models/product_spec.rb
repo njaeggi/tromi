@@ -31,6 +31,31 @@ RSpec.describe Product, type: :model do
       expect(product).to be_invalid
       expect(product.errors.full_messages).to eq ["SKU has already been taken"]
     end
+
+    it "is invalid with duplicate material" do
+      material = build(:fabric)
+      product.bill_of_materials.build(material:, quantity: 1)
+      product.bill_of_materials.build(material:, quantity: 2)
+
+      expect(product).to be_invalid
+      expect(product.errors.full_messages).to eq ["Bill of materials can't contain the same material twice"]
+    end
+  end
+
+  describe "#bill_of_materials_attributes=" do
+    let(:material) { create(:fabric) }
+
+    it "builds bill of materials" do
+      product.bill_of_materials_attributes = [{ material_id: material.id, quantity: 2.5 }]
+
+      expect(product.bill_of_materials.map(&:material)).to eq [material]
+    end
+
+    it "ignores blank rows" do
+      product.bill_of_materials_attributes = [{ material_id: "", quantity: "" }]
+
+      expect(product.bill_of_materials).to be_empty
+    end
   end
 
   describe "#material_cost" do

@@ -17,6 +17,10 @@ RSpec.describe Views::Products::Index do
     expect(page).to have_selector("h1", text: "Products")
   end
 
+  it "renders new button" do
+    expect(page).to have_link("New", href: new_product_path)
+  end
+
   it "renders name and sku as link to product" do
     expect(page).to have_link("Denim Jacket#{product.sku}", href: product_path(product))
   end

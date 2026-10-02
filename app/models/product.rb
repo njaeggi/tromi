@@ -4,8 +4,19 @@ class Product < ApplicationRecord
   has_many :bill_of_materials, inverse_of: :product, dependent: :destroy
   has_many :materials, through: :bill_of_materials
 
+  accepts_nested_attributes_for :bill_of_materials, reject_if: :all_blank
+
   validates :name, :sku, presence: true
   validates :sku, uniqueness: true
+  validate :unique_materials
 
   def material_cost = bill_of_materials.sum(&:cost)
+
+  private
+
+  def unique_materials
+    material_ids = bill_of_materials.target.map(&:material_id)
+
+    errors.add(:base, :duplicate_material) if material_ids.uniq.size != material_ids.size
+  end
 end

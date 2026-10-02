@@ -19,7 +19,9 @@ en:
       product:
         name: "Name"
         sku: "SKU"
+        bill_of_materials: "Materials"
       bill_of_material:
+        material_id: "Material"
         quantity: "Quantity"
     errors:
       models:
@@ -27,6 +29,8 @@ en:
           attributes:
             quantity:
               not_enough_stock: "can't exceed the current stock level"
+        product:
+          duplicate_material: "Bill of materials can't contain the same material twice"
 
   number:
     currency:
@@ -43,6 +47,9 @@ en:
     cancel: "Cancel"
 
   components:
+    products:
+      form:
+        add_material: "Add material"
     ui:
       button:
         destroy:
@@ -50,6 +57,11 @@ en:
       crud_table:
         actions: "Actions"
         empty: "No entries found"
+      form:
+        nested_fields:
+          remove: "Remove"
+        select_field:
+          placeholder: "Please select"
 
   layout:
     header:
@@ -90,6 +102,8 @@ en:
         table:
           product: "Product / SKU"
           material_cost: "Material cost"
+      new:
+        title: "New product"
       show:
         material_cost:
           title: "Material cost"

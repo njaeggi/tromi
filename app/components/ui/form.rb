@@ -3,6 +3,10 @@
 class Components::Ui::Form < Components::Base
   FIELDS_CLASSES = "flex flex-col gap-5"
   ACTIONS_CLASSES = "mt-6 flex items-center gap-2"
+  BASE_ERRORS_CLASSES = "mb-6 flex gap-3 rounded-xl border border-red-300 bg-red-100 px-4 py-3 " \
+                        "text-sm font-medium text-red-800"
+
+  delegate :object, to: :@form
 
   def initialize(path:, model: false, **html_options)
     @model = model
@@ -13,6 +17,7 @@ class Components::Ui::Form < Components::Base
   def view_template
     form_with model: @model, url: @path, **@html_options do |form|
       @form = form
+      render_base_errors
       yield self
     end
   end
@@ -45,6 +50,25 @@ class Components::Ui::Form < Components::Base
     field_for(Components::Ui::Form::PasswordField, attribute, **)
   end
 
+  def select_field(attribute, choices, **)
+    field_for(Components::Ui::Form::SelectField, attribute, choices:, **)
+  end
+
+  def fields_for(association, record = nil, **)
+    parent_form = @form
+
+    parent_form.fields_for(association, record, **) do |nested_form|
+      @form = nested_form
+      yield self
+    ensure
+      @form = parent_form
+    end
+  end
+
+  def nested_fields_for(association, add_title:, &)
+    render Components::Ui::Form::NestedFields.new(form: self, association:, add_title:), &
+  end
+
   def field_for(field_class, attribute, **)
     render field_class.new(form: @form, attribute:, **)
   end
@@ -55,5 +79,20 @@ class Components::Ui::Form < Components::Base
 
   def submit(title, **)
     render Components::Ui::Button::Submit.new(title:, **)
+  end
+
+  private
+
+  def render_base_errors
+    messages = object ? object.errors.full_messages_for(:base) : []
+    return if messages.empty?
+
+    div(class: BASE_ERRORS_CLASSES, role: "alert") do
+      span(class: "size-5 shrink-0 text-red-600") { render PhlexIcons::Icon.new("triangle-alert") }
+
+      div(class: "flex flex-col gap-1") do
+        messages.each { |message| p { message } }
+      end
+    end
   end
 end

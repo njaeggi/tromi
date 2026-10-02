@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe Material, type: :model do
   let(:user) { create(:user) }
-  let(:material) { create(:trim) }
+  let(:material) { create(:trim, sku: "TRIM-15") }
 
   describe "validations" do
     it "is valid" do
@@ -112,6 +112,12 @@ RSpec.describe Material, type: :model do
       expect { material.deduct(5000, user:) }
         .to not_change(Material::QuantityLog, :count)
         .and(not_change { material.reload.quantity })
+    end
+  end
+
+  describe "#to_s" do
+    it "returns name with sku" do
+      expect(material.to_s).to eq "Corozo Button (TRIM-15)"
     end
   end
 end

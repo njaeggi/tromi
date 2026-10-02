@@ -11,7 +11,11 @@ class Views::Products::Index < Views::Base
   end
 
   def view_template
-    h1(class: "mb-6 text-2xl font-semibold tracking-tight") { t(".title") }
+    div(class: "mb-6 flex items-end justify-between gap-4") do
+      h1(class: "text-2xl font-semibold tracking-tight") { t(".title") }
+
+      render Components::Ui::Button::Navigate.new(new_product_path, title: t("global.new"), icon: "plus")
+    end
 
     render_table
   end

@@ -20,6 +20,8 @@ class Material < ApplicationRecord
 
   def self.stock_value = sum("quantity * unit_cost").to_d
 
+  def to_s = "#{name} (#{sku})"
+
   def deduct(quantity, user:)
     with_lock do
       quantity_logs.create(quantity:, user:).tap do |log|
