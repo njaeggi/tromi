@@ -14,11 +14,7 @@ class Views::Products::Show < Views::Base
 
   def view_template
     div(class: "mb-6") do
-      a(href: products_path, class: "mb-2 inline-flex items-center gap-1 text-sm text-muted " \
-                                    "transition-colors hover:text-primary") do
-        span(class: "size-4") { render PhlexIcons::Icon.new("arrow-left") }
-        plain t("layout.left_nav.products")
-      end
+      render Components::Ui::Button::Back.new(products_path, title: t("layout.left_nav.products"), class: "mb-2")
       h1(class: "text-2xl font-semibold tracking-tight") { @product.name }
       p(class: "mt-0.5 font-mono text-xs text-muted") { @product.sku }
     end

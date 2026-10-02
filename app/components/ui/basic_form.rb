@@ -1,15 +1,6 @@
 # frozen_string_literal: true
 
 class Components::Ui::BasicForm < Components::Base
-  CANCEL_CLASSES = [
-    Components::Ui::ActionButton::BASE_CLASSES,
-    Components::Ui::ActionButton::VARIANTS[:outline]
-  ].join(" ").freeze
-  SUBMIT_CLASSES = [
-    Components::Ui::ActionButton::BASE_CLASSES,
-    Components::Ui::ActionButton::VARIANTS[:primary]
-  ].join(" ").freeze
-
   FIELDS_CLASSES = "flex flex-col gap-5"
   ACTIONS_CLASSES = "mt-6 flex items-center gap-2"
 
@@ -59,10 +50,10 @@ class Components::Ui::BasicForm < Components::Base
   end
 
   def cancel(title, href)
-    a(href:, class: CANCEL_CLASSES) { title }
+    render Components::Ui::Button::Navigate.new(href, title:, variant: :outline)
   end
 
-  def submit(title, **html_options)
-    button(type: "submit", **html_options, class: [SUBMIT_CLASSES, html_options[:class]].compact.join(" ")) { title }
+  def submit(title, **)
+    render Components::Ui::Button::Submit.new(title:, **)
   end
 end

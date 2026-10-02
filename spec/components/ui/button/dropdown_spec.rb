@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe Components::Ui::DropdownButton do
+RSpec.describe Components::Ui::Button::Dropdown do
   context "with items" do
     subject(:html) do
       described_class.new(title: "New", icon: "plus").render_in(view_context) do |dropdown|

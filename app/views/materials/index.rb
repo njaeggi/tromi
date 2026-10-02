@@ -27,18 +27,17 @@ class Views::Materials::Index < Views::Base
   private
 
   def render_qr_codes_button
-    render Components::Ui::ActionButton.new(
+    render Components::Ui::Button::Navigate.new(
       material_qr_codes_path,
       title: t(".qr_codes"),
       icon: "qr-code",
-      method: :get,
       variant: :outline,
-      form: { data: { turbo: false } }
+      data: { turbo: "false" }
     )
   end
 
   def render_new_material_button
-    render Components::Ui::DropdownButton.new(title: t("global.new"), icon: "plus") do |dropdown|
+    render Components::Ui::Button::Dropdown.new(title: t("global.new"), icon: "plus") do |dropdown|
       Material::TYPES.each do |type|
         dropdown.item(type.constantize.model_name.human, new_material_path(type:))
       end
@@ -62,39 +61,12 @@ class Views::Materials::Index < Views::Base
       end
 
       table.actions_cell do
-        qr_code_button(material)
-        edit_button(material)
-        destroy_button(material)
+        render Components::Ui::Button::Navigate.new(
+          material_qr_code_path(material), icon: "qr-code", variant: :outline, data: { turbo: "false" }
+        )
+        render Components::Ui::Button::Edit.new(edit_material_path(material))
+        render Components::Ui::Button::Destroy.new(material_path(material))
       end
     end
-  end
-
-  def qr_code_button(material)
-    render Components::Ui::ActionButton.new(
-      material_qr_code_path(material),
-      icon: "qr-code",
-      method: :get,
-      variant: :outline,
-      form: { data: { turbo: false } }
-    )
-  end
-
-  def edit_button(material)
-    render Components::Ui::ActionButton.new(
-      edit_material_path(material),
-      icon: "pencil",
-      method: :get,
-      variant: :outline
-    )
-  end
-
-  def destroy_button(material)
-    render Components::Ui::ActionButton.new(
-      material_path(material),
-      icon: "trash-2",
-      method: :delete,
-      variant: :outline,
-      data: { turbo_confirm: t(".table.confirm_destroy") }
-    )
   end
 end
