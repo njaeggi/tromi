@@ -7,11 +7,7 @@ class Views::Materials::Edit < Views::Base
 
   def view_template
     div(class: "mb-6") do
-      a(href: materials_path, class: "mb-2 inline-flex items-center gap-1 text-sm text-muted " \
-                                     "transition-colors hover:text-primary") do
-        span(class: "size-4") { render PhlexIcons::Icon.new("arrow-left") }
-        plain t("layout.left_nav.materials")
-      end
+      render Components::Ui::Button::Back.new(materials_path, title: t("layout.left_nav.materials"), class: "mb-2")
       h1(class: "text-2xl font-semibold tracking-tight") { t(".title") }
     end
 

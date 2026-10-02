@@ -7,7 +7,7 @@ class Components::Layout::Header < Components::Base
         a(href: root_path, class: "text-sm font-semibold tracking-tight text-primary") { "Tromi" }
 
         nav(class: "flex items-center gap-3") do
-          render Components::Ui::ActionButton.new(
+          render Components::Ui::Button::Action.new(
             session_path,
             title: t("layout.header.sign_out"),
             icon: "log-out",
