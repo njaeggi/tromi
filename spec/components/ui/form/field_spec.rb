@@ -14,7 +14,7 @@ RSpec.describe Components::Ui::Form::Field do
   end
 
   subject(:html) do
-    Components::Ui::BasicForm.new(model: material, path: materials_path, scope: "material") do |form|
+    Components::Ui::Form.new(model: material, path: materials_path, scope: "material") do |form|
       form.field_for(field_class, :name, **field_options)
     end.render_in(view_context)
   end

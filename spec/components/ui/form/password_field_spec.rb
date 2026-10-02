@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe Components::Ui::Form::PasswordField do
   subject(:html) do
-    Components::Ui::BasicForm.new(path: session_path) do |form|
+    Components::Ui::Form.new(path: session_path) do |form|
       form.password_field(:password, label: "Custom Password")
     end.render_in(view_context)
   end

@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe Components::Ui::Form::EmailField do
   subject(:html) do
-    Components::Ui::BasicForm.new(path: session_path) do |form|
+    Components::Ui::Form.new(path: session_path) do |form|
       form.email_field(:email_address)
     end.render_in(view_context)
   end

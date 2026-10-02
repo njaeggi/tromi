@@ -6,7 +6,7 @@ RSpec.describe Components::Ui::Form::TextField do
   let(:material) { build(:fabric) }
 
   subject(:html) do
-    Components::Ui::BasicForm.new(model: material, path: materials_path, scope: "material") do |form|
+    Components::Ui::Form.new(model: material, path: materials_path, scope: "material") do |form|
       form.text_field(:name, placeholder: "Some Placeholder")
     end.render_in(view_context)
   end

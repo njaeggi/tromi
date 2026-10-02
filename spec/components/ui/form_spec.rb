@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe Components::Ui::BasicForm do
+RSpec.describe Components::Ui::Form do
   let(:material) { build(:fabric) }
 
   subject(:html) do

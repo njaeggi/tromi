@@ -34,8 +34,8 @@ class Views::Materials::Deductions::New < Views::Base
   end
 
   def render_form
-    render Components::Ui::BasicForm.new(model: @quantity_log, path: deduct_path(@material),
-                                         scope: "material_quantity_log", class: "mt-6") do |form|
+    render Components::Ui::Form.new(model: @quantity_log, path: deduct_path(@material),
+                                    scope: "material_quantity_log", class: "mt-6") do |form|
       form.fields do
         form.number_field :quantity, label: t(".quantity_label"),
                                      step: "0.05",

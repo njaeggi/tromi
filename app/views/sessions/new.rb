@@ -24,7 +24,7 @@ class Views::Sessions::New < Views::Base
   end
 
   def render_form
-    render Components::Ui::BasicForm.new(path: session_path, class: "mt-8", data: { turbo_frame: "_top" }) do |form|
+    render Components::Ui::Form.new(path: session_path, class: "mt-8", data: { turbo_frame: "_top" }) do |form|
       form.fields do
         form.email_field :email_address, label: t(".email_label"),
                                          value: @email_address,
