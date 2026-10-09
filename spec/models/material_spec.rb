@@ -105,7 +105,9 @@ RSpec.describe Material, type: :model do
       create(:material_quantity_log, material:)
 
       expect(material.destroy).to be false
-      expect(material.errors.full_messages).to eq ["Cannot delete record because dependent quantity logs exist"]
+      expect(material.errors.full_messages).to eq [
+        "Cannot delete record because dependent material quantity logs exist"
+      ]
     end
   end
 
