@@ -72,6 +72,12 @@ RSpec.describe "Materials", type: :request do
       expect(response).to redirect_to(materials_path)
     end
 
+    it "ignores unit_cost" do
+      expect do
+        patch material_path(fabric), params: { material: { name: "Updated Denim", unit_cost: 99 } }
+      end.not_to raise_error
+    end
+
     it "renders form again when invalid" do
       patch material_path(fabric), params: { material: { name: "" } }
 

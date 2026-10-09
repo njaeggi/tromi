@@ -47,7 +47,9 @@ class MaterialsController < ApplicationController
   end
 
   def material_params
-    params.expect(material: [:name, :sku, :quantity, :unit_cost, :composition, :weight, :width])
+    permitted = [:name, :sku, :quantity, :composition, :weight, :width]
+    permitted << :unit_cost if material.new_record?
+    params.expect(material: permitted)
   end
 
   def material = @material ||= params[:id] ? Material.find(params.expect(:id)) : build_material
