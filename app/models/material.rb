@@ -10,7 +10,7 @@ class Material < ApplicationRecord
 
   has_many :quantity_logs, class_name: "Material::QuantityLog",
                            inverse_of: :material,
-                           dependent: :destroy
+                           dependent: :restrict_with_error
   has_many :bill_of_materials, dependent: :restrict_with_error
   has_many :products, through: :bill_of_materials
 
