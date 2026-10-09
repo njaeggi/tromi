@@ -104,15 +104,8 @@ en:
           material_cost: "Material cost"
       new:
         title: "New product"
-      show:
-        material_cost:
-          title: "Material cost"
-          subtitle: "Cost of all materials for one product"
-        table:
-          material: "Material / SKU"
-          quantity: "Quantity"
-          cost_per_unit: "Cost / Unit"
-          cost: "Cost"
+      edit:
+        title: "Edit product"
     sessions:
       new:
         title: "Sign in"

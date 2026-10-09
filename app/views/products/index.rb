@@ -23,13 +23,19 @@ class Views::Products::Index < Views::Base
   private
 
   def render_table
-    render Components::Ui::CrudTable.new(@products, table_headers: TABLE_HEADERS) do |product, table|
-      table.link_cell(product_path(product)) do
+    render Components::Ui::CrudTable.new(@products, table_headers: TABLE_HEADERS,
+                                                    action_header: true) do |product, table|
+      table.cell do
         div(class: "font-medium") { product.name }
         div(class: "mt-0.5 font-mono text-xs text-muted") { product.sku }
       end
 
       table.cell { number_to_currency(product.material_cost) }
+
+      table.actions_cell do
+        render Components::Ui::Button::Edit.new(edit_product_path(product))
+        render Components::Ui::Button::Destroy.new(product_path(product))
+      end
     end
   end
 end

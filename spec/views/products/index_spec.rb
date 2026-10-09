@@ -21,11 +21,23 @@ RSpec.describe Views::Products::Index do
     expect(page).to have_link("New", href: new_product_path)
   end
 
-  it "renders name and sku as link to product" do
-    expect(page).to have_link("Denim Jacket#{product.sku}", href: product_path(product))
+  it "renders name and sku" do
+    expect(page).to have_selector("td", text: "Denim Jacket#{product.sku}")
   end
 
   it "formats material cost as currency" do
     expect(page).to have_selector("td", text: "CHF 34.50")
+  end
+
+  it "renders edit button in action cell" do
+    expect(page).to have_selector("a[href=\"#{edit_product_path(product)}\"]")
+  end
+
+  it "renders destroy button in action cell" do
+    expect(page).to have_selector(
+      "form[method=\"post\"][action=\"#{product_path(product)}\"] input[name=\"_method\"][value=\"delete\"]",
+      visible: false
+    )
+    expect(page).to have_selector("button[data-turbo-confirm=\"Are you sure you want to delete this?\"]")
   end
 end

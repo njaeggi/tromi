@@ -4,7 +4,9 @@ require "rails_helper"
 
 RSpec.describe "Products", type: :request do
   let(:user) { create(:user) }
-  let(:bill_of_material) { create(:bill_of_material) }
+  let(:fabric) { create(:fabric) }
+  let!(:product) { create(:product) }
+  let!(:bill_of_material) { create(:bill_of_material, material: fabric, product: product) }
 
   before do
     sign_in_as(user)
@@ -21,21 +23,6 @@ RSpec.describe "Products", type: :request do
     end
   end
 
-  describe "GET#show" do
-    it "renders product" do
-      get product_path(bill_of_material.product)
-
-      expect(response).to have_http_status(:success)
-      expect(response.body).to include("Denim Jacket")
-    end
-
-    it "returns not found for unknown product" do
-      get product_path(id: 0)
-
-      expect(response).to have_http_status(:not_found)
-    end
-  end
-
   describe "GET#new" do
     it "renders form" do
       get new_product_path
@@ -47,8 +34,6 @@ RSpec.describe "Products", type: :request do
   end
 
   describe "POST#create" do
-    let(:fabric) { create(:fabric) }
-
     it "creates product" do
       expect do
         post products_path, params: {
@@ -62,7 +47,7 @@ RSpec.describe "Products", type: :request do
         }
       end.to change(Product, :count).by(1).and change(BillOfMaterial, :count).by(1)
 
-      expect(response).to redirect_to(product_path(Product.last))
+      expect(response).to redirect_to(products_path)
     end
 
     it "ignores blank bill of material rows" do
@@ -97,6 +82,66 @@ RSpec.describe "Products", type: :request do
       post products_path
 
       expect(response).to have_http_status(:bad_request)
+    end
+  end
+
+  describe "GET#edit" do
+    it "renders form" do
+      get edit_product_path(bill_of_material.product)
+
+      expect(response).to have_http_status(:success)
+      expect(response.body).to include("action=\"#{product_path(bill_of_material.product)}\"")
+    end
+
+    it "returns not found for unknown product" do
+      get edit_product_path(id: 0)
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
+  describe "PATCH#update" do
+    it "updates product" do
+      patch product_path(product), params: {
+        product: {
+          name: "Denim Vest",
+          bill_of_materials_attributes: {
+            "0" => { id: bill_of_material.id, quantity: 4 }
+          }
+        }
+      }
+
+      expect(response).to redirect_to(products_path)
+      expect(product.reload.name).to eq "Denim Vest"
+      expect(bill_of_material.reload.quantity).to eq 4
+    end
+
+    it "removes bill of material" do
+      expect do
+        patch product_path(product), params: {
+          product: {
+            bill_of_materials_attributes: {
+              "0" => { id: bill_of_material.id, _destroy: "1" }
+            }
+          }
+        }
+      end.to change(BillOfMaterial, :count).by(-1)
+    end
+
+    it "renders form again when invalid" do
+      patch product_path(product), params: { product: { name: "" } }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.body).to include("be blank")
+    end
+  end
+
+  describe "DELETE#destroy" do
+    it "destroys product" do
+      expect do
+        delete product_path(product)
+      end.to change(Product, :count).by(-1)
+      expect(response).to redirect_to(products_path)
     end
   end
 end

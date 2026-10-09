@@ -44,7 +44,29 @@ RSpec.describe Components::Ui::Form::NestedFields do
     end
 
     it "renders remove button for each row" do
-      expect(page).to have_selector("button[aria-label=\"Remove\"][data-action=\"nested-form#remove\"]", count: 2)
+      expect(page).to have_selector("button[data-action=\"nested-form#remove\"]", count: 2)
+    end
+
+    it "does not render destroy field for new records" do
+      expect(html).not_to include("[_destroy]")
+    end
+  end
+
+  context "with persisted records" do
+    let(:bill_of_material) { create(:bill_of_material, quantity: 2.5) }
+    let(:product) { bill_of_material.product }
+
+    it "renders destroy field" do
+      expect(page).to have_selector(
+        "[name=\"product[bill_of_materials_attributes][0][_destroy]\"]",
+        visible: :hidden
+      )
+    end
+
+    it "hides row already marked for destruction" do
+      product.bill_of_materials.load.first.mark_for_destruction
+
+      expect(page).to have_selector("[data-nested-form-row][hidden]", visible: :hidden)
     end
   end
 end

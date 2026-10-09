@@ -34,11 +34,14 @@ class Components::Ui::Form::NestedFields < Components::Base
   private
 
   def render_row(nested_form)
-    div(class: "flex items-start gap-2", data: { nested_form_row: true }) do
+    record = nested_form.object
+
+    div(class: "flex items-start gap-2", hidden: record.marked_for_destruction?, data: { nested_form_row: true }) do
       div(class: "flex-1") { yield nested_form }
+      nested_form.hidden_field :_destroy, data: { nested_form_destroy: true } if record.persisted?
 
       render Components::Ui::Button::Plain.new(
-        icon: "trash-2", variant: :outline, class: "mt-6.5 h-10", aria: { label: t(".remove") },
+        icon: "trash-2", variant: :outline, class: "mt-6.5 h-10",
         data: { action: "nested-form#remove" }
       )
     end

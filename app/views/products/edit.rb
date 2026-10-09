@@ -1,0 +1,21 @@
+# frozen_string_literal: true
+
+class Views::Products::Edit < Views::Base
+  def initialize(product:, materials:)
+    @product = product
+    @materials = materials
+  end
+
+  def view_template
+    div(class: "mb-6") do
+      render Components::Ui::Button::Back.new(products_path, title: t("layout.left_nav.products"), class: "mb-2")
+      h1(class: "text-2xl font-semibold tracking-tight") { t(".title") }
+    end
+
+    render Components::Products::Form.new(
+      product: @product,
+      materials: @materials,
+      path: product_path(@product)
+    )
+  end
+end

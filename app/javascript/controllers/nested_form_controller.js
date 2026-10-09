@@ -10,6 +10,14 @@ export default class extends Controller {
   }
 
   remove(event) {
-    event.currentTarget.closest("[data-nested-form-row]").remove()
+    const row = event.currentTarget.closest("[data-nested-form-row]")
+    const destroyInput = row.querySelector("[data-nested-form-destroy]")
+
+    if (destroyInput) {
+      destroyInput.value = "1"
+      row.hidden = true
+    } else {
+      row.remove()
+    }
   }
 }
