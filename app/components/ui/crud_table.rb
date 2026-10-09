@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Components::Ui::CrudTable < Components::Base
-  HEADER_CELL_CLASSES = "px-5 py-3 text-[11px] font-semibold text-muted uppercase tracking-wider"
+  HEADER_CELL_CLASSES = "border-b border-border px-5 py-3 font-semibold text-muted uppercase tracking-wider"
   CELL_CLASSES = "px-5 py-3.5 align-middle text-primary"
 
   def initialize(records, table_headers: [], action_header: false)
@@ -12,7 +12,7 @@ class Components::Ui::CrudTable < Components::Base
 
   def view_template(&)
     div(class: "w-full overflow-x-auto rounded-2xl border border-border bg-surface shadow-sm") do
-      table(class: "w-full text-sm text-left") do
+      table(class: "w-full border-separate border-spacing-0 text-sm text-left") do
         render_head
         render_body(&)
       end
@@ -40,7 +40,7 @@ class Components::Ui::CrudTable < Components::Base
   private
 
   def render_head
-    thead(class: "border-b border-border bg-background/60") do
+    thead(class: "bg-background/60") do
       tr do
         @table_headers.each do |header|
           th(class: HEADER_CELL_CLASSES) { t(header) }
@@ -56,7 +56,7 @@ class Components::Ui::CrudTable < Components::Base
   end
 
   def render_body(&)
-    tbody(class: "divide-y divide-border") do
+    tbody do
       if @records.any?
         @records.each do |record|
           tr(class: "relative transition-colors hover:bg-background/60 focus-within:bg-background/60") do

@@ -32,8 +32,7 @@ RSpec.describe Components::Ui::CrudTable do
 
     it "does not render no record message" do
       expect(page).to have_no_text("No entries found")
-    end
-  end
+    end  end
 
   context "without records" do
     subject(:html) do
