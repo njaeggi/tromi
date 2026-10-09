@@ -1,12 +1,47 @@
 en:
   activerecord:
     models:
-      material/fabric: "Fabric"
-      material/ribbon: "Ribbon"
-      material/thread: "Thread"
-      material/trim: "Trim"
-    attributes:
+      bill_of_material:
+        one: "Bill of Material"
+        other: "Bills of Material"
       material:
+        one: "Material"
+        other: "Materials"
+      material/fabric:
+        one: "Fabric"
+        other: "Fabrics"
+      material/quantity_log:
+        one: "Material Quantity Log"
+        other: "Material Quantity Logs"
+      material/ribbon:
+        one: "Ribbon"
+        other: "Ribbons"
+      material/thread:
+        one: "Thread"
+        other: "Threads"
+      material/trim:
+        one: "Trim"
+        other: "Trims"
+      product:
+        one: "Product"
+        other: "Products"
+      session:
+        one: "Session"
+        other: "Sessions"
+      user:
+        one: "User"
+        other: "Users"
+    attributes:
+      bill_of_material:
+        product: "Product"
+        product_id: "Product"
+        material: "Material"
+        material_id: "Material"
+        quantity: "Quantity"
+        created_at: "Created at"
+        updated_at: "Updated at"
+      material:
+        type: "Type"
         name: "Name"
         sku: "SKU"
         quantity: "Quantity"
@@ -14,18 +49,41 @@ en:
         composition: "Composition"
         weight: "Weight"
         width: "Width"
+        quantity_logs: "Material Quantity Logs"
+        bill_of_materials: "Products"
+        products: "Products"
+        created_at: "Created at"
+        updated_at: "Updated at"
       material/quantity_log:
+        material: "Material"
+        material_id: "Material"
+        user: "User"
+        user_id: "User"
         quantity: "Quantity"
+        total_cost: "Total cost"
+        created_at: "Created at"
+        updated_at: "Updated at"
       product:
         name: "Name"
         sku: "SKU"
         bill_of_materials: "Materials"
-      bill_of_material:
-        material_id: "Material"
-        quantity: "Quantity"
+        materials: "Materials"
+        created_at: "Created at"
+        updated_at: "Updated at"
+      session:
+        user: "User"
+        user_id: "User"
+        ip_address: "IP address"
+        user_agent: "User agent"
+        created_at: "Created at"
+        updated_at: "Updated at"
       user:
         email_address: "E-Mail"
         password: "Password"
+        sessions: "Sessions"
+        material_quantity_logs: "Material Quantity Logs"
+        created_at: "Created at"
+        updated_at: "Updated at"
     errors:
       models:
         material/quantity_log:
