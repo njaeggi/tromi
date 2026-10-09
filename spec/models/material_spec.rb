@@ -54,17 +54,23 @@ RSpec.describe Material, type: :model do
     end
 
     it "is invalid without unit_cost" do
-      material.unit_cost = nil
+      material = build(:trim, unit_cost: nil)
 
       expect(material).to be_invalid
       expect(material.errors.full_messages).to eq ["Unit cost is not a number"]
     end
 
     it "is invalid with negative unit_cost" do
-      material.unit_cost = -1
+      material = build(:trim, unit_cost: -1)
 
       expect(material).to be_invalid
       expect(material.errors.full_messages).to eq ["Unit cost must be greater than or equal to 0"]
+    end
+  end
+
+  describe "readonly" do
+    it "unit_cost is readonly" do
+      expect { material.unit_cost = 1 }.to raise_error(ActiveRecord::ReadonlyAttributeError)
     end
   end
 
@@ -105,7 +111,7 @@ RSpec.describe Material, type: :model do
       end.to change { material.reload.quantity }.by(-10.5)
 
       expect(last_log).to be_persisted
-      expect(last_log).to have_attributes(quantity: 10.5, user:)
+      expect(last_log).to have_attributes(quantity: 10.5, total_cost: 3.15, user:)
     end
 
     it "does not change quantity when invalid" do

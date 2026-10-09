@@ -15,10 +15,11 @@ RSpec.describe Components::Ui::Form::Field do
 
   subject(:html) do
     Components::Ui::Form.new(model: material, path: materials_path, scope: "material") do |form|
-      form.field_for(field_class, :name, **field_options)
+      form.field_for(field_class, attribute, **field_options)
     end.render_in(view_context)
   end
 
+  let(:attribute) { :name }
   let(:field_options) { {} }
 
   context "valid" do
@@ -35,6 +36,24 @@ RSpec.describe Components::Ui::Form::Field do
 
       it "renders custom label" do
         expect(page).to have_selector("label", text: "Custom Label")
+      end
+    end
+  end
+
+  context "readonly attribute" do
+    let(:attribute) { :unit_cost }
+
+    it "renders enabled for new record" do
+      expect(page).to have_field("Unit cost", disabled: false)
+    end
+
+    context "edit" do
+      before do
+        material.save!
+      end
+
+      it "renders disabled" do
+        expect(page).to have_field("Unit cost", disabled: true)
       end
     end
   end

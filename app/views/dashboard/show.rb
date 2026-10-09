@@ -16,7 +16,7 @@ class Views::Dashboard::Show < Views::Base
       render_stat(:month_cost, number_to_currency(Material::QuantityLog.in_period(
         Time.zone.now.beginning_of_month,
         Time.zone.now
-      ).total_cost))
+      ).sum(:total_cost).to_d))
       render_stat(:stock_value, number_to_currency(Material.stock_value))
     end
   end

@@ -6,7 +6,8 @@ class Components::Ui::Form::Field < Components::Base
   LABEL_CLASSES = "text-sm font-medium text-primary"
 
   INPUT_CLASSES = "block h-10 w-full rounded-lg border bg-surface px-3 text-sm text-primary shadow-xs " \
-                  "transition-all duration-150 placeholder:text-muted/70 focus:outline-none focus:ring-4"
+                  "transition-all duration-150 placeholder:text-muted/70 focus:outline-none focus:ring-4 " \
+                  "disabled:cursor-not-allowed disabled:opacity-60"
   VALID_INPUT_CLASSES = "border-border hover:border-primary/25 focus:border-secondary focus:ring-secondary/10"
   INVALID_INPUT_CLASSES = "border-red-300 bg-red-50/40 focus:border-red-500 focus:ring-red-500/10"
 
@@ -16,7 +17,7 @@ class Components::Ui::Form::Field < Components::Base
     @form = form
     @attribute = attribute
     @label = label
-    @html_options = html_options
+    @html_options = { disabled: readonly? }.merge(html_options)
   end
 
   def view_template
@@ -31,6 +32,11 @@ class Components::Ui::Form::Field < Components::Base
 
   def render_input
     raise NotImplementedError, "#{self.class} must implement #render_input"
+  end
+
+  def readonly?
+    object = @form.object
+    object&.persisted? && object.class.readonly_attributes.include?(@attribute.to_s)
   end
 
   def default_label

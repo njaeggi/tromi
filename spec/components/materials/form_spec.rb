@@ -76,6 +76,14 @@ RSpec.describe Components::Materials::Form do
     end
   end
 
+  context "persisted" do
+    let(:material) { create(:trim) }
+
+    it "disables unit cost" do
+      expect(page).to have_field("Unit cost", disabled: true)
+    end
+  end
+
   context "with non existing material type" do
     let(:material) { build(:fabric, type: "Material::Thatdoesntexist") }
 

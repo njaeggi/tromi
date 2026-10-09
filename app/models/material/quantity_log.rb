@@ -7,13 +7,15 @@ class Material::QuantityLog < ApplicationRecord
   validates :quantity, numericality: { greater_than: 0 }
   validate :quantity_in_stock, if: :quantity?
 
-  COST_SQL = Arel.sql("SUM(material_quantity_logs.quantity * materials.unit_cost)")
+  before_validation :calculate_total_cost, on: :create
 
   scope :in_period, ->(from, to) { where(created_at: from..to) }
 
-  def self.total_cost = joins(:material).pick(COST_SQL).to_d
-
   private
+
+  def calculate_total_cost
+    self.total_cost = quantity * material.unit_cost if quantity && material
+  end
 
   def quantity_in_stock
     return if quantity <= material.quantity

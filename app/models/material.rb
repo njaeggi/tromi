@@ -14,6 +14,8 @@ class Material < ApplicationRecord
   has_many :bill_of_materials, dependent: :restrict_with_error
   has_many :products, through: :bill_of_materials
 
+  attr_readonly :unit_cost
+
   validates :name, :sku, :type, presence: true
   validates :sku, uniqueness: true
   validates :quantity, :unit_cost, numericality: { greater_than_or_equal_to: 0 }
