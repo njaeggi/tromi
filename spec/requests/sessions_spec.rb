@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "Sessions", type: :request do
-  let(:user) { create(:user, password: "password", password_confirmation: "password") }
+  let(:user) { create(:user) }
 
   describe "GET#new" do
     it "renders successfully" do
@@ -14,7 +14,7 @@ RSpec.describe "Sessions", type: :request do
 
   describe "POST#create" do
     it "signs in with valid credentials" do
-      post session_path, params: { email_address: user.email_address, password: "password" }
+      post session_path, params: { email_address: user.email_address, password: "password123456789" }
 
       expect(response).to redirect_to(root_path)
       expect(cookies[:session_id]).to be_present

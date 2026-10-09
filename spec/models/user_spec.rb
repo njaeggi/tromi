@@ -3,10 +3,52 @@
 require "rails_helper"
 
 RSpec.describe User, type: :model do
-  let(:user) { build(:user, email_address: " DOWNCASED@EXAMPLE.COM ") }
+  let(:user) { create(:user, email_address: " DOWNCASED@EXAMPLE.COM ") }
 
   it "downcases and strips the email address" do
     expect(user.email_address).to eq("downcased@example.com")
+  end
+
+  describe "validations" do
+    it "is valid" do
+      expect(user).to be_valid
+    end
+
+    it "is invalid without email" do
+      user.email_address = ""
+
+      expect(user).not_to be_valid
+      expect(user.errors.full_messages).to eq ["E-Mail can't be blank"]
+    end
+
+    it "is invalid with invalid email format" do
+      user.email_address = "yeahthisisnotanemail"
+
+      expect(user).not_to be_valid
+      expect(user.errors.full_messages).to eq ["E-Mail is invalid"]
+    end
+
+    it "is invalid with duplicated email" do
+      user2 = build(:user, email_address: user.email_address)
+
+      expect(user2).not_to be_valid
+      expect(user2.errors.full_messages).to eq ["E-Mail has already been taken"]
+    end
+
+    it "is invalid with short password" do
+      user.password = "123"
+      user.password_confirmation = "123"
+
+      expect(user).not_to be_valid
+      expect(user.errors.full_messages).to eq ["Password is too short (minimum is 15 characters)"]
+    end
+
+    it "is invalid if password confirmation does not match password" do
+      user.password = "somenewpassword"
+
+      expect(user).not_to be_valid
+      expect(user.errors.full_messages).to eq ["Password confirmation doesn't match Password"]
+    end
   end
 
   it "does not allow to delete user with material quantity logs" do

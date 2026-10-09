@@ -23,6 +23,9 @@ en:
       bill_of_material:
         material_id: "Material"
         quantity: "Quantity"
+      user:
+        email_address: "E-Mail"
+        password: "Password"
     errors:
       models:
         material/quantity_log:
