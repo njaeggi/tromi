@@ -1,0 +1,45 @@
+# frozen_string_literal: true
+
+# Renders Phlex markup on a blank page with the app's JS and CSS,
+# so system specs can test Stimulus controllers in isolation.
+module ComponentHarness
+  class PagesController < ApplicationController
+    allow_unauthenticated_access
+    cattr_accessor :content
+
+    def show
+      render View.new(content:), layout: "minimal"
+    end
+  end
+
+  class View < Components::Base
+    def initialize(content:)
+      super()
+      @content = content
+    end
+
+    def view_template
+      instance_exec(&@content)
+    end
+  end
+
+  module Helper
+    # The block is evaluated inside a Phlex component, use locals instead of `let` to pass data.
+    def render_component(&content)
+      PagesController.content = content
+      visit "/component_harness"
+    end
+  end
+end
+
+Rails.application.routes.append do
+  get "component_harness" => "component_harness/pages#show"
+end
+
+RSpec.configure do |config|
+  config.include ComponentHarness::Helper, type: :system
+
+  config.after(:each, type: :system) do
+    ComponentHarness::PagesController.content = nil
+  end
+end
