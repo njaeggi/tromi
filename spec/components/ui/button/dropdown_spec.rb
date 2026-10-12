@@ -16,10 +16,10 @@ RSpec.describe Components::Ui::Button::Dropdown do
       expect(page).to have_selector("details summary svg", count: 2)
     end
 
-    it "connects dropdown close stimulus controller" do
-      expect(page).to have_selector("details[data-controller=\"dropdown-close\"]")
-      expect(page).to have_selector("details[data-action*=\"click@window->dropdown-close#closeOnOutsideClick\"]")
-      expect(page).to have_selector("details[data-action*=\"keydown.esc@window->dropdown-close#close\"]")
+    it "connects details stimulus controller" do
+      expect(page).to have_selector("details[data-controller=\"details\"]")
+      expect(page).to have_selector("details[data-action*=\"click@window->details#closeOnOutsideClick\"]")
+      expect(page).to have_selector("details[data-action*=\"keydown.esc@window->details#close\"]")
     end
 
     it "renders link per item" do

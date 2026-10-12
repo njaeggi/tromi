@@ -1,0 +1,32 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "mobile nav", type: :system do
+  before do
+    page.current_window.resize_to(390, 844)
+
+    render_component do
+      header(class: "relative") { render Components::Layout::MobileNav.new }
+      p(class: "mt-96") { "Outside" }
+    end
+
+    find("summary").click
+  end
+
+  it "opens menu" do
+    expect(page).to have_link("Materials")
+  end
+
+  it "closes on outside click" do
+    find("p", text: "Outside").click
+
+    expect(page).to have_no_link("Materials")
+  end
+
+  it "closes on escape" do
+    find("body").send_keys(:escape)
+
+    expect(page).to have_no_link("Materials")
+  end
+end

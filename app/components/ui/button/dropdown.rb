@@ -7,10 +7,10 @@ class Components::Ui::Button::Dropdown < Components::Ui::Button::Base
                  "hover:bg-primary/[0.05]"
 
   CHEVRON_CLASSES = "size-4 opacity-70 group-open:rotate-180"
-  DATA_ACTIONS = "click@window->dropdown-close#closeOnOutsideClick keydown.esc@window->dropdown-close#close"
+  DATA_ACTIONS = "click@window->details#closeOnOutsideClick keydown.esc@window->details#close"
 
   def view_template(&)
-    details(class: "group relative", data: { controller: "dropdown-close", action: DATA_ACTIONS }) do
+    details(class: "group relative", data: { controller: "details", action: DATA_ACTIONS }) do
       summary(**options) do
         render_content
         render PhlexIcons::Icon.new("chevron-down", class: CHEVRON_CLASSES)
@@ -27,6 +27,6 @@ class Components::Ui::Button::Dropdown < Components::Ui::Button::Base
   private
 
   def classes
-    "#{super} list-none"
+    "#{super} list-none [&::-webkit-details-marker]:hidden"
   end
 end

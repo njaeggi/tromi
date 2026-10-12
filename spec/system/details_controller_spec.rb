@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "dropdown close controller", type: :system do
+RSpec.describe "details controller", type: :system do
   before do
     render_component do
       render Components::Ui::Button::Dropdown.new(title: "Menu") { it.item("First", "#") }
