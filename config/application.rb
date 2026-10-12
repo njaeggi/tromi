@@ -19,6 +19,8 @@ module Tromi
   class Application < Rails::Application
     config.load_defaults 8.1
 
+    config.time_zone = "Zurich"
+
     config.autoload_lib(ignore: ["assets", "tasks"])
 
     config.active_record.strict_loading_by_default = true
