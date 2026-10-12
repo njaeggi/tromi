@@ -30,7 +30,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_09_121334) do
     t.decimal "quantity", precision: 10, scale: 2, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.decimal "total_cost", precision: 10, scale: 2, null: false
+    t.decimal "total_cost", precision: 10, scale: 2, default: "0.0", null: false
     t.index ["material_id", "created_at"], name: "index_material_quantity_logs_on_material_id_and_created_at"
     t.index ["user_id"], name: "index_material_quantity_logs_on_user_id"
   end
