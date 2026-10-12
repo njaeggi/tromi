@@ -10,6 +10,14 @@ RSpec.describe "Sessions", type: :request do
       get new_session_path
       expect(response).to have_http_status(:success)
     end
+
+    it "redirects to dashboard when signed in" do
+      sign_in_as(user)
+
+      get new_session_path
+
+      expect(response).to redirect_to(root_path)
+    end
   end
 
   describe "POST#create" do

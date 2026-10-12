@@ -2,6 +2,7 @@
 
 class SessionsController < ApplicationController
   allow_unauthenticated_access only: [:new, :create]
+  before_action :redirect_to_root, only: :new, if: :authenticated?
   rate_limit to: 10, within: 3.minutes, only: :create, with: lambda {
     redirect_to new_session_path, alert: t("sessions.rate_limited")
   }
@@ -23,4 +24,8 @@ class SessionsController < ApplicationController
     terminate_session
     redirect_to new_session_path, status: :see_other
   end
+
+  private
+
+  def redirect_to_root = redirect_to root_path
 end
