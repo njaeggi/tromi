@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Components::Ui::Form < Components::Base
-  FIELDS_CLASSES = "flex flex-col gap-5"
+  FIELDS_CLASSES = "flex flex-col gap-4 sm:gap-5"
   ACTIONS_CLASSES = "mt-6 flex items-center gap-2"
   BASE_ERRORS_CLASSES = "mb-6 flex flex-col gap-1 rounded-xl border border-red-300 bg-red-100 px-4 py-3 " \
                         "text-sm font-medium text-red-800"

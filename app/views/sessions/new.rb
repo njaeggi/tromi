@@ -7,7 +7,7 @@ class Views::Sessions::New < Views::Base
 
   def view_template
     div(class: "mx-auto w-full max-w-sm pt-24") do
-      h1(class: "text-2xl font-semibold tracking-tight") { t(".title") }
+      h1(class: "text-xl font-semibold tracking-tight sm:text-2xl") { t(".title") }
 
       render_form
     end

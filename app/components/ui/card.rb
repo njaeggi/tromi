@@ -21,6 +21,6 @@ class Components::Ui::Card < Components::Base
   private
 
   def classes
-    ["rounded-2xl border border-border bg-surface p-5 shadow-sm", @html_options[:class]].compact.join(" ")
+    ["rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-5", @html_options[:class]].compact.join(" ")
   end
 end

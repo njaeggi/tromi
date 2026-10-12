@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
 class Components::Ui::CrudTable < Components::Base
-  HEADER_CELL_CLASSES = "border-b border-border px-5 py-3 font-semibold text-muted uppercase tracking-wider"
-  CELL_CLASSES = "px-5 py-3.5 align-middle text-primary"
+  HEADER_CELL_CLASSES = "whitespace-nowrap border-b border-border px-3 py-3 font-semibold text-muted uppercase " \
+                        "tracking-wider sm:px-5"
+  CELL_CLASSES = "px-3 py-2.5 align-middle text-primary sm:px-5 sm:py-3.5"
 
   def initialize(records, table_headers: [], action_header: false)
     @records = records
@@ -12,7 +13,7 @@ class Components::Ui::CrudTable < Components::Base
 
   def view_template(&)
     div(class: "w-full overflow-x-auto rounded-2xl border border-border bg-surface shadow-sm") do
-      table(class: "w-full border-separate border-spacing-0 text-sm text-left") do
+      table(class: "w-full border-separate border-spacing-0 text-left text-xs sm:text-sm") do
         render_head
         render_body(&)
       end

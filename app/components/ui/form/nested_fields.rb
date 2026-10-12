@@ -41,7 +41,7 @@ class Components::Ui::Form::NestedFields < Components::Base
       nested_form.hidden_field :_destroy, data: { nested_form_destroy: true } if record.persisted?
 
       render Components::Ui::Button::Plain.new(
-        icon: "trash-2", variant: :outline, class: "mt-6.5 h-10",
+        icon: "trash-2", variant: :outline, class: "mt-5.5 h-9 sm:mt-6.5 sm:h-10",
         data: { action: "nested-form#remove" }
       )
     end

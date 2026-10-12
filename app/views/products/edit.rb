@@ -9,7 +9,7 @@ class Views::Products::Edit < Views::Base
   def view_template
     div(class: "mb-6") do
       render Components::Ui::Button::Back.new(products_path, title: t("layout.left_nav.products"), class: "mb-2")
-      h1(class: "text-2xl font-semibold tracking-tight") { t(".title") }
+      h1(class: "text-xl font-semibold tracking-tight sm:text-2xl") { t(".title") }
     end
 
     render Components::Products::Form.new(

@@ -6,7 +6,7 @@ class Components::Ui::Button::Dropdown < Components::Ui::Button::Base
   ITEM_CLASSES = "flex items-center rounded-lg px-2.5 py-2 text-sm text-primary transition-colors " \
                  "hover:bg-primary/[0.05]"
 
-  CHEVRON_CLASSES = "size-4 opacity-70 group-open:rotate-180"
+  CHEVRON_CLASSES = "#{ICON_CLASSES} opacity-70 group-open:rotate-180".freeze
   DATA_ACTIONS = "click@window->details#closeOnOutsideClick keydown.esc@window->details#close"
 
   def view_template(&)

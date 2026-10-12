@@ -3,9 +3,11 @@
 class Components::Ui::Form::Field < Components::Base
   WRAPPER_CLASSES = "flex flex-col gap-1.5"
 
-  LABEL_CLASSES = "text-sm font-medium text-primary"
+  LABEL_CLASSES = "text-xs font-medium text-primary sm:text-sm"
 
-  INPUT_CLASSES = "block h-10 w-full rounded-lg border bg-surface px-3 text-sm text-primary shadow-xs " \
+  # Inputs stay at 16px on mobile, iOS zooms into inputs with smaller font sizes
+  INPUT_CLASSES = "block h-9 w-full rounded-lg border bg-surface px-3 text-base text-primary shadow-xs " \
+                  "sm:h-10 sm:text-sm " \
                   "transition-all duration-150 placeholder:text-muted/70 focus:outline-none focus:ring-4 " \
                   "disabled:cursor-not-allowed disabled:opacity-60"
   VALID_INPUT_CLASSES = "border-border hover:border-primary/25 focus:border-secondary focus:ring-secondary/10"

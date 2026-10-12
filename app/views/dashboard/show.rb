@@ -2,7 +2,7 @@
 
 class Views::Dashboard::Show < Views::Base
   def view_template
-    h1(class: "mb-6 text-2xl font-semibold tracking-tight") { t(".title") }
+    h1(class: "mb-6 text-xl font-semibold tracking-tight sm:text-2xl") { t(".title") }
 
     div(class: "flex flex-col gap-6") do
       render_stats
