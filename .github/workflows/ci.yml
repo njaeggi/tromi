@@ -139,4 +139,4 @@ jobs:
         env:
           RAILS_ENV: test
           DATABASE_URL: postgres://postgres:postgres@localhost:5432
-        run: bundle exec rspec --tag type:system
+        run: bin/rails tailwindcss:build && bundle exec rspec --tag type:system

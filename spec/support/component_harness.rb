@@ -35,6 +35,8 @@ end
 Rails.application.routes.append do
   get "component_harness" => "component_harness/pages#show"
 end
+# Routes are already drawn when eager loading (CI), so the appended route needs a reload
+Rails.application.reload_routes!
 
 RSpec.configure do |config|
   config.include ComponentHarness::Helper, type: :system
