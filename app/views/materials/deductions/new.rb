@@ -1,16 +1,14 @@
 # frozen_string_literal: true
 
 class Views::Materials::Deductions::New < Views::Base
-  def initialize(material:, quantity_log:, notice: nil)
+  def initialize(material:, quantity_log:)
     @material = material
     @quantity_log = quantity_log
-    @notice = notice
   end
 
   def view_template
     div(class: "mx-auto w-full max-w-sm pt-12") do
       render_material
-      render_notice
       render_form
     end
   end
@@ -27,10 +25,6 @@ class Views::Materials::Deductions::New < Views::Base
         number_with_precision(@material.quantity, strip_insignificant_zeros: true)
       end
     end
-  end
-
-  def render_notice
-    div(class: "mt-6 rounded-lg bg-green-50 px-3 py-2 text-sm text-green-700") { @notice } if @notice
   end
 
   def render_form

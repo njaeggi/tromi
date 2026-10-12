@@ -85,6 +85,9 @@ en:
         created_at: "Created at"
         updated_at: "Updated at"
     errors:
+      messages:
+        restrict_dependent_destroy:
+          has_many: "Cannot be deleted because it is still referenced by %{record}."
       models:
         material/quantity_log:
           attributes:
@@ -106,6 +109,10 @@ en:
     new: "New"
     save: Save
     cancel: "Cancel"
+    flash:
+      created: "%{record} has been created."
+      updated: "%{record} has been updated."
+      deleted: "%{record} has been deleted."
 
   components:
     products:

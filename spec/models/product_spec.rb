@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe Product, type: :model do
-  let(:product) { build(:product) }
+  let(:product) { build(:product, sku: "PRODUCT-12") }
 
   describe "validations" do
     it "is valid" do
@@ -70,6 +70,12 @@ RSpec.describe Product, type: :model do
 
     it "returns zero without materials" do
       expect(product.material_cost).to eq 0
+    end
+  end
+
+  describe "#to_s" do
+    it "returns name with sku" do
+      expect(product.to_s).to eq "Denim Jacket (PRODUCT-12)"
     end
   end
 

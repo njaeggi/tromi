@@ -25,6 +25,10 @@ RSpec.describe "Sessions", type: :request do
 
       expect(response).to redirect_to(new_session_path)
       expect(cookies[:session_id]).to be_nil
+
+      follow_redirect!
+
+      expect(response.body).to include("Try another email address or password.")
     end
   end
 

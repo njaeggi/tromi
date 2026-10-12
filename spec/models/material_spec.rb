@@ -106,7 +106,7 @@ RSpec.describe Material, type: :model do
 
       expect(material.destroy).to be false
       expect(material.errors.full_messages).to eq [
-        "Cannot delete record because dependent material quantity logs exist"
+        "Cannot be deleted because it is still referenced by material quantity logs."
       ]
     end
   end

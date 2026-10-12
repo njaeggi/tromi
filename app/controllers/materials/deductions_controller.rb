@@ -6,7 +6,7 @@ class Materials::DeductionsController < ApplicationController
   def new
     quantity_log = material.quantity_logs.new
 
-    render Views::Materials::Deductions::New.new(material:, quantity_log:, notice: flash[:notice])
+    render Views::Materials::Deductions::New.new(material:, quantity_log:)
   end
 
   def create

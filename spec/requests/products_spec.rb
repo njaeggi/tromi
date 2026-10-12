@@ -48,6 +48,10 @@ RSpec.describe "Products", type: :request do
       end.to change(Product, :count).by(1).and change(BillOfMaterial, :count).by(1)
 
       expect(response).to redirect_to(products_path)
+
+      follow_redirect!
+
+      expect(response.body).to include("Denim Vest (PRODUCT-99) has been created.")
     end
 
     it "ignores blank bill of material rows" do
@@ -114,6 +118,10 @@ RSpec.describe "Products", type: :request do
       expect(response).to redirect_to(products_path)
       expect(product.reload.name).to eq "Denim Vest"
       expect(bill_of_material.reload.quantity).to eq 4
+
+      follow_redirect!
+
+      expect(response.body).to include("Denim Vest (#{product.sku}) has been updated.")
     end
 
     it "removes bill of material" do
@@ -142,6 +150,27 @@ RSpec.describe "Products", type: :request do
         delete product_path(product)
       end.to change(Product, :count).by(-1)
       expect(response).to redirect_to(products_path)
+      expect(response).to have_http_status(:see_other)
+
+      follow_redirect!
+
+      expect(response.body).to include("Denim Jacket (#{product.sku}) has been deleted.")
+    end
+
+    it "does show alert message if destroy fails" do
+      Product.before_destroy do
+        errors.add(:base, "Cannot be deleted because I want to")
+        throw(:abort)
+      end
+
+      delete product_path(product)
+
+      expect(response).to redirect_to(products_path)
+      expect(response).to have_http_status(:see_other)
+
+      follow_redirect!
+
+      expect(response.body).to include("Cannot be deleted because I want to")
     end
   end
 end

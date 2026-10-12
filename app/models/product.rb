@@ -10,6 +10,8 @@ class Product < ApplicationRecord
   validates :sku, uniqueness: true
   validate :unique_materials
 
+  def to_s = "#{name} (#{sku})"
+
   def material_cost = bill_of_materials.sum(&:cost)
 
   private

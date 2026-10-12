@@ -40,6 +40,10 @@ RSpec.describe "Materials", type: :request do
         }
       end.to change(Material::Trim, :count).by(1)
       expect(response).to redirect_to(materials_path)
+
+      follow_redirect!
+
+      expect(response.body).to include("Metal Button (TRIM-99) has been created.")
     end
 
     it "renders form again when invalid" do
@@ -70,6 +74,10 @@ RSpec.describe "Materials", type: :request do
       end.to change { fabric.reload.name }.to "Updated Denim"
 
       expect(response).to redirect_to(materials_path)
+
+      follow_redirect!
+
+      expect(response.body).to include("Updated Denim (#{fabric.sku}) has been updated.")
     end
 
     it "ignores unit_cost" do
@@ -98,6 +106,27 @@ RSpec.describe "Materials", type: :request do
         delete material_path(trim)
       end.to change(Material, :count).by(-1)
       expect(response).to redirect_to(materials_path)
+      expect(response).to have_http_status(:see_other)
+
+      follow_redirect!
+
+      expect(response.body).to include("Corozo Button (#{trim.sku}) has been deleted.")
+    end
+
+    it "does show alert message if destroy fails" do
+      Material.before_destroy do
+        errors.add(:base, "Cannot be deleted because I want to")
+        throw(:abort)
+      end
+
+      delete material_path(fabric)
+
+      expect(response).to redirect_to(materials_path)
+      expect(response).to have_http_status(:see_other)
+
+      follow_redirect!
+
+      expect(response.body).to include("Cannot be deleted because I want to")
     end
   end
 end

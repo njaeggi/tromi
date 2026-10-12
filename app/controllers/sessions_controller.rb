@@ -7,11 +7,7 @@ class SessionsController < ApplicationController
   }
 
   def new
-    render Views::Sessions::New.new(
-      email_address: params[:email_address],
-      alert: flash[:alert],
-      notice: flash[:notice]
-    )
+    render Views::Sessions::New.new(email_address: params[:email_address])
   end
 
   def create

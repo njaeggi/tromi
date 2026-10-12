@@ -18,7 +18,7 @@ class ProductsController < ApplicationController
     product.attributes = product_params
 
     if product.save
-      redirect_to products_path
+      redirect_to products_path, notice: record_notice(product, :created)
     else
       render Views::Products::New.new(product:, materials:), status: :unprocessable_content
     end
@@ -26,15 +26,18 @@ class ProductsController < ApplicationController
 
   def update
     if product.update(product_params)
-      redirect_to products_path
+      redirect_to products_path, notice: record_notice(product, :updated)
     else
       render Views::Products::Edit.new(product:, materials:), status: :unprocessable_content
     end
   end
 
   def destroy
-    product.destroy
-    redirect_to products_path
+    if product.destroy
+      redirect_to products_path, notice: record_notice(product, :deleted), status: :see_other
+    else
+      redirect_to products_path, alert: product.errors.full_messages.to_sentence, status: :see_other
+    end
   end
 
   private

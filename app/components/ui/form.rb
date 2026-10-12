@@ -3,7 +3,7 @@
 class Components::Ui::Form < Components::Base
   FIELDS_CLASSES = "flex flex-col gap-5"
   ACTIONS_CLASSES = "mt-6 flex items-center gap-2"
-  BASE_ERRORS_CLASSES = "mb-6 flex gap-3 rounded-xl border border-red-300 bg-red-100 px-4 py-3 " \
+  BASE_ERRORS_CLASSES = "mb-6 flex flex-col gap-1 rounded-xl border border-red-300 bg-red-100 px-4 py-3 " \
                         "text-sm font-medium text-red-800"
 
   delegate :object, to: :@form
@@ -88,11 +88,7 @@ class Components::Ui::Form < Components::Base
     return if messages.empty?
 
     div(class: BASE_ERRORS_CLASSES, role: "alert") do
-      span(class: "size-5 shrink-0 text-red-600") { render PhlexIcons::Icon.new("triangle-alert") }
-
-      div(class: "flex flex-col gap-1") do
-        messages.each { |message| p { message } }
-      end
+      messages.each { |message| p { message } }
     end
   end
 end
