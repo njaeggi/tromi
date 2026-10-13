@@ -20,8 +20,6 @@ gem "solid_queue"
 
 gem "bootsnap", require: false
 
-gem "kamal", require: false
-
 gem "thruster", require: false
 
 gem "image_processing", "~> 2.1"
