@@ -16,6 +16,7 @@ production:
   primary: &primary_production
     <<: *default
     database: tromi_production
+    host: <%= ENV.fetch("DB_HOST", "db") %>
     username: tromi
     password: <%= ENV["TROMI_DATABASE_PASSWORD"] %>
   cache:
