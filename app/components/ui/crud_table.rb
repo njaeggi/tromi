@@ -66,12 +66,16 @@ class Components::Ui::CrudTable < Components::Base
 
   def render_empty_row
     tr do
-      td(colspan: @table_headers.size, class: "px-5 py-16 text-center") do
+      td(colspan: column_count, class: "px-5 py-16 text-center") do
         div(class: "mx-auto mb-3 grid size-10 place-items-center rounded-full bg-background text-muted") do
           span(class: "size-5") { render PhlexIcons::Icon.new("inbox") }
         end
         p(class: "text-sm text-muted") { t(".empty") }
       end
     end
+  end
+
+  def column_count
+    @table_headers.size + (@action_header ? 1 : 0)
   end
 end
