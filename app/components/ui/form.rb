@@ -65,8 +65,12 @@ class Components::Ui::Form < Components::Base
     end
   end
 
-  def nested_fields_for(association, add_title:, &)
-    render Components::Ui::Form::NestedFields.new(form: self, association:, add_title:), &
+  def nested_fields_for(association, &)
+    render Components::Ui::Form::NestedFields.new(
+      form: self,
+      association:,
+      add_title: I18n.t("components.ui.form.nested_fields.add")
+    ), &
   end
 
   def field_for(field_class, attribute, **)

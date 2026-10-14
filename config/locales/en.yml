@@ -115,9 +115,6 @@ en:
       deleted: "%{record} has been deleted."
 
   components:
-    products:
-      form:
-        add_material: "Add material"
     ui:
       button:
         destroy:
@@ -127,6 +124,7 @@ en:
         empty: "No entries found"
       form:
         nested_fields:
+          add: "Add entry"
           remove: "Remove"
         select_field:
           placeholder: "Please select"

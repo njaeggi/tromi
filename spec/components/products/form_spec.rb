@@ -23,7 +23,7 @@ RSpec.describe Components::Products::Form do
     product.bill_of_materials.build(material: materials.first, quantity: 2.5)
 
     expect(page).to have_selector("h2", text: "Materials")
-    expect(page).to have_button("Add material")
+    expect(page).to have_button("Add entry")
     expect(page).to have_select(
       "product[bill_of_materials_attributes][0][material_id]", selected: "Black Washed Denim (FABRIC-1)"
     )

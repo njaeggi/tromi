@@ -7,7 +7,7 @@ RSpec.describe Components::Ui::Form::NestedFields do
 
   subject(:html) do
     Components::Ui::Form.new(model: product, path: products_path) do |form|
-      form.nested_fields_for(:bill_of_materials, add_title: "Add row") do |nested_form|
+      form.nested_fields_for(:bill_of_materials) do |nested_form|
         nested_form.number_field :quantity
       end
     end.render_in(view_context)
@@ -20,7 +20,7 @@ RSpec.describe Components::Ui::Form::NestedFields do
   end
 
   it "renders add button" do
-    expect(page).to have_button("Add row")
+    expect(page).to have_button("Add entry")
     expect(page).to have_selector("button[type=\"button\"][data-action=\"nested-form#add\"]")
   end
 

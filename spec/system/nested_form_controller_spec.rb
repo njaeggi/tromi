@@ -6,7 +6,7 @@ RSpec.describe "nested form controller", type: :system do
   def render_nested_fields(product)
     render_component do
       render Components::Ui::Form.new(model: product, path: products_path) do |form|
-        form.nested_fields_for(:bill_of_materials, add_title: "Add row") do |nested_form|
+        form.nested_fields_for(:bill_of_materials) do |nested_form|
           nested_form.number_field :quantity
         end
       end
@@ -16,8 +16,8 @@ RSpec.describe "nested form controller", type: :system do
   it "add rows" do
     render_nested_fields(build(:product))
 
-    click_on "Add row"
-    click_on "Add row"
+    click_on "Add entry"
+    click_on "Add entry"
 
     expect(page).to have_selector("[data-nested-form-row]", count: 2)
   end
@@ -26,7 +26,7 @@ RSpec.describe "nested form controller", type: :system do
     it "removes new row" do
       render_nested_fields(build(:product))
 
-      click_on "Add row"
+      click_on "Add entry"
       all("button[data-action=\"nested-form#remove\"]").first.click
 
       expect(page).to have_no_selector("[data-nested-form-row]")

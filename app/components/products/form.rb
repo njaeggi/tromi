@@ -28,7 +28,7 @@ class Components::Products::Form < Components::Base
     section(class: "flex flex-col gap-3") do
       h2(class: "text-sm font-semibold text-primary") { Product.human_attribute_name(:bill_of_materials) }
 
-      form.nested_fields_for(:bill_of_materials, add_title: t(".add_material")) do |nested_form|
+      form.nested_fields_for(:bill_of_materials) do |nested_form|
         render Components::Products::BillOfMaterialFields.new(form: nested_form, materials: @materials)
       end
     end
