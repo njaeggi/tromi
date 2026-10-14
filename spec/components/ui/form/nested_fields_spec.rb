@@ -4,10 +4,11 @@ require "rails_helper"
 
 RSpec.describe Components::Ui::Form::NestedFields do
   let(:product) { build(:product) }
+  let(:sortable) { false }
 
   subject(:html) do
     Components::Ui::Form.new(model: product, path: products_path) do |form|
-      form.nested_fields_for(:bill_of_materials) do |nested_form|
+      form.nested_fields_for(:bill_of_materials, sortable:) do |nested_form|
         nested_form.number_field :quantity
       end
     end.render_in(view_context)
@@ -30,6 +31,10 @@ RSpec.describe Components::Ui::Form::NestedFields do
 
   it "renders no rows without records" do
     expect(page).to have_no_selector("[data-nested-form-target=\"rows\"] [data-nested-form-row]")
+  end
+
+  it "renders no sortable controller" do
+    expect(page).to have_no_selector("[data-controller=\"sortable\"]")
   end
 
   context "with records" do
@@ -67,6 +72,21 @@ RSpec.describe Components::Ui::Form::NestedFields do
       product.bill_of_materials.load.first.mark_for_destruction
 
       expect(page).to have_selector("[data-nested-form-row][hidden]", visible: :hidden)
+    end
+  end
+
+  context "sortable" do
+    let(:sortable) { true }
+
+    before { product.bill_of_materials.build(quantity: 2.5, position: 3) }
+
+    it "renders sort handle and position field" do
+      expect(page).to have_selector("[data-controller=\"sortable\"]")
+      expect(page).to have_selector("[data-nested-form-row] [data-sortable-handle]")
+      expect(page).to have_selector(
+        "[name=\"product[bill_of_materials_attributes][0][position]\"][value=\"3\"]",
+        visible: :hidden
+      )
     end
   end
 end

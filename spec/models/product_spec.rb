@@ -42,6 +42,15 @@ RSpec.describe Product, type: :model do
     end
   end
 
+  describe "#bill_of_materials" do
+    it "orders by position" do
+      bill_of_material2 = create(:bill_of_material, product: product, position: 1)
+      bill_of_material1 = create(:bill_of_material, product: product, position: 0)
+
+      expect(product.bill_of_materials).to eq [bill_of_material1, bill_of_material2]
+    end
+  end
+
   describe "#bill_of_materials_attributes=" do
     let(:material) { create(:fabric) }
 
@@ -52,7 +61,7 @@ RSpec.describe Product, type: :model do
     end
 
     it "ignores blank rows" do
-      product.bill_of_materials_attributes = [{ material_id: "", quantity: "" }]
+      product.bill_of_materials_attributes = [{ material_id: "", quantity: 4, position: 1 }]
 
       expect(product.bill_of_materials).to be_empty
     end

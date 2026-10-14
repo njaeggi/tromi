@@ -7,6 +7,7 @@ export default class extends Controller {
   add() {
     const content = this.templateTarget.innerHTML.replaceAll(this.placeholderValue, Date.now().toString())
     this.rowsTarget.insertAdjacentHTML("beforeend", content)
+    this.dispatch("added", { target: this.rowsTarget })
   }
 
   remove(event) {

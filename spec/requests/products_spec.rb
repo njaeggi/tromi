@@ -14,8 +14,6 @@ RSpec.describe "Products", type: :request do
 
   describe "GET#index" do
     it "renders table" do
-      bill_of_material
-
       get products_path
 
       expect(response).to have_http_status(:success)
@@ -41,7 +39,7 @@ RSpec.describe "Products", type: :request do
             name: "Denim Vest",
             sku: "PRODUCT-99",
             bill_of_materials_attributes: {
-              "0" => { material_id: fabric.id, quantity: 1.5 }
+              "0" => { material_id: fabric.id, quantity: 1.5, position: 1 }
             }
           }
         }
@@ -61,7 +59,7 @@ RSpec.describe "Products", type: :request do
             name: "Denim Vest",
             sku: "PRODUCT-99",
             bill_of_materials_attributes: {
-              "0" => { material_id: "", quantity: "" }
+              "0" => { material_id: "" }
             }
           }
         }
@@ -110,7 +108,7 @@ RSpec.describe "Products", type: :request do
         product: {
           name: "Denim Vest",
           bill_of_materials_attributes: {
-            "0" => { id: bill_of_material.id, quantity: 4 }
+            "0" => { id: bill_of_material.id, quantity: 4, position: 0 }
           }
         }
       }

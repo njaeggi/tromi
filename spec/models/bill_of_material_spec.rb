@@ -31,6 +31,20 @@ RSpec.describe BillOfMaterial, type: :model do
       expect(bill_of_material.errors.full_messages).to eq ["Quantity must be greater than 0"]
     end
 
+    it "is invalid without position" do
+      bill_of_material.position = nil
+
+      expect(bill_of_material).to be_invalid
+      expect(bill_of_material.errors.full_messages).to eq ["Position is not a number"]
+    end
+
+    it "is invalid with negative position" do
+      bill_of_material.position = -1
+
+      expect(bill_of_material).to be_invalid
+      expect(bill_of_material.errors.full_messages).to eq ["Position must be greater than or equal to 0"]
+    end
+
     it "is invalid with duplicate material for same product" do
       existing = create(:bill_of_material)
       bill_of_material = build(:bill_of_material, product: existing.product, material: existing.material)

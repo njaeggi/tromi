@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
 class Product < ApplicationRecord
-  has_many :bill_of_materials, inverse_of: :product, dependent: :destroy
+  has_many :bill_of_materials, -> { order(:position) }, inverse_of: :product,
+                                                        dependent: :destroy
   has_many :materials, through: :bill_of_materials
 
-  accepts_nested_attributes_for :bill_of_materials, reject_if: :all_blank, allow_destroy: true
+  accepts_nested_attributes_for :bill_of_materials,
+                                reject_if: ->(attributes) { attributes[:id].blank? && attributes[:material_id].blank? },
+                                allow_destroy: true
 
   validates :name, :sku, presence: true
   validates :sku, uniqueness: true
