@@ -16,7 +16,7 @@ class Components::Layout::Menu::Mobile < Components::Layout::Menu
         render PhlexIcons::Icon.new("x", class: "hidden size-5 group-open:block")
       end
 
-      nav(class: PANEL_CLASSES, data: { turbo_frame: "main_content", action: "click->details#close" }) do
+      nav(class: PANEL_CLASSES, data: { action: "click->details#close" }) do
         ul(class: "flex flex-col gap-1") { render_items }
         ul(class: "mt-3 flex flex-col gap-1 border-t border-border pt-3") { render_bottom_items }
       end

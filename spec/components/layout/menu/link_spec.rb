@@ -14,6 +14,7 @@ RSpec.describe Components::Layout::Menu::Link do
       expect(html).to match(%r{<a href="/"[^>]*>.*<svg.*</a>}m)
       expect(html).to include "Dashboard"
       expect(html).to include "bg-surface"
+      expect(page).to have_selector("a[data-turbo-frame=\"main_content\"]")
     end
   end
 

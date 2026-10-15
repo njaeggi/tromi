@@ -6,7 +6,9 @@ class Components::Layout::Header < Components::Base
       div(class: "flex h-14 items-center justify-between px-4 sm:px-5") do
         div(class: "flex items-center gap-1") do
           render Components::Layout::Menu::Mobile.new
-          a(href: root_path, class: "text-sm font-semibold tracking-tight text-primary") { "Tromi" }
+          a(href: root_path, class: "text-sm font-semibold tracking-tight text-primary", data: { turbo_frame: "main_content" }) do 
+            "Tromi"
+          end
         end
 
         nav(class: "flex items-center gap-3") do

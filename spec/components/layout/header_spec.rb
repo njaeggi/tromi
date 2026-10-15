@@ -5,8 +5,8 @@ require "rails_helper"
 RSpec.describe Components::Layout::Header do
   subject(:html) { described_class.new.render_in(view_context) }
 
-  it "title links to the root page" do
-    expect(page).to have_link("Tromi", href: "/")
+  it "title link uses main content turbo frame" do
+    expect(page).to have_selector("a[data-turbo-frame=\"main_content\"]", text: "Tromi")
   end
 
   it "renders sign out button" do

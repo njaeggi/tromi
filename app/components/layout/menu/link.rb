@@ -15,7 +15,7 @@ class Components::Layout::Menu::Link < Components::Base
   end
 
   def view_template
-    a(href: @href, class: link_classes) do
+    a(href: @href, class: link_classes, data: { turbo_frame: "main_content" }) do
       span(class: icon_classes) { render PhlexIcons::Icon.new(@icon) }
       plain @title
     end
