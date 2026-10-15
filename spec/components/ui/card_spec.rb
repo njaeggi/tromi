@@ -19,4 +19,15 @@ RSpec.describe Components::Ui::Card do
       expect(page).to have_selector("section", text: "Card body")
     end
   end
+
+  context "without subtitle" do
+    subject(:html) do
+      described_class.new(title: "Stock").render_in(view_context) { "Card body" }
+    end
+
+    it "renders title only" do
+      expect(page).to have_selector("section h2", text: "Stock")
+      expect(page).to have_no_selector("section p")
+    end
+  end
 end

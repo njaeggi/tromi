@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe Components::Layout::NavLink do
+RSpec.describe Components::Layout::Menu::Link do
   subject(:html) do
     described_class.new(title: "Dashboard", href: "/", icon: "layout-dashboard", active: active).render_in(view_context)
   end

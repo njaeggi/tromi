@@ -2,12 +2,12 @@
 
 require "rails_helper"
 
-RSpec.describe "mobile nav", type: :system do
+RSpec.describe "mobile menu", type: :system do
   before do
     page.current_window.resize_to(390, 844)
 
     render_component do
-      header(class: "relative") { render Components::Layout::MobileNav.new }
+      header(class: "relative") { render Components::Layout::Menu::Mobile.new }
       p(class: "mt-96") { "Outside" }
     end
 

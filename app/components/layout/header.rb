@@ -5,7 +5,7 @@ class Components::Layout::Header < Components::Base
     header(class: "sticky top-0 z-30 w-full border-b border-border bg-surface/80 backdrop-blur-md") do
       div(class: "flex h-14 items-center justify-between px-4 sm:px-5") do
         div(class: "flex items-center gap-1") do
-          render Components::Layout::MobileNav.new
+          render Components::Layout::Menu::Mobile.new
           a(href: root_path, class: "text-sm font-semibold tracking-tight text-primary") { "Tromi" }
         end
 

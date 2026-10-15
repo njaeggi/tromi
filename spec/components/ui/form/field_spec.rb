@@ -31,11 +31,23 @@ RSpec.describe Components::Ui::Form::Field do
       expect(page).to have_no_selector(".text-red-600")
     end
 
+    it "does not render hint" do
+      expect(page).to have_no_selector(".text-xs.text-muted")
+    end
+
     context "with custom label" do
       let(:field_options) { { label: "Custom Label" } }
 
       it "renders custom label" do
         expect(page).to have_selector("label", text: "Custom Label")
+      end
+    end
+
+    context "with hint" do
+      let(:field_options) { { hint: "Shome important information" } }
+
+      it "renders hint" do
+        expect(page).to have_text "Shome important information"
       end
     end
   end

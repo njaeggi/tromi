@@ -1,9 +1,10 @@
 # frozen_string_literal: true
 
 class Components::Ui::Form < Components::Base
-  FIELDS_CLASSES = "flex flex-col gap-4 sm:gap-5"
-  ACTIONS_CLASSES = "mt-6 flex items-center gap-2"
-  BASE_ERRORS_CLASSES = "mb-6 flex flex-col gap-1 rounded-xl border border-red-300 bg-red-100 px-4 py-3 " \
+  FORM_CLASSES = "flex flex-col gap-4 sm:gap-5"
+  ROW_CLASSES = "grid gap-4 sm:auto-cols-fr sm:grid-flow-col sm:gap-5"
+  ACTIONS_CLASSES = "mt-2 flex items-center gap-2"
+  BASE_ERRORS_CLASSES = "flex flex-col gap-1 rounded-xl border border-red-300 bg-red-100 px-4 py-3 " \
                         "text-sm font-medium text-red-800"
 
   delegate :object, to: :@form
@@ -15,15 +16,15 @@ class Components::Ui::Form < Components::Base
   end
 
   def view_template
-    form_with model: @model, url: @path, **@html_options do |form|
+    form_with model: @model, url: @path, **@html_options, class: form_classes do |form|
       @form = form
       render_base_errors
       yield self
     end
   end
 
-  def fields(&)
-    div(class: FIELDS_CLASSES, &)
+  def row(&)
+    div(class: ROW_CLASSES, &)
   end
 
   def actions(&)
@@ -87,6 +88,10 @@ class Components::Ui::Form < Components::Base
   end
 
   private
+
+  def form_classes
+    [FORM_CLASSES, @html_options[:class]].compact.join(" ")
+  end
 
   def render_base_errors
     messages = object ? object.errors.full_messages_for(:base) : []

@@ -28,6 +28,9 @@ en:
       session:
         one: "Session"
         other: "Sessions"
+      setting:
+        one: "Setting"
+        other: "Settings"
       user:
         one: "User"
         other: "Users"
@@ -38,6 +41,7 @@ en:
         material: "Material"
         material_id: "Material"
         quantity: "Quantity"
+        position: "Position"
         created_at: "Created at"
         updated_at: "Updated at"
       material:
@@ -75,6 +79,12 @@ en:
         user_id: "User"
         ip_address: "IP address"
         user_agent: "User agent"
+        created_at: "Created at"
+        updated_at: "Updated at"
+      setting:
+        label_name: "Label name"
+        label_code: "Label code"
+        product_sku_pattern: "Product SKU pattern"
         created_at: "Created at"
         updated_at: "Updated at"
       user:
@@ -132,10 +142,11 @@ en:
   layout:
     header:
       sign_out: "Sign out"
-    left_nav:
+    menu:
       dashboard: "Dashboard"
       materials: "Materials"
       products: "Products"
+      settings: "Settings"
   views:
     dashboard:
       show:
@@ -172,6 +183,13 @@ en:
         title: "New product"
       edit:
         title: "Edit product"
+    settings:
+      edit:
+        title: "Settings"
+        groups:
+          general: "General"
+        hints:
+          product_sku_pattern: "Template for product SKUs"
     sessions:
       new:
         title: "Sign in"
@@ -182,6 +200,9 @@ en:
     deductions:
       create:
         success: "Deducted %{quantity} from stock."
+  settings:
+    update:
+      success: "Settings have been saved."
   sessions:
     create:
       invalid_credentials: "Try another email address or password."

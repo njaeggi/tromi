@@ -7,7 +7,7 @@ class Views::Materials::New < Views::Base
 
   def view_template
     div(class: "mb-6") do
-      render Components::Ui::Button::Back.new(materials_path, title: t("layout.left_nav.materials"), class: "mb-2")
+      render Components::Ui::Button::Back.new(materials_path, title: t("layout.menu.materials"), class: "mb-2")
       h1(class: "text-xl font-semibold tracking-tight sm:text-2xl") { t(".title") }
     end
 

@@ -13,12 +13,14 @@ class Components::Ui::Form::Field < Components::Base
   VALID_INPUT_CLASSES = "border-border hover:border-primary/25 focus:border-secondary focus:ring-secondary/10"
   INVALID_INPUT_CLASSES = "border-red-300 bg-red-50/40 focus:border-red-500 focus:ring-red-500/10"
 
+  HINT_CLASSES = "text-xs text-muted"
   ERROR_CLASSES = "flex items-center gap-1 text-xs font-medium text-red-600"
 
-  def initialize(form:, attribute:, label: nil, **html_options)
+  def initialize(form:, attribute:, label: nil, hint: nil, **html_options)
     @form = form
     @attribute = attribute
     @label = label
+    @hint = hint
     @html_options = { disabled: readonly? }.merge(html_options)
   end
 
@@ -26,6 +28,7 @@ class Components::Ui::Form::Field < Components::Base
     div(class: WRAPPER_CLASSES) do
       label(for: @form.field_id(@attribute), class: LABEL_CLASSES) { @label || default_label }
       render_input
+      render_hint
       render_errors
     end
   end
@@ -43,6 +46,12 @@ class Components::Ui::Form::Field < Components::Base
 
   def default_label
     @form.object ? @form.object.class.human_attribute_name(@attribute) : @attribute.to_s.humanize
+  end
+
+  def render_hint
+    return unless @hint
+
+    p(class: HINT_CLASSES) { @hint }
   end
 
   def errors

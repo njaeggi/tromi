@@ -17,18 +17,16 @@ class Views::Sessions::New < Views::Base
 
   def render_form
     render Components::Ui::Form.new(path: session_path, class: "mt-8", data: { turbo_frame: "_top" }) do |form|
-      form.fields do
-        form.email_field :email_address, label: t(".email_label"),
-                                         value: @email_address,
-                                         required: true,
-                                         autofocus: true,
-                                         autocomplete: "username"
-
-        form.password_field :password, label: t(".password_label"),
+      form.email_field :email_address, label: t(".email_label"),
+                                       value: @email_address,
                                        required: true,
-                                       autocomplete: "current-password",
-                                       maxlength: 72
-      end
+                                       autofocus: true,
+                                       autocomplete: "username"
+
+      form.password_field :password, label: t(".password_label"),
+                                     required: true,
+                                     autocomplete: "current-password",
+                                     maxlength: 72
 
       form.actions do
         form.submit t(".submit"), class: "w-full"

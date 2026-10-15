@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
-class Components::Layout::MobileNav < Components::Base
-  include Components::Layout::MenuItems
-
+class Components::Layout::Menu::Mobile < Components::Layout::Menu
   TOGGLE_CLASSES = "flex size-9 cursor-pointer list-none items-center justify-center rounded-lg text-primary " \
                    "transition-colors hover:bg-primary/[0.05] focus-visible:outline-none " \
                    "focus-visible:ring-2 focus-visible:ring-secondary/40 [&::-webkit-details-marker]:hidden"
@@ -18,9 +16,9 @@ class Components::Layout::MobileNav < Components::Base
         render PhlexIcons::Icon.new("x", class: "hidden size-5 group-open:block")
       end
 
-      # Links target the turbo frame, so the header is not re-rendered and the menu has to close itself
       nav(class: PANEL_CLASSES, data: { turbo_frame: "main_content", action: "click->details#close" }) do
-        ul(class: "flex flex-col gap-1") { render_menu_items }
+        ul(class: "flex flex-col gap-1") { render_items }
+        ul(class: "mt-3 flex flex-col gap-1 border-t border-border pt-3") { render_bottom_items }
       end
     end
   end

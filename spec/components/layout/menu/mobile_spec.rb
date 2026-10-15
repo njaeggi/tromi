@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe Components::Layout::MobileNav do
+RSpec.describe Components::Layout::Menu::Mobile do
   subject(:html) { described_class.new.render_in(view_context) }
 
   it "renders toggle" do
@@ -13,6 +13,7 @@ RSpec.describe Components::Layout::MobileNav do
     expect(page).to have_link("Dashboard", href: "/", visible: false)
     expect(page).to have_link("Materials", href: "/materials", visible: false)
     expect(page).to have_link("Products", href: "/products", visible: false)
+    expect(page).to have_link("Settings", href: "/settings/edit", visible: false)
   end
 
   it "marks link for current page as active" do

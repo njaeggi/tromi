@@ -9,11 +9,9 @@ class Components::Products::Form < Components::Base
 
   def view_template
     render Components::Ui::Form.new(model: @product, path: @path) do |form|
-      form.fields do
-        form.text_field :name
-        form.text_field :sku
-        render_bill_of_materials(form)
-      end
+      form.text_field :name
+      form.text_field :sku
+      render_bill_of_materials(form)
 
       form.actions do
         form.submit t("global.save")
