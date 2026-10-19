@@ -27,7 +27,7 @@ class Views::Materials::Index < Views::Base
   private
 
   def render_qr_codes_button
-    render Components::Ui::Button::Navigate.new(
+    Ui::Button::Navigate(
       material_qr_codes_path,
       title: t(".qr_codes"),
       icon: "qr-code",
@@ -37,7 +37,7 @@ class Views::Materials::Index < Views::Base
   end
 
   def render_new_material_button
-    render Components::Ui::Button::Dropdown.new(title: t("global.new"), icon: "plus") do |dropdown|
+    Ui::Button::Dropdown(title: t("global.new"), icon: "plus") do |dropdown|
       Material::TYPES.each do |type|
         dropdown.item(type.constantize.model_name.human, new_material_path(type:))
       end
@@ -45,8 +45,7 @@ class Views::Materials::Index < Views::Base
   end
 
   def render_table
-    render Components::Ui::CrudTable.new(@materials, table_headers: TABLE_HEADERS,
-                                                     action_header: true) do |material, table|
+    Ui::CrudTable(@materials, table_headers: TABLE_HEADERS, action_header: true) do |material, table|
       table.cell do
         div(class: "font-medium") { material.name }
         div(class: "mt-0.5 font-mono text-xs text-muted") { material.sku }
@@ -61,11 +60,11 @@ class Views::Materials::Index < Views::Base
       end
 
       table.actions_cell do
-        render Components::Ui::Button::Navigate.new(
+        Ui::Button::Navigate(
           material_qr_code_path(material), icon: "qr-code", variant: :outline, data: { turbo: "false" }
         )
-        render Components::Ui::Button::Edit.new(edit_material_path(material))
-        render Components::Ui::Button::Destroy.new(material_path(material))
+        Ui::Button::Edit(edit_material_path(material))
+        Ui::Button::Destroy(material_path(material))
       end
     end
   end

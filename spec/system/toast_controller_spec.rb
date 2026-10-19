@@ -7,7 +7,7 @@ RSpec.describe "toast controller", type: :system do
     stub_const("Components::Ui::Flash::TOAST_DELAY", 1_000)
 
     render_component do
-      render Components::Ui::Flash.new(alert: "Something went wrong")
+      Components::Ui::Flash(alert: "Something went wrong")
     end
   end
 

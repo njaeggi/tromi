@@ -8,8 +8,8 @@ class Views::Settings::Edit < Views::Base
   def view_template
     h1(class: "mb-6 text-xl font-semibold tracking-tight sm:text-2xl") { t(".title") }
 
-    render Components::Ui::Form.new(model: @setting, path: settings_path) do |form|
-      render Components::Ui::Card.new(title: t(".groups.general")) do
+    Ui::Form(model: @setting, path: settings_path) do |form|
+      Ui::Card(title: t(".groups.general")) do
         form.row do
           form.text_field :label_name
           form.text_field :label_code

@@ -22,7 +22,7 @@ class Views::Dashboard::Show < Views::Base
   end
 
   def render_stat(key, value)
-    render Components::Ui::Card.new(title: t(".#{key}.title"), subtitle: t(".#{key}.subtitle")) do
+    Ui::Card(title: t(".#{key}.title"), subtitle: t(".#{key}.subtitle")) do
       div(class: "text-2xl font-semibold tracking-tight text-primary") { value }
     end
   end

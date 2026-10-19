@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe "nested form controller", type: :system do
   def render_nested_fields(product)
     render_component do
-      render Components::Ui::Form.new(model: product, path: products_path) do |form|
+      Components::Ui::Form(model: product, path: products_path) do |form|
         form.nested_fields_for(:bill_of_materials) do |nested_form|
           nested_form.number_field :quantity
         end

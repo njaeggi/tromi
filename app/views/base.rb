@@ -10,7 +10,7 @@ class Views::Base < Components::Base
 
   def around_template(&)
     if render_layout?
-      render(Components::Layout::Application.new(**layout_options)) { main_content(&) }
+      Layout::Application(**layout_options) { main_content(&) }
     else
       main_content(&)
     end
@@ -24,7 +24,7 @@ class Views::Base < Components::Base
 
   def main_content
     turbo_frame_tag "main_content", data: { turbo_action: "advance" } do
-      render Components::Ui::Flash.new(alert: flash[:alert], notice: flash[:notice])
+      Ui::Flash(alert: flash[:alert], notice: flash[:notice])
       yield
     end
   end

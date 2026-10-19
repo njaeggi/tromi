@@ -24,7 +24,7 @@ class Views::Sessions::New < Views::Base
   def layout_options = { requires_reload: true }
 
   def render_form
-    render Components::Ui::Form.new(path: session_path, class: "mt-8", data: { turbo_frame: "_top" }) do |form|
+    Ui::Form(path: session_path, class: "mt-8", data: { turbo_frame: "_top" }) do |form|
       form.email_field :email_address, label: t(".email_label"),
                                        value: @email_address,
                                        required: true,

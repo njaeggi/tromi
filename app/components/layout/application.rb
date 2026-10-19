@@ -46,7 +46,7 @@ class Components::Layout::Application < Components::Base
 
   def render_body(&)
     if navigation?
-      render Components::Layout::Header.new
+      Layout::Header()
 
       div(class: "flex min-h-[calc(100vh-3.5rem)]") do
         render Components::Layout::Menu::LeftNav.new

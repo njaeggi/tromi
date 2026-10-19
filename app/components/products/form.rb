@@ -8,7 +8,7 @@ class Components::Products::Form < Components::Base
   end
 
   def view_template
-    render Components::Ui::Form.new(model: @product, path: @path) do |form|
+    Ui::Form(model: @product, path: @path) do |form|
       form.text_field :name
       if Setting.instance.product_sku_pattern
         form.number_field :sku_number
@@ -31,7 +31,7 @@ class Components::Products::Form < Components::Base
       h2(class: "text-sm font-semibold text-primary") { Product.human_attribute_name(:bill_of_materials) }
 
       form.nested_fields_for(:bill_of_materials, sortable: true) do |nested_form|
-        render Components::Products::BillOfMaterialFields.new(form: nested_form, materials: @materials)
+        Products::BillOfMaterialFields(form: nested_form, materials: @materials)
       end
     end
   end

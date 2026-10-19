@@ -45,7 +45,7 @@ class Components::Materials::Form < Components::Base
   end
 
   def view_template
-    render Components::Ui::Form.new(model: @material, path: @path, scope: "material") do |form|
+    Ui::Form(model: @material, path: @path, scope: "material") do |form|
       FIELDS.fetch(@material.type).each do |kind, attribute, html_options|
         form.public_send(kind, attribute, **(html_options || {}))
       end
