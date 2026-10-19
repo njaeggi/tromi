@@ -26,4 +26,27 @@ RSpec.describe Setting, type: :model do
       end
     end
   end
+
+  describe "validations" do
+    let(:setting) { build(:setting) }
+
+    it "is valid with known product_sku_pattern placeholder" do
+      setting.product_sku_pattern = "PRODUCT-{sku_number}"
+
+      expect(setting).to be_valid
+    end
+
+    it "is valid without product_sku_pattern placeholder" do
+      setting.product_sku_pattern = "PRODUCT-001"
+
+      expect(setting).to be_valid
+    end
+
+    it "is invalid with unknown product_sku_pattern placeholder" do
+      setting.product_sku_pattern = "PRODUCT-{doesntexist}"
+
+      expect(setting).to be_invalid
+      expect(setting.errors.full_messages).to eq ["Product SKU pattern contains invalid placeholders: {doesntexist}"]
+    end
+  end
 end

@@ -12,7 +12,15 @@ RSpec.describe Components::Products::Form do
 
   it "renders product fields" do
     expect(page).to have_field("Name")
-    expect(page).to have_field("SKU")
+    expect(page).to have_field("SKU", exact: true)
+    expect(page).to have_no_field("SKU number")
+  end
+
+  it "renders sku number instead of sku with sku pattern" do
+    create(:setting, product_sku_pattern: "PRODUCT-{sku_number}")
+
+    expect(page).to have_field("SKU number")
+    expect(page).to have_no_field("SKU", exact: true)
   end
 
   it "renders submit button" do

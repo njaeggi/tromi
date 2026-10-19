@@ -70,6 +70,7 @@ en:
       product:
         name: "Name"
         sku: "SKU"
+        sku_number: "SKU number"
         bill_of_materials: "Materials"
         materials: "Materials"
         created_at: "Created at"
@@ -105,6 +106,10 @@ en:
               not_enough_stock: "can't exceed the current stock level"
         product:
           duplicate_material: "Bill of materials can't contain the same material twice"
+        setting:
+          attributes:
+            product_sku_pattern:
+              invalid_placeholders: "contains invalid placeholders: %{placeholders}"
 
   number:
     currency:
@@ -189,7 +194,7 @@ en:
         groups:
           general: "General"
         hints:
-          product_sku_pattern: "Template for product SKUs"
+          product_sku_pattern: "Template for generated product SKUs, e.g. PRODUCT-{sku_number}. Available placeholders are: %{placeholders}."
     sessions:
       new:
         title: "Sign in"

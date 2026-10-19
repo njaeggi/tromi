@@ -24,7 +24,7 @@ RSpec.describe "Settings", type: :request do
         setting: {
           label_name: "Tromi",
           label_code: "TRM",
-          product_sku_pattern: "{label_code}-001"
+          product_sku_pattern: "PRODUCT-{sku_number}"
         }
       }
 
@@ -32,7 +32,7 @@ RSpec.describe "Settings", type: :request do
       expect(Setting.instance).to have_attributes(
         label_name: "Tromi",
         label_code: "TRM",
-        product_sku_pattern: "{label_code}-001"
+        product_sku_pattern: "PRODUCT-{sku_number}"
       )
 
       follow_redirect!

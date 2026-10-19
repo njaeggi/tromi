@@ -10,7 +10,11 @@ class Components::Products::Form < Components::Base
   def view_template
     render Components::Ui::Form.new(model: @product, path: @path) do |form|
       form.text_field :name
-      form.text_field :sku
+      if Setting.instance.product_sku_pattern
+        form.number_field :sku_number
+      else
+        form.text_field :sku
+      end
       render_bill_of_materials(form)
 
       form.actions do

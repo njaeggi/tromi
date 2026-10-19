@@ -32,6 +32,29 @@ RSpec.describe Product, type: :model do
       expect(product.errors.full_messages).to eq ["SKU has already been taken"]
     end
 
+    it "is invalid without a sku number if pattern is defined" do
+      Setting.instance.update!(product_sku_pattern: "PRODUCT_{sku_number}")
+      product.sku_number = nil
+
+      expect(product).to be_invalid
+      expect(product.errors.full_messages).to eq ["SKU number can't be blank"]
+    end
+
+    it "is invalid with a negative sku number" do
+      product.sku_number = -1
+
+      expect(product).to be_invalid
+      expect(product.errors.full_messages).to eq ["SKU number must be greater than 0"]
+    end
+
+    it "is invalid with duplicate sku number" do
+      create(:product, sku_number: 5)
+      product.sku_number = 5
+
+      expect(product).to be_invalid
+      expect(product.errors.full_messages).to eq ["SKU number has already been taken"]
+    end
+
     it "is invalid with duplicate material" do
       material = build(:fabric)
       product.bill_of_materials.build(material:, quantity: 1)
@@ -39,6 +62,40 @@ RSpec.describe Product, type: :model do
 
       expect(product).to be_invalid
       expect(product.errors.full_messages).to eq ["Bill of materials can't contain the same material twice"]
+    end
+  end
+
+  describe "readonly" do
+    before do
+      product.save!
+    end
+
+    it "unit_cost is readonly" do
+      expect { product.sku_number = 1 }.to raise_error(ActiveRecord::ReadonlyAttributeError)
+    end
+  end
+
+  describe "#generate_sku" do
+    context "with sku pattern" do
+      before { create(:setting, product_sku_pattern: "PRODUCT-{sku_number}") }
+
+      it "generates sku on create and keeps it on update" do
+        product.sku_number = 420
+        product.save!
+
+        expect(product.sku).to eq "PRODUCT-420"
+
+        Setting.instance.update!(product_sku_pattern: "SOMENEWPATTERN-{sku_number}")
+        product.update!(name: "Foo")
+
+        expect(product.reload.sku).to eq "PRODUCT-420"
+      end
+    end
+
+    it "keeps manual sku without sku pattern" do
+      product.save!
+
+      expect(product.sku).to eq "PRODUCT-12"
     end
   end
 

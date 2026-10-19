@@ -44,7 +44,7 @@ class ProductsController < ApplicationController
 
   def product_params
     params.expect(product: [
-                    :name, :sku, {
+                    :name, :sku, :sku_number, {
                       bill_of_materials_attributes: [
                         [:id, :material_id, :quantity, :position, :_destroy]
                       ]

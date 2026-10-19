@@ -14,7 +14,8 @@ class Views::Settings::Edit < Views::Base
           form.text_field :label_name
           form.text_field :label_code
         end
-        form.text_field :product_sku_pattern, hint: t(".hints.product_sku_pattern")
+        form.text_field :product_sku_pattern,
+                        hint: t(".hints.product_sku_pattern", placeholders: available_placeholders)
       end
 
       form.actions do
@@ -22,4 +23,8 @@ class Views::Settings::Edit < Views::Base
       end
     end
   end
+
+  private
+
+  def available_placeholders = ::Products::SkuGenerator::PLACEHOLDERS.keys.map { "{#{it}}" }.join(", ")
 end

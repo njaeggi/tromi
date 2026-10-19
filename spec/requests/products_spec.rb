@@ -38,6 +38,7 @@ RSpec.describe "Products", type: :request do
           product: {
             name: "Denim Vest",
             sku: "PRODUCT-99",
+            sku_number: 99,
             bill_of_materials_attributes: {
               "0" => { material_id: fabric.id, quantity: 1.5, position: 1 }
             }
