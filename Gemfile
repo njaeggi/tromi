@@ -35,6 +35,8 @@ gem "prawn-qrcode", "~> 0.6"
 
 gem "rqrcode", "~> 3.2"
 
+gem "countries", "~> 8.1"
+
 group :development, :test do
   gem "debug", platforms: [:mri, :windows], require: "debug/prelude"
 
