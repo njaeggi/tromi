@@ -10,6 +10,8 @@ RSpec.describe Components::Layout::Menu::Mobile do
   end
 
   it "renders link for each menu item" do
+    expect(page).to have_selector("nav[data-controller=\"menu\"]", visible: false)
+
     expect(page).to have_link("Dashboard", href: "/", visible: false)
     expect(page).to have_link("Materials", href: "/materials", visible: false)
     expect(page).to have_link("Products", href: "/products", visible: false)
@@ -17,7 +19,14 @@ RSpec.describe Components::Layout::Menu::Mobile do
   end
 
   it "marks link for current page as active" do
-    expect(page.find_link("Dashboard", visible: false)[:class]).to include("bg-surface")
-    expect(page.find_link("Materials", visible: false)[:class]).not_to include("bg-surface")
+    expect(page.find_link("Dashboard", visible: false)[:"aria-current"]).to eq("page")
+    expect(page.find_link("Materials", visible: false)[:"aria-current"]).to be_nil
+  end
+
+  it "marks parent link active on nested page" do
+    view_context.request.path = "/materials/1/edit"
+
+    expect(page.find_link("Materials", visible: false)[:"aria-current"]).to eq("page")
+    expect(page.find_link("Dashboard", visible: false)[:"aria-current"]).to be_nil
   end
 end

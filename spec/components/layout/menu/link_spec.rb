@@ -13,7 +13,7 @@ RSpec.describe Components::Layout::Menu::Link do
     it "renders the link with the title and icon" do
       expect(html).to match(%r{<a href="/"[^>]*>.*<svg.*</a>}m)
       expect(html).to include "Dashboard"
-      expect(html).to include "bg-surface"
+      expect(page).to have_selector("a[aria-current=\"page\"][data-menu-target=\"link\"]")
       expect(page).to have_selector("a[data-turbo-frame=\"main_content\"]")
     end
   end
@@ -21,8 +21,8 @@ RSpec.describe Components::Layout::Menu::Link do
   context "inactive" do
     let(:active) { false }
 
-    it "does not have active styling" do
-      expect(html).not_to include "bg-surface"
+    it "does not mark link as current page" do
+      expect(page).to have_no_selector("a[aria-current]")
     end
   end
 end

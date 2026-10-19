@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Components::Layout::Menu < Components::Base
+  include Phlex::Rails::Helpers::Request
+
   ITEMS = [
     { i18n_key: :dashboard, path: :root_path, icon: "layout-dashboard" },
     { i18n_key: :materials, path: :materials_path, icon: "boxes" },
@@ -10,6 +12,16 @@ class Components::Layout::Menu < Components::Base
   BOTTOM_ITEMS = [
     { i18n_key: :settings, path: :edit_settings_path, icon: "settings" }
   ].freeze
+
+  # We use turbo:load to update the menu active state because the menu itself is
+  # is rarely rerendered when using the app itself due to everything being rendered
+  # through a turbo frame.
+  #
+  # We can't use connect() on the menu_controller for this case because that only triggers
+  # when the controller is added to the DOM
+  # The controller sits on the menu so outside the frame and is not "readded" on each page
+  # load
+  CONTROLLER_ACTIONS = "turbo:load@document->menu#update"
 
   def view_template
     raise NotImplementedError, "#{self.class} must implement #view_template"
@@ -34,7 +46,14 @@ class Components::Layout::Menu < Components::Base
       title: t("layout.menu.#{item[:i18n_key]}"),
       href: path,
       icon: item[:icon],
-      active: current_page?(path)
+      active: active?(path)
     )
   end
+
+  # Renders the active link on full page loads
+  # turbo:load only fires once all assets are loaded which adds a small delay
+  # Essentially the active link is reset by the turbo:load again as soon as
+  # the page is fully loaded but I have not found a better way to get rid of the
+  # flickering in the frames before the page is fully loaded
+  def active?(path) = request.path == path || request.path.start_with?("#{path}/")
 end

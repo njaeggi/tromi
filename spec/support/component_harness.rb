@@ -13,6 +13,8 @@ module ComponentHarness
   end
 
   class View < Components::Base
+    include Phlex::Rails::Helpers::TurboFrameTag
+
     def initialize(content:)
       super()
       @content = content
@@ -33,7 +35,7 @@ module ComponentHarness
 end
 
 Rails.application.routes.append do
-  get "component_harness" => "component_harness/pages#show"
+  get "component_harness(/*path)" => "component_harness/pages#show"
 end
 # Routes are already drawn when eager loading (CI), so the appended route needs a reload
 Rails.application.reload_routes!
