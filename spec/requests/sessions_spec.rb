@@ -11,6 +11,12 @@ RSpec.describe "Sessions", type: :request do
       expect(response).to have_http_status(:success)
     end
 
+    it "requires full page reload even for turbo frame request" do
+      get new_session_path, headers: { "Turbo-Frame" => "main_content" }
+
+      expect(response.body).to include("<meta name=\"turbo-visit-control\" content=\"reload\">")
+    end
+
     it "redirects to dashboard when signed in" do
       sign_in_as(user)
 

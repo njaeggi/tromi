@@ -1,11 +1,19 @@
 # frozen_string_literal: true
 
 class Views::Sessions::New < Views::Base
+  register_value_helper :turbo_page_requires_reload
+
   def initialize(email_address: nil)
     @email_address = email_address
   end
 
   def view_template
+    # Turbo frame requests with an expired session get redirected here. 
+    # 
+    # Forcing a reload makes turbo break out of the frame instead of
+    # rendering the login inside the app.
+    turbo_page_requires_reload
+
     div(class: "mx-auto w-full max-w-sm pt-24") do
       h1(class: "text-xl font-semibold tracking-tight sm:text-2xl") { t(".title") }
 
