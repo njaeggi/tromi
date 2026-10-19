@@ -14,7 +14,7 @@ class Components::Layout::Menu < Components::Base
   ].freeze
 
   # We use turbo:load to update the menu active state because the menu itself is
-  # is rarely rerendered when using the app itself due to everything being rendered
+  # rarely rerendered when using the app itself due to everything being rendered
   # through a turbo frame.
   #
   # We can't use connect() on the menu_controller for this case because that only triggers
