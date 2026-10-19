@@ -4,7 +4,10 @@ class Products::SkuGenerator
   PLACEHOLDER_PATTERN = /\{(\w+)\}/
 
   PLACEHOLDERS = {
-    sku_number: ->(product) { product.sku_number }
+    sku_number: ->(product) { product.sku_number },
+    main_material: lambda { |product|
+      product.bill_of_materials.reject(&:marked_for_destruction?).min_by(&:position)&.material&.sku
+    }
   }.freeze
 
   def self.placeholders_in(pattern) = pattern.scan(PLACEHOLDER_PATTERN).flatten.map(&:to_sym)

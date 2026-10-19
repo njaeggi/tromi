@@ -34,5 +34,12 @@ RSpec.describe Products::SkuGenerator do
     it "resolves sku_number" do
       expect(resolve(:sku_number)).to eq 42
     end
+
+    it "resolves main_material to sku of first material by position" do
+      product.bill_of_materials.build(material: build(:fabric, sku: "FABRIC-2"), quantity: 1, position: 1)
+      product.bill_of_materials.build(material: build(:fabric, sku: "FABRIC-1"), quantity: 1, position: 0)
+
+      expect(resolve(:main_material)).to eq "FABRIC-1"
+    end
   end
 end
