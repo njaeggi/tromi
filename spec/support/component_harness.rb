@@ -44,6 +44,7 @@ RSpec.configure do |config|
   config.include ComponentHarness::Helper, type: :system
 
   config.after(:each, type: :system) do
+    Capybara.reset_sessions!
     ComponentHarness::PagesController.content = nil
   end
 end
