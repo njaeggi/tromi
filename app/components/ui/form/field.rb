@@ -5,9 +5,7 @@ class Components::Ui::Form::Field < Components::Base
 
   LABEL_CLASSES = "text-xs font-medium text-primary sm:text-sm"
 
-  # Inputs stay at 16px on mobile, iOS zooms into inputs with smaller font sizes
-  INPUT_CLASSES = "block h-9 w-full rounded-lg border bg-surface px-3 text-base text-primary shadow-xs " \
-                  "sm:h-10 sm:text-sm " \
+  INPUT_CLASSES = "block w-full rounded-lg border bg-surface px-3 text-base text-primary shadow-xs sm:text-sm " \
                   "transition-all duration-150 placeholder:text-muted/70 focus:outline-none focus:ring-4 " \
                   "disabled:cursor-not-allowed disabled:opacity-60"
   VALID_INPUT_CLASSES = "border-border hover:border-primary/25 focus:border-secondary focus:ring-secondary/10"
@@ -69,6 +67,8 @@ class Components::Ui::Form::Field < Components::Base
 
   def input_classes
     validation_classes = errors.empty? ? VALID_INPUT_CLASSES : INVALID_INPUT_CLASSES
-    [INPUT_CLASSES, validation_classes, @html_options[:class]].compact.join(" ")
+    [INPUT_CLASSES, input_size_classes, validation_classes, @html_options[:class]].compact.join(" ")
   end
+
+  def input_size_classes = "h-9 sm:h-10"
 end

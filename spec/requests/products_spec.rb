@@ -39,6 +39,14 @@ RSpec.describe "Products", type: :request do
             name: "Denim Vest",
             sku: "PRODUCT-99",
             sku_number: 99,
+            collection: "Spring 2027",
+            country_of_origin: "CH",
+            care_instructions: "Wash inside out\nDo not soak",
+            washing: "hand_wash",
+            bleaching: "do_not_bleach",
+            tumble_drying: "do_not_tumble_dry",
+            ironing: "low",
+            professional_cleaning: "do_not_dry_clean",
             bill_of_materials_attributes: {
               "0" => { material_id: fabric.id, quantity: 1.5, position: 1 }
             }

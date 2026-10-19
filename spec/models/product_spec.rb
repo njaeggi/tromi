@@ -55,6 +55,20 @@ RSpec.describe Product, type: :model do
       expect(product.errors.full_messages).to eq ["SKU number has already been taken"]
     end
 
+    it "is invalid with unknown care symbol" do
+      product.washing = "thisdoesntexist"
+
+      expect(product).to be_invalid
+      expect(product.errors.full_messages).to eq ["Washing is not included in the list"]
+    end
+
+    it "is invalid with unknown country of origin" do
+      product.country_of_origin = "thisdoesntexist"
+
+      expect(product).to be_invalid
+      expect(product.errors.full_messages).to eq ["Country of origin is not included in the list"]
+    end
+
     it "is invalid with duplicate material" do
       material = build(:fabric)
       product.bill_of_materials.build(material:, quantity: 1)
@@ -72,6 +86,14 @@ RSpec.describe Product, type: :model do
 
     it "unit_cost is readonly" do
       expect { product.sku_number = 1 }.to raise_error(ActiveRecord::ReadonlyAttributeError)
+    end
+  end
+
+  describe "normalization" do
+    it "normalizes blank country_of_origin to nil" do
+      product.country_of_origin = ""
+
+      expect(product.country_of_origin).to be_nil
     end
   end
 

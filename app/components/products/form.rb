@@ -15,6 +15,20 @@ class Components::Products::Form < Components::Base
       else
         form.text_field :sku
       end
+      form.row do
+        form.text_field :collection
+        form.select_field :country_of_origin, country_choices
+      end
+
+      form.row do
+        form.select_field :washing, care_choices(:washing)
+        form.select_field :bleaching, care_choices(:bleaching)
+        form.select_field :tumble_drying, care_choices(:tumble_drying)
+        form.select_field :ironing, care_choices(:ironing)
+        form.select_field :professional_cleaning, care_choices(:professional_cleaning)
+      end
+      form.text_area :care_instructions
+
       render_bill_of_materials(form)
 
       form.actions do
@@ -34,5 +48,17 @@ class Components::Products::Form < Components::Base
         Products::BillOfMaterialFields(form: nested_form, materials: @materials)
       end
     end
+  end
+
+  def country_choices
+    ISO3166::Country.translations(I18n.locale)
+                    .map { |code, name| [name, code] }
+                    .sort_by { |name, _code| I18n.transliterate(name) }
+  end
+
+  def care_choices(attribute)
+    Product.public_send(attribute.to_s.pluralize)
+           .keys
+           .map { [I18n.t("activerecord.enums.product.#{attribute}.#{it}"), it] }
   end
 end

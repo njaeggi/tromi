@@ -39,6 +39,10 @@ class Components::Ui::Form < Components::Base
     field_for(Components::Ui::Form::TextField, attribute, **)
   end
 
+  def text_area(attribute, **)
+    field_for(Components::Ui::Form::TextArea, attribute, **)
+  end
+
   def number_field(attribute, **)
     field_for(Components::Ui::Form::NumberField, attribute, **)
   end

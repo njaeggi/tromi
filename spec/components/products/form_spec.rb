@@ -14,6 +14,13 @@ RSpec.describe Components::Products::Form do
     expect(page).to have_field("Name")
     expect(page).to have_field("SKU", exact: true)
     expect(page).to have_no_field("SKU number")
+    expect(page).to have_field("Collection")
+    expect(page).to have_select("Country of origin", with_options: ["Portugal", "Switzerland"])
+    expect(page).to have_select("Washing")
+    expect(page).to have_select("Bleaching")
+    expect(page).to have_select("Tumble drying")
+    expect(page).to have_select("Ironing")
+    expect(page).to have_select("Professional cleaning")
   end
 
   it "renders sku number instead of sku with sku pattern" do
