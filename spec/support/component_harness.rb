@@ -8,7 +8,7 @@ module ComponentHarness
     cattr_accessor :content
 
     def show
-      render View.new(content:), layout: "minimal"
+      render View.new(content:)
     end
   end
 
@@ -21,7 +21,7 @@ module ComponentHarness
     end
 
     def view_template
-      instance_exec(&@content)
+      render Components::Layout::Application.new(minimal: true) { instance_exec(&@content) }
     end
   end
 

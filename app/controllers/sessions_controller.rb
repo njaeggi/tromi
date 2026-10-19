@@ -2,7 +2,6 @@
 
 class SessionsController < ApplicationController
   allow_unauthenticated_access only: [:new, :create]
-  layout "application"
 
   before_action :redirect_to_root, only: :new, if: :authenticated?
   rate_limit to: 10, within: 3.minutes, only: :create, with: lambda {

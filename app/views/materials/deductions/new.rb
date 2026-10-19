@@ -15,6 +15,8 @@ class Views::Materials::Deductions::New < Views::Base
 
   private
 
+  def layout_options = { minimal: true }
+
   def render_material
     div(class: "rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-5") do
       h1(class: "mt-1 text-xl font-semibold tracking-tight") { @material.name }

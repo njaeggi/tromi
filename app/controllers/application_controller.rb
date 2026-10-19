@@ -7,7 +7,8 @@ class ApplicationController < ActionController::Base
 
   stale_when_importmap_changes
 
-  layout -> { turbo_frame_request? ? false : "application" }
+  # Phlex views render their own layout, see Views::Base#around_template
+  layout false
 
   private
 

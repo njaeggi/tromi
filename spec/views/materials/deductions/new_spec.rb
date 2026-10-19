@@ -19,4 +19,10 @@ RSpec.describe Views::Materials::Deductions::New do
     expect(page).to have_field("Quantity to deduct", type: "number")
     expect(page).to have_button("Deduct")
   end
+
+  it "renders minimal layout without navigation" do
+    allow(view_context).to receive(:authenticated?).and_return(true)
+
+    expect(page).to have_no_selector("header")
+  end
 end

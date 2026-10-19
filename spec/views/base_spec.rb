@@ -14,6 +14,13 @@ RSpec.describe Views::Base do
   subject(:html) { view_class.new.render_in(view_context) }
 
   it "wraps the view template in the main_content turbo frame" do
+    expect(page).to have_selector("html[lang=\"en\"] main turbo-frame#main_content h1", text: "foo")
+  end
+
+  it "renders without layout for turbo frame request" do
+    allow(view_context).to receive(:turbo_frame_request?).and_return(true)
+
+    expect(html).to start_with("<turbo-frame")
     expect(page).to have_selector("turbo-frame#main_content h1", text: "foo")
   end
 

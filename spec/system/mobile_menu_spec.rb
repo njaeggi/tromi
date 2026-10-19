@@ -14,6 +14,10 @@ RSpec.describe "mobile menu", type: :system do
     find("summary").click
   end
 
+  after do
+    page.current_window.resize_to(1400, 900)
+  end
+
   it "opens menu" do
     expect(page).to have_link("Materials")
   end

@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
 class Materials::DeductionsController < ApplicationController
-  layout -> { turbo_frame_request? ? false : "minimal" }
-
   def new
     quantity_log = material.quantity_logs.new
 
