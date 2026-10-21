@@ -4,6 +4,6 @@ class Components::Ui::Form::NumberField < Components::Ui::Form::Field
   private
 
   def render_input
-    @form.number_field(@attribute, **@html_options, class: input_classes)
+    @form.number_field(@attribute, **input_options)
   end
 end

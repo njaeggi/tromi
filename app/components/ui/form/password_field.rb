@@ -4,6 +4,6 @@ class Components::Ui::Form::PasswordField < Components::Ui::Form::Field
   private
 
   def render_input
-    @form.password_field(@attribute, **@html_options, class: input_classes)
+    @form.password_field(@attribute, **input_options)
   end
 end

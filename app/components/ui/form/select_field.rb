@@ -9,6 +9,6 @@ class Components::Ui::Form::SelectField < Components::Ui::Form::Field
   private
 
   def render_input
-    @form.select(@attribute, @choices, { include_blank: t(".placeholder") }, **@html_options, class: input_classes)
+    @form.select(@attribute, @choices, { include_blank: t(".placeholder") }, **input_options)
   end
 end

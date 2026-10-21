@@ -18,7 +18,7 @@ class Components::Ui::Form::Field < Components::Base
     @attribute = attribute
     @label = label
     @hint = hint
-    @html_options = { disabled: readonly? }.merge(html_options)
+    @html_options = mix({ disabled: readonly? }, html_options)
   end
 
   def view_template
@@ -64,9 +64,12 @@ class Components::Ui::Form::Field < Components::Base
     end
   end
 
-  def input_classes
-    validation_classes = errors.empty? ? VALID_INPUT_CLASSES : INVALID_INPUT_CLASSES
-    [INPUT_CLASSES, input_size_classes, validation_classes, @html_options[:class]].compact.join(" ")
+  def input_options
+    mix({ class: [INPUT_CLASSES, input_size_classes, validation_classes] }, @html_options)
+  end
+
+  def validation_classes
+    errors.empty? ? VALID_INPUT_CLASSES : INVALID_INPUT_CLASSES
   end
 
   def input_size_classes = "h-9 sm:h-10"

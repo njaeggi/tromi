@@ -8,7 +8,7 @@ RSpec.describe Components::Ui::Form::Field do
   let(:field_class) do
     Class.new(described_class) do
       def render_input
-        @form.text_field(@attribute, **@html_options, class: input_classes)
+        @form.text_field(@attribute, **input_options)
       end
     end
   end

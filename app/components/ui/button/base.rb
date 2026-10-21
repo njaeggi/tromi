@@ -29,10 +29,6 @@ class Components::Ui::Button::Base < Components::Base
   end
 
   def options
-    { **@html_options, class: classes }
-  end
-
-  def classes
-    [BASE_CLASSES, VARIANTS.fetch(@variant), @html_options[:class]].compact.join(" ")
+    mix({ class: "#{BASE_CLASSES} #{VARIANTS.fetch(@variant)}" }, @html_options)
   end
 end

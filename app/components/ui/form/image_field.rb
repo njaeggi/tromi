@@ -7,6 +7,7 @@ class Components::Ui::Form::ImageField < Components::Ui::Form::Field
   PREVIEW_CLASSES = "size-full bg-white object-contain p-2"
   OVERLAY_CLASSES = "absolute inset-0 flex items-center justify-center gap-1.5 bg-black/50 text-sm font-medium " \
                     "text-white opacity-0 transition-opacity group-hover:opacity-100"
+  FILE_INPUT_DATA = { image_field_target: "input", action: "image-field#preview" }.freeze
 
   def initialize(**)
     super(accept: Rails.configuration.x.uploads.image_content_types.join(","), **)
@@ -16,12 +17,11 @@ class Components::Ui::Form::ImageField < Components::Ui::Form::Field
 
   def render_input
     div(data: { controller: "image-field" }) do
-      label(for: @form.field_id(@attribute), class: field_classes) do
+      label(for: @form.field_id(@attribute), class: [FIELD_CLASSES, validation_classes]) do
         render_placeholder
         render_preview
       end
-      @form.file_field(@attribute, **@html_options,
-                       class: "sr-only", data: { image_field_target: "input", action: "image-field#preview" })
+      @form.file_field(@attribute, **mix({ class: "sr-only", data: FILE_INPUT_DATA }, @html_options))
     end
   end
 
@@ -54,9 +54,5 @@ class Components::Ui::Form::ImageField < Components::Ui::Form::Field
     return unless attachment&.attached?
 
     @preview_url ||= rails_blob_path(attachment, disposition: "inline")
-  end
-
-  def field_classes
-    [FIELD_CLASSES, errors.empty? ? VALID_INPUT_CLASSES : INVALID_INPUT_CLASSES].join(" ")
   end
 end

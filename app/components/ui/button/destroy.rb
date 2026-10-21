@@ -8,6 +8,6 @@ class Components::Ui::Button::Destroy < Components::Ui::Button::Action
   private
 
   def options
-    super.deep_merge(data: { turbo_confirm: t(".confirm") })
+    mix(super, data: { turbo_confirm: t(".confirm") })
   end
 end

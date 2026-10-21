@@ -21,13 +21,11 @@ class Components::Ui::CrudTable < Components::Base
   end
 
   def cell(**html_options, &)
-    html_options[:class] = [CELL_CLASSES, html_options[:class]].compact.join(" ")
-    td(**html_options, &)
+    td(**mix({ class: CELL_CLASSES }, html_options), &)
   end
 
   def actions_cell(**html_options, &)
-    html_options[:class] = ["whitespace-nowrap", html_options[:class]].compact.join(" ")
-    cell(**html_options) do
+    cell(**mix({ class: "whitespace-nowrap" }, html_options)) do
       div(class: "flex items-center justify-end gap-1", &)
     end
   end
@@ -42,7 +40,7 @@ class Components::Ui::CrudTable < Components::Base
         end
 
         if @action_header
-          th(class: [HEADER_CELL_CLASSES, "text-right"].join(" ")) do
+          th(class: [HEADER_CELL_CLASSES, "text-right"]) do
             t("components.ui.crud_table.actions")
           end
         end

@@ -16,7 +16,7 @@ class Components::Ui::Form < Components::Base
   end
 
   def view_template
-    form_with model: @model, url: @path, **@html_options, class: form_classes do |form|
+    form_with model: @model, url: @path, **mix({ class: FORM_CLASSES }, @html_options) do |form|
       @form = form
       render_base_errors
       yield self
@@ -96,10 +96,6 @@ class Components::Ui::Form < Components::Base
   end
 
   private
-
-  def form_classes
-    [FORM_CLASSES, @html_options[:class]].compact.join(" ")
-  end
 
   def render_base_errors
     messages = object ? object.errors.full_messages_for(:base) : []
