@@ -19,4 +19,35 @@ RSpec.describe "image field controller", type: :system do
     expect(page).to have_element(:img, alt: "Brand logo", src: /\Ablob:/)
     expect(page).to have_no_content("Select image")
   end
+
+  describe "drag and drop" do
+    let(:drop_zone) { find("label", text: "Select image") }
+
+    it "shows drop hint while dragging" do
+      expect(page).to have_no_content("Drop image to upload")
+
+      dispatch_file_drag_event(drop_zone, "dragover")
+
+      expect(page).to have_content("Drop image to upload")
+
+      dispatch_file_drag_event(drop_zone, "dragleave")
+
+      expect(page).to have_no_content("Drop image to upload")
+    end
+
+    it "previews dropped image" do
+      dispatch_file_drag_event(drop_zone, "drop")
+
+      expect(page).to have_element(:img, alt: "Brand logo", src: /\Ablob:/)
+      expect(page).to have_no_content("Select image")
+      expect(page).to have_field("Brand logo", type: "file", with: /logo\.png\z/, visible: :all)
+    end
+
+    it "ignores unsupported file type" do
+      dispatch_file_drag_event(drop_zone, "drop", filename: "logo.pdf", content_type: "application/pdf")
+
+      expect(page).to have_content("Select image")
+      expect(page).to have_field("Brand logo", type: "file", with: "", visible: :all)
+    end
+  end
 end
