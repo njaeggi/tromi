@@ -41,5 +41,13 @@ RSpec.describe Products::SkuGenerator do
 
       expect(resolve(:main_material)).to eq "FABRIC-1"
     end
+
+    it "resolves brand_name" do
+      expect(resolve(:brand_name)).to eq "Tromi"
+    end
+
+    it "resolves brand_code" do
+      expect(resolve(:brand_code)).to eq "TRM"
+    end
   end
 end
