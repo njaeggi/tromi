@@ -24,20 +24,28 @@ RSpec.describe "Settings", type: :request do
         setting: {
           label_name: "Tromi",
           label_code: "TRM",
-          product_sku_pattern: "PRODUCT-{sku_number}"
+          product_sku_pattern: "PRODUCT-{sku_number}",
+          brand_logo: fixture_upload("logo.png", "image/png")
         }
       }
 
-      expect(response).to redirect_to(edit_settings_path)
       expect(Setting.instance).to have_attributes(
         label_name: "Tromi",
         label_code: "TRM",
         product_sku_pattern: "PRODUCT-{sku_number}"
       )
+      expect(Setting.instance.brand_logo.filename.to_s).to eq "logo.png"
 
+      expect(response).to redirect_to(edit_settings_path)
       follow_redirect!
-
       expect(response.body).to include("Settings have been saved.")
+    end
+
+    it "rerenders form with invalid setting" do
+      patch settings_path, params: { setting: { product_sku_pattern: "PRODUCT-{doesntexist}" } }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.body).to include("contains invalid placeholders: {doesntexist}")
     end
   end
 end

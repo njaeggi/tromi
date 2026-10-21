@@ -30,15 +30,7 @@ RSpec.describe Setting, type: :model do
   describe "validations" do
     let(:setting) { build(:setting) }
 
-    it "is valid with known product_sku_pattern placeholder" do
-      setting.product_sku_pattern = "PRODUCT-{sku_number}"
-
-      expect(setting).to be_valid
-    end
-
-    it "is valid without product_sku_pattern placeholder" do
-      setting.product_sku_pattern = "PRODUCT-001"
-
+    it "is valid" do
       expect(setting).to be_valid
     end
 
@@ -47,6 +39,21 @@ RSpec.describe Setting, type: :model do
 
       expect(setting).to be_invalid
       expect(setting.errors.full_messages).to eq ["Product SKU pattern contains invalid placeholders: {doesntexist}"]
+    end
+
+    it "is invalid with non image brand_logo" do
+      setting.brand_logo.attach(fixture_upload("text.txt", "text/plain"))
+
+      expect(setting).to be_invalid
+      expect(setting.errors.full_messages).to eq ["Brand logo must be one of PNG, JPG, WEBP"]
+    end
+
+    it "is invalid with too large brand_logo" do
+      allow(Rails.configuration.x.uploads).to receive(:image_max_size).and_return(100)
+      setting.brand_logo.attach(fixture_upload("logo.png", "image/png"))
+
+      expect(setting).to be_invalid
+      expect(setting.errors.full_messages).to eq ["Brand logo must be at most 100 Bytes"]
     end
   end
 end

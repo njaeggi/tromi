@@ -94,6 +94,9 @@ en:
         label_name: "Label name"
         label_code: "Label code"
         product_sku_pattern: "Product SKU pattern"
+        brand_logo: "Brand logo"
+        brand_logo_attachment: "Brand logo attachment"
+        brand_logo_blob: "Brand logo blob"
         created_at: "Created at"
         updated_at: "Updated at"
       user:
@@ -158,6 +161,9 @@ en:
           attributes:
             product_sku_pattern:
               invalid_placeholders: "contains invalid placeholders: %{placeholders}"
+            brand_logo:
+              content_type_invalid: "must be one of %{authorized_human_content_types}"
+              file_size_not_less_than_or_equal_to: "must be at most %{max}"
 
   number:
     currency:
@@ -186,6 +192,10 @@ en:
         actions: "Actions"
         empty: "No entries found"
       form:
+        image_field:
+          select: "Select image"
+          change: "Change"
+          hint: "PNG, JPEG or WebP, max. 5 MB."
         nested_fields:
           add: "Add entry"
           remove: "Remove"

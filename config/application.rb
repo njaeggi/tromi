@@ -20,10 +20,14 @@ module Tromi
     config.load_defaults 8.1
 
     config.time_zone = "Zurich"
+    config.i18n.available_locales = [:en]
 
     config.autoload_lib(ignore: ["assets", "tasks"])
 
     config.active_record.strict_loading_by_default = true
+
+    config.x.uploads.image_content_types = ["image/png", "image/jpeg", "image/webp"].freeze
+    config.x.uploads.image_max_size = 5.megabytes
 
     config.generators do |g|
       g.test_framework :rspec, fixtures: false, view_specs: false, helper_specs: false, routing_specs: false

@@ -14,6 +14,7 @@ class Views::Settings::Edit < Views::Base
           form.text_field :label_name
           form.text_field :label_code
         end
+        form.image_field :brand_logo
         form.text_field :product_sku_pattern,
                         hint: t(".hints.product_sku_pattern", placeholders: available_placeholders)
       end

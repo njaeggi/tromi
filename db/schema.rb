@@ -10,9 +10,37 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_19_124735) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_19_151528) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "active_storage_attachments", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "record_type", null: false
+    t.bigint "record_id", null: false
+    t.bigint "blob_id", null: false
+    t.datetime "created_at", null: false
+    t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
+    t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
+  end
+
+  create_table "active_storage_blobs", force: :cascade do |t|
+    t.string "key", null: false
+    t.string "filename", null: false
+    t.string "content_type"
+    t.text "metadata"
+    t.string "service_name", null: false
+    t.bigint "byte_size", null: false
+    t.string "checksum"
+    t.datetime "created_at", null: false
+    t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
+  end
+
+  create_table "active_storage_variant_records", force: :cascade do |t|
+    t.bigint "blob_id", null: false
+    t.string "variation_digest", null: false
+    t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
 
   create_table "bill_of_materials", force: :cascade do |t|
     t.bigint "product_id", null: false
@@ -68,12 +96,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_19_124735) do
     t.string "professional_cleaning"
     t.index ["sku"], name: "index_products_on_sku", unique: true
     t.index ["sku_number"], name: "index_products_on_sku_number", unique: true
-    t.check_constraint "bleaching::text = ANY (ARRAY['any_bleach'::character varying, 'non_chlorine_only'::character varying, 'do_not_bleach'::character varying]::text[])", name: "products_bleaching_check"
+    t.check_constraint "bleaching::text = ANY (ARRAY['any_bleach'::character varying::text, 'non_chlorine_only'::character varying::text, 'do_not_bleach'::character varying::text])", name: "products_bleaching_check"
     t.check_constraint "country_of_origin::text ~ '^[A-Z]{2}$'::text", name: "products_country_of_origin_check"
-    t.check_constraint "ironing::text = ANY (ARRAY['high'::character varying, 'medium'::character varying, 'low'::character varying, 'do_not_iron'::character varying]::text[])", name: "products_ironing_check"
-    t.check_constraint "professional_cleaning::text = ANY (ARRAY['dry_clean_p'::character varying, 'dry_clean_p_gentle'::character varying, 'dry_clean_f'::character varying, 'dry_clean_f_gentle'::character varying, 'do_not_dry_clean'::character varying, 'wet_clean'::character varying, 'wet_clean_gentle'::character varying, 'wet_clean_very_gentle'::character varying, 'do_not_wet_clean'::character varying]::text[])", name: "products_professional_cleaning_check"
-    t.check_constraint "tumble_drying::text = ANY (ARRAY['normal_temperature'::character varying, 'low_temperature'::character varying, 'do_not_tumble_dry'::character varying]::text[])", name: "products_tumble_drying_check"
-    t.check_constraint "washing::text = ANY (ARRAY['machine_95'::character varying, 'machine_70'::character varying, 'machine_60'::character varying, 'machine_60_gentle'::character varying, 'machine_50'::character varying, 'machine_50_gentle'::character varying, 'machine_40'::character varying, 'machine_40_gentle'::character varying, 'machine_40_very_gentle'::character varying, 'machine_30'::character varying, 'machine_30_gentle'::character varying, 'machine_30_very_gentle'::character varying, 'hand_wash'::character varying, 'do_not_wash'::character varying]::text[])", name: "products_washing_check"
+    t.check_constraint "ironing::text = ANY (ARRAY['high'::character varying::text, 'medium'::character varying::text, 'low'::character varying::text, 'do_not_iron'::character varying::text])", name: "products_ironing_check"
+    t.check_constraint "professional_cleaning::text = ANY (ARRAY['dry_clean_p'::character varying::text, 'dry_clean_p_gentle'::character varying::text, 'dry_clean_f'::character varying::text, 'dry_clean_f_gentle'::character varying::text, 'do_not_dry_clean'::character varying::text, 'wet_clean'::character varying::text, 'wet_clean_gentle'::character varying::text, 'wet_clean_very_gentle'::character varying::text, 'do_not_wet_clean'::character varying::text])", name: "products_professional_cleaning_check"
+    t.check_constraint "tumble_drying::text = ANY (ARRAY['normal_temperature'::character varying::text, 'low_temperature'::character varying::text, 'do_not_tumble_dry'::character varying::text])", name: "products_tumble_drying_check"
+    t.check_constraint "washing::text = ANY (ARRAY['machine_95'::character varying::text, 'machine_70'::character varying::text, 'machine_60'::character varying::text, 'machine_60_gentle'::character varying::text, 'machine_50'::character varying::text, 'machine_50_gentle'::character varying::text, 'machine_40'::character varying::text, 'machine_40_gentle'::character varying::text, 'machine_40_very_gentle'::character varying::text, 'machine_30'::character varying::text, 'machine_30_gentle'::character varying::text, 'machine_30_very_gentle'::character varying::text, 'hand_wash'::character varying::text, 'do_not_wash'::character varying::text])", name: "products_washing_check"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -102,6 +130,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_19_124735) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "bill_of_materials", "materials"
   add_foreign_key "bill_of_materials", "products"
   add_foreign_key "material_quantity_logs", "materials"

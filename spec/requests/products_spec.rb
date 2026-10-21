@@ -5,6 +5,7 @@ require "rails_helper"
 RSpec.describe "Products", type: :request do
   let(:user) { create(:user) }
   let(:fabric) { create(:fabric) }
+  let(:trim) { create(:trim) }
   let!(:product) { create(:product) }
   let!(:bill_of_material) { create(:bill_of_material, material: fabric, product: product) }
 
@@ -48,16 +49,37 @@ RSpec.describe "Products", type: :request do
             ironing: "low",
             professional_cleaning: "do_not_dry_clean",
             bill_of_materials_attributes: {
-              "0" => { material_id: fabric.id, quantity: 1.5, position: 1 }
+              "0" => {
+                material_id: fabric.id,
+                quantity: 1.5,
+                position: 1
+              }
             }
           }
         }
       end.to change(Product, :count).by(1).and change(BillOfMaterial, :count).by(1)
 
+      expect(Product.last).to have_attributes(
+        name: "Denim Vest",
+        sku: "PRODUCT-99",
+        sku_number: 99,
+        collection: "Spring 2027",
+        country_of_origin: "CH",
+        care_instructions: "Wash inside out\nDo not soak",
+        washing: "hand_wash",
+        bleaching: "do_not_bleach",
+        tumble_drying: "do_not_tumble_dry",
+        ironing: "low",
+        professional_cleaning: "do_not_dry_clean"
+      )
+      expect(BillOfMaterial.last).to have_attributes(
+        material_id: fabric.id,
+        quantity: 1.5,
+        position: 1
+      )
+
       expect(response).to redirect_to(products_path)
-
       follow_redirect!
-
       expect(response.body).to include("Denim Vest (PRODUCT-99) has been created.")
     end
 
@@ -116,19 +138,47 @@ RSpec.describe "Products", type: :request do
       patch product_path(product), params: {
         product: {
           name: "Denim Vest",
+          sku: "PRODUCT-99",
+          collection: "Fall 2027",
+          country_of_origin: "IT",
+          care_instructions: "Do not soak",
+          washing: "hand_wash",
+          bleaching: "any_bleach",
+          tumble_drying: "low_temperature",
+          ironing: "low",
+          professional_cleaning: "do_not_dry_clean",
           bill_of_materials_attributes: {
-            "0" => { id: bill_of_material.id, quantity: 4, position: 0 }
+            "0" => {
+              id: bill_of_material.id,
+              material_id: trim.id,
+              quantity: 4,
+              position: 2
+            }
           }
         }
       }
 
+      expect(product.reload).to have_attributes(
+        name: "Denim Vest",
+        sku: "PRODUCT-99",
+        collection: "Fall 2027",
+        country_of_origin: "IT",
+        care_instructions: "Do not soak",
+        washing: "hand_wash",
+        bleaching: "any_bleach",
+        tumble_drying: "low_temperature",
+        ironing: "low",
+        professional_cleaning: "do_not_dry_clean"
+      )
+      expect(bill_of_material.reload).to have_attributes(
+        material_id: trim.id,
+        quantity: 4,
+        position: 2
+      )
+
       expect(response).to redirect_to(products_path)
-      expect(product.reload.name).to eq "Denim Vest"
-      expect(bill_of_material.reload.quantity).to eq 4
-
       follow_redirect!
-
-      expect(response.body).to include("Denim Vest (#{product.sku}) has been updated.")
+      expect(response.body).to include("Denim Vest (PRODUCT-99) has been updated.")
     end
 
     it "removes bill of material" do
