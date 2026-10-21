@@ -63,6 +63,14 @@ class Components::Ui::Form < Components::Base
     field_for(Components::Ui::Form::SelectField, attribute, choices:, **)
   end
 
+  def enum_select_field(attribute, **)
+    choices = model_class.defined_enums.fetch(attribute.to_s).keys.map do 
+      [model_class.human_enum_name(attribute, it), it]
+    end
+
+    select_field(attribute, choices, **)
+  end
+
   def fields_for(association, record = nil, **)
     parent_form = @form
 
@@ -105,4 +113,6 @@ class Components::Ui::Form < Components::Base
       messages.each { |message| p { message } }
     end
   end
+
+  def model_class = @model_class ||= object.class
 end

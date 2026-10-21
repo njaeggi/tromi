@@ -40,6 +40,7 @@ RSpec.describe "Products", type: :request do
             name: "Denim Vest",
             sku: "PRODUCT-99",
             sku_number: 99,
+            line: "W",
             collection: "Spring 2027",
             country_of_origin: "CH",
             care_instructions: "Wash inside out\nDo not soak",
@@ -63,6 +64,7 @@ RSpec.describe "Products", type: :request do
         name: "Denim Vest",
         sku: "PRODUCT-99",
         sku_number: 99,
+        line: "W",
         collection: "Spring 2027",
         country_of_origin: "CH",
         care_instructions: "Wash inside out\nDo not soak",
@@ -139,6 +141,7 @@ RSpec.describe "Products", type: :request do
         product: {
           name: "Denim Vest",
           sku: "PRODUCT-99",
+          line: "K",
           collection: "Fall 2027",
           country_of_origin: "IT",
           care_instructions: "Do not soak",
@@ -161,6 +164,7 @@ RSpec.describe "Products", type: :request do
       expect(product.reload).to have_attributes(
         name: "Denim Vest",
         sku: "PRODUCT-99",
+        line: "K",
         collection: "Fall 2027",
         country_of_origin: "IT",
         care_instructions: "Do not soak",

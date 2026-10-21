@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Product < ApplicationRecord
+  LINE_VALUES = ["M", "W", "U", "K", "A"].freeze
+
   WASHING_VALUES = [
     "machine_95",
     "machine_70",
@@ -49,6 +51,7 @@ class Product < ApplicationRecord
     "do_not_wet_clean"
   ].freeze
 
+  enum :line, LINE_VALUES.index_by(&:itself), prefix: true, validate: { allow_nil: true }
   enum :washing, WASHING_VALUES.index_by(&:itself), prefix: true, validate: { allow_nil: true }
   enum :bleaching, BLEACHING_VALUES.index_by(&:itself), prefix: true, validate: { allow_nil: true }
   enum :tumble_drying, TUMBLE_DRYING_VALUES.index_by(&:itself), prefix: true, validate: { allow_nil: true }
@@ -74,7 +77,7 @@ class Product < ApplicationRecord
     validates :sku_number, presence: true
   end
 
-  validates :name, :sku, presence: true
+  validates :name, :sku, :line, presence: true
   validates :country_of_origin, inclusion: { in: ISO3166::Country.codes }, allow_nil: true
   validates :sku, :sku_number, uniqueness: true, allow_nil: true
   validates :sku_number, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true

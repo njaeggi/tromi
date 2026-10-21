@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_21_082349) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_21_084314) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -94,11 +94,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_21_082349) do
     t.string "tumble_drying"
     t.string "ironing"
     t.string "professional_cleaning"
+    t.string "line", null: false
     t.index ["sku"], name: "index_products_on_sku", unique: true
     t.index ["sku_number"], name: "index_products_on_sku_number", unique: true
     t.check_constraint "bleaching::text = ANY (ARRAY['any_bleach'::character varying, 'non_chlorine_only'::character varying, 'do_not_bleach'::character varying]::text[])", name: "products_bleaching_check"
     t.check_constraint "country_of_origin::text ~ '^[A-Z]{2}$'::text", name: "products_country_of_origin_check"
     t.check_constraint "ironing::text = ANY (ARRAY['high'::character varying, 'medium'::character varying, 'low'::character varying, 'do_not_iron'::character varying]::text[])", name: "products_ironing_check"
+    t.check_constraint "line::text = ANY (ARRAY['M'::character varying, 'W'::character varying, 'U'::character varying, 'K'::character varying, 'A'::character varying]::text[])", name: "products_line_check"
     t.check_constraint "professional_cleaning::text = ANY (ARRAY['dry_clean_p'::character varying, 'dry_clean_p_gentle'::character varying, 'dry_clean_f'::character varying, 'dry_clean_f_gentle'::character varying, 'do_not_dry_clean'::character varying, 'wet_clean'::character varying, 'wet_clean_gentle'::character varying, 'wet_clean_very_gentle'::character varying, 'do_not_wet_clean'::character varying]::text[])", name: "products_professional_cleaning_check"
     t.check_constraint "tumble_drying::text = ANY (ARRAY['normal_temperature'::character varying, 'low_temperature'::character varying, 'do_not_tumble_dry'::character varying]::text[])", name: "products_tumble_drying_check"
     t.check_constraint "washing::text = ANY (ARRAY['machine_95'::character varying, 'machine_70'::character varying, 'machine_60'::character varying, 'machine_60_gentle'::character varying, 'machine_50'::character varying, 'machine_50_gentle'::character varying, 'machine_40'::character varying, 'machine_40_gentle'::character varying, 'machine_40_very_gentle'::character varying, 'machine_30'::character varying, 'machine_30_gentle'::character varying, 'machine_30_very_gentle'::character varying, 'hand_wash'::character varying, 'do_not_wash'::character varying]::text[])", name: "products_washing_check"

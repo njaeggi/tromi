@@ -24,6 +24,13 @@ RSpec.describe Product, type: :model do
       expect(product.errors.full_messages).to eq ["SKU can't be blank"]
     end
 
+    it "is invalid without line" do
+      product.line = nil
+
+      expect(product).to be_invalid
+      expect(product.errors.full_messages).to eq ["Line can't be blank"]
+    end
+
     it "is invalid with duplicate sku" do
       create(:product, sku: "PRODUCT-99")
       product.sku = "PRODUCT-99"

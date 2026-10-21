@@ -10,6 +10,7 @@ corozo_button = Material.find_by!(sku: "TRIM-001")
 jacket = Product.create!(
   sku: "PRODUCT-001",
   name: "Denim Jacket",
+  line: "M",
   collection: "Spring 2027",
   country_of_origin: "CH",
   care_instructions: "Wash inside out\nWash with similar colours",
@@ -27,6 +28,7 @@ BillOfMaterial.create!(product: jacket, material: corozo_button, quantity: 8, po
 jeans = Product.create!(
   sku: "PRODUCT-002",
   name: "Denim Jeans",
+  line: "W",
   collection: "Spring 2027",
   country_of_origin: "CH",
   care_instructions: "Wash inside out\nColour may transfer when new",
@@ -43,6 +45,7 @@ BillOfMaterial.create!(product: jeans, material: corozo_button, quantity: 1, pos
 shirt = Product.create!(
   sku: "PRODUCT-003",
   name: "Cotton Denim Shirt",
+  line: "M",
   collection: "Spring 2027",
   country_of_origin: "CH",
   care_instructions: "Wash inside out",
@@ -59,6 +62,7 @@ BillOfMaterial.create!(product: shirt, material: corozo_button, quantity: 7, pos
 bag = Product.create!(
   sku: "PRODUCT-004",
   name: "Denim Tote Bag",
+  line: "A",
   collection: "Spring 2027",
   country_of_origin: "CH",
   care_instructions: "Wash inside out",
