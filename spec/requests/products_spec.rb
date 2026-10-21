@@ -91,6 +91,7 @@ RSpec.describe "Products", type: :request do
           product: {
             name: "Denim Vest",
             sku: "PRODUCT-99",
+            line: "A",
             bill_of_materials_attributes: {
               "0" => { material_id: "" }
             }
