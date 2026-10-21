@@ -22,16 +22,16 @@ RSpec.describe "Settings", type: :request do
     it "updates setting" do
       patch settings_path, params: {
         setting: {
-          label_name: "Tromi",
-          label_code: "TRM",
+          brand_name: "Tromi",
+          brand_code: "TRM",
           product_sku_pattern: "PRODUCT-{sku_number}",
           brand_logo: fixture_upload("logo.png", "image/png")
         }
       }
 
       expect(Setting.instance).to have_attributes(
-        label_name: "Tromi",
-        label_code: "TRM",
+        brand_name: "Tromi",
+        brand_code: "TRM",
         product_sku_pattern: "PRODUCT-{sku_number}"
       )
       expect(Setting.instance.brand_logo.filename.to_s).to eq "logo.png"

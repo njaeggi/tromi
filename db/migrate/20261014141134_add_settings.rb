@@ -3,8 +3,8 @@
 class AddSettings < ActiveRecord::Migration[8.1]
   def change
     create_table :settings do |t|
-      t.string :label_name
-      t.string :label_code
+      t.string :brand_name
+      t.string :brand_code
       t.string :product_sku_pattern
 
       t.timestamps

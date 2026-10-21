@@ -20,9 +20,9 @@ RSpec.describe Setting, type: :model do
 
     describe "normalization" do
       it "converts blank strings to nil" do
-        setting.update!(label_code: "")
+        setting.update!(brand_code: "")
 
-        expect(setting.label_code).to be_nil
+        expect(setting.brand_code).to be_nil
       end
     end
   end

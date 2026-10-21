@@ -19,7 +19,7 @@ module AttributeMatchers
   def flatten_nested_attributes(options)
     options.each_with_object({}) do |(key, value), attributes|
       if NESTED_ATTRIBUTES.include?(key) && value.is_a?(Hash)
-        value.each do |name, nested_value| 
+        value.each do |name, nested_value|
           attributes[:"#{key}-#{name.to_s.dasherize}"] = nested_value
         end
       else

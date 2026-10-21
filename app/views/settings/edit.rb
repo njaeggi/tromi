@@ -11,8 +11,8 @@ class Views::Settings::Edit < Views::Base
     Ui::Form(model: @setting, path: settings_path) do |form|
       Ui::Card(title: t(".groups.general")) do
         form.row do
-          form.text_field :label_name
-          form.text_field :label_code
+          form.text_field :brand_name
+          form.text_field :brand_code
         end
         form.image_field :brand_logo
         form.text_field :product_sku_pattern,

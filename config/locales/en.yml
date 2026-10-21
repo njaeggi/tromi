@@ -91,8 +91,8 @@ en:
         created_at: "Created at"
         updated_at: "Updated at"
       setting:
-        label_name: "Label name"
-        label_code: "Label code"
+        brand_name: "Brand name"
+        brand_code: "Brand code"
         product_sku_pattern: "Product SKU pattern"
         brand_logo: "Brand logo"
         brand_logo_attachment: "Brand logo attachment"

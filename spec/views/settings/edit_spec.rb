@@ -8,8 +8,8 @@ RSpec.describe Views::Settings::Edit do
 
   it "renders form" do
     expect(page).to have_element(:form, action: "/settings")
-    expect(page).to have_field("Label name", type: "text")
-    expect(page).to have_field("Label code", type: "text")
+    expect(page).to have_field("Brand name", type: "text")
+    expect(page).to have_field("Brand code", type: "text")
     expect(page).to have_field("Brand logo", type: "file")
     expect(page).to have_field("Product SKU pattern", type: "text")
     expect(page).to have_button("Save")
