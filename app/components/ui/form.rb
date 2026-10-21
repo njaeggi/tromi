@@ -64,8 +64,8 @@ class Components::Ui::Form < Components::Base
   end
 
   def enum_select_field(attribute, **)
-    choices = model_class.defined_enums.fetch(attribute.to_s).keys.map do 
-      [model_class.human_enum_name(attribute, it), it]
+    choices = model_class.defined_enums.fetch(attribute.to_s).keys.map do |value|
+      [model_class.human_enum_name(attribute, value), value]
     end
 
     select_field(attribute, choices, **)

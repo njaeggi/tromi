@@ -9,7 +9,8 @@ class Products::SkuGenerator
       product.bill_of_materials.reject(&:marked_for_destruction?).min_by(&:position)&.material&.sku
     },
     brand_name: ->(_product) { Setting.instance.brand_name },
-    brand_code: ->(_product) { Setting.instance.brand_code }
+    brand_code: ->(_product) { Setting.instance.brand_code },
+    line: ->(product) { product.line }
   }.freeze
 
   def self.placeholders_in(pattern) = pattern.scan(PLACEHOLDER_PATTERN).flatten.map(&:to_sym)

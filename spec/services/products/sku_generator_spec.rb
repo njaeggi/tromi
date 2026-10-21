@@ -49,5 +49,9 @@ RSpec.describe Products::SkuGenerator do
     it "resolves brand_code" do
       expect(resolve(:brand_code)).to eq "TRM"
     end
+
+    it "resolves line" do
+      expect(resolve(:line)).to eq "U"
+    end
   end
 end
