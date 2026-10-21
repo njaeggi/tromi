@@ -12,7 +12,7 @@ RSpec.describe Components::Ui::Form::TextField do
   end
 
   it "renders text input" do
-    expect(page).to have_selector("input[type=\"text\"][name=\"material[name]\"]")
+    expect(page).to have_field("material[name]", type: "text")
   end
 
   it "renders current attribute value" do
@@ -20,6 +20,6 @@ RSpec.describe Components::Ui::Form::TextField do
   end
 
   it "renders with additional html option" do
-    expect(page).to have_selector("input[placeholder=\"Some Placeholder\"]")
+    expect(page).to have_field(placeholder: "Some Placeholder")
   end
 end

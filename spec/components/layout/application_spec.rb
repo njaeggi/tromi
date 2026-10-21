@@ -9,11 +9,11 @@ RSpec.describe Components::Layout::Application do
 
   it "renders html with locale and head" do
     expect(html).to start_with("<!doctype html>")
-    expect(page).to have_selector("html[lang=\"en\"]")
+    expect(page).to have_element(:html, lang: "en")
     expect(page).to have_title("Tromi")
-    expect(page).to have_selector("link[rel=\"stylesheet\"][data-turbo-track=\"reload\"]", visible: false)
-    expect(page).to have_selector("script[type=\"importmap\"]", visible: false)
-    expect(page).to have_no_selector("meta[name=\"turbo-visit-control\"]", visible: false)
+    expect(page).to have_element(:link, rel: "stylesheet", data: { turbo_track: "reload" }, visible: false)
+    expect(page).to have_element(:script, type: "importmap", visible: false)
+    expect(page).to have_no_element(:meta, name: "turbo-visit-control", visible: false)
   end
 
   it "renders content without navigation" do

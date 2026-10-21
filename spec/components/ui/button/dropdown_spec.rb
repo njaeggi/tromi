@@ -17,9 +17,9 @@ RSpec.describe Components::Ui::Button::Dropdown do
     end
 
     it "connects details stimulus controller" do
-      expect(page).to have_selector("details[data-controller=\"details\"]")
-      expect(page).to have_selector("details[data-action*=\"click@window->details#closeOnOutsideClick\"]")
-      expect(page).to have_selector("details[data-action*=\"keydown.esc@window->details#close\"]")
+      expect(page).to have_element(:details, data: { controller: "details" })
+      expect(page).to have_element(:details, data: { action: /click@window->details#closeOnOutsideClick/ })
+      expect(page).to have_element(:details, data: { action: /keydown\.esc@window->details#close/ })
     end
 
     it "renders link per item" do

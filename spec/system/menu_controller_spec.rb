@@ -21,25 +21,25 @@ RSpec.describe "menu controller", type: :system do
   it "marks link active after frame navigation" do
     click_on "Materials"
 
-    expect(page).to have_selector("a[aria-current=\"page\"]", text: "Materials")
-    expect(page).to have_no_selector("a[aria-current=\"page\"]", text: "Dashboard")
+    expect(page).to have_element(:a, aria: { current: "page" }, text: "Materials")
+    expect(page).to have_no_element(:a, aria: { current: "page" }, text: "Dashboard")
   end
 
   it "marks parent link active on nested page" do
     click_on "Edit material"
 
-    expect(page).to have_selector("a[aria-current=\"page\"]", text: "Materials")
+    expect(page).to have_element(:a, aria: { current: "page" }, text: "Materials")
   end
 
   it "restores active link on back navigation" do
     click_on "Materials"
-    expect(page).to have_selector("a[aria-current=\"page\"]", text: "Materials")
+    expect(page).to have_element(:a, aria: { current: "page" }, text: "Materials")
     click_on "Dashboard"
-    expect(page).to have_selector("a[aria-current=\"page\"]", text: "Dashboard")
+    expect(page).to have_element(:a, aria: { current: "page" }, text: "Dashboard")
 
     page.go_back
 
-    expect(page).to have_selector("a[aria-current=\"page\"]", text: "Materials")
-    expect(page).to have_no_selector("a[aria-current=\"page\"]", text: "Dashboard")
+    expect(page).to have_element(:a, aria: { current: "page" }, text: "Materials")
+    expect(page).to have_no_element(:a, aria: { current: "page" }, text: "Dashboard")
   end
 end

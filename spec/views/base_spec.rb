@@ -14,7 +14,8 @@ RSpec.describe Views::Base do
   subject(:html) { view_class.new.render_in(view_context) }
 
   it "wraps the view template in the main_content turbo frame" do
-    expect(page).to have_selector("html[lang=\"en\"] main turbo-frame#main_content h1", text: "foo")
+    expect(page).to have_element(:html, lang: "en")
+    expect(page).to have_selector("main turbo-frame#main_content h1", text: "foo")
   end
 
   it "renders without layout for turbo frame request" do
@@ -28,7 +29,7 @@ RSpec.describe Views::Base do
     view_context.flash[:alert] = "Some alert"
     view_context.flash[:notice] = "Some notice"
 
-    expect(page).to have_selector("turbo-frame#main_content div[role=\"alert\"]", text: "Some alert")
-    expect(page).to have_selector("turbo-frame#main_content div[role=\"status\"]", text: "Some notice")
+    expect(page.find("turbo-frame#main_content")).to have_element(role: "alert", text: "Some alert")
+    expect(page.find("turbo-frame#main_content")).to have_element(role: "status", text: "Some notice")
   end
 end

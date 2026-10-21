@@ -7,6 +7,6 @@ RSpec.describe Views::Materials::Edit do
   subject(:html) { described_class.new(material:).render_in(view_context) }
 
   it "renders form" do
-    expect(page).to have_selector("form[action=\"#{material_path(material)}\"]")
+    expect(page).to have_element(:form, action: material_path(material))
   end
 end

@@ -10,7 +10,7 @@ RSpec.describe Components::Layout::Menu::Mobile do
   end
 
   it "renders link for each menu item" do
-    expect(page).to have_selector("nav[data-controller=\"menu\"]", visible: false)
+    expect(page).to have_element(:nav, data: { controller: "menu" }, visible: false)
 
     expect(page).to have_link("Dashboard", href: "/", visible: false)
     expect(page).to have_link("Materials", href: "/materials", visible: false)

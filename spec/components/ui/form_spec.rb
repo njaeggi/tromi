@@ -12,7 +12,7 @@ RSpec.describe Components::Ui::Form do
   end
 
   it "renders form with path" do
-    expect(page).to have_selector("form[action=\"#{materials_path}\"]")
+    expect(page).to have_element(:form, action: materials_path)
   end
 
   it "renders submit button" do
@@ -20,7 +20,7 @@ RSpec.describe Components::Ui::Form do
   end
 
   it "renders no base errors" do
-    expect(page).to have_no_selector("[role=\"alert\"]")
+    expect(page).to have_no_element(role: "alert")
   end
 
   context "with errors" do
@@ -29,13 +29,13 @@ RSpec.describe Components::Ui::Form do
     end
 
     it "renders base errors" do
-      expect(page).to have_selector("form > [role=\"alert\"]", text: "Help! Help! Something is not working")
+      expect(page.find("form")).to have_element(role: "alert", text: "Help! Help! Something is not working")
     end
 
     it "does not render attribute errors" do
       material.errors.add(:name, :blank)
 
-      expect(page).to have_no_selector("[role=\"alert\"]", text: "can't be blank")
+      expect(page).to have_no_element(role: "alert", text: "can't be blank")
     end
   end
 end

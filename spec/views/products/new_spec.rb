@@ -10,6 +10,6 @@ RSpec.describe Views::Products::New do
   end
 
   it "renders form" do
-    expect(page).to have_selector("form[action=\"#{products_path}\"]")
+    expect(page).to have_element(:form, action: products_path)
   end
 end

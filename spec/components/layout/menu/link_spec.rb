@@ -13,8 +13,8 @@ RSpec.describe Components::Layout::Menu::Link do
     it "renders the link with the title and icon" do
       expect(html).to match(%r{<a href="/"[^>]*>.*<svg.*</a>}m)
       expect(html).to include "Dashboard"
-      expect(page).to have_selector("a[aria-current=\"page\"][data-menu-target=\"link\"]")
-      expect(page).to have_selector("a[data-turbo-frame=\"main_content\"]")
+      expect(page).to have_element(:a, aria: { current: "page" }, data: { menu_target: "link" })
+      expect(page).to have_element(:a, data: { turbo_frame: "main_content" })
     end
   end
 
@@ -22,7 +22,7 @@ RSpec.describe Components::Layout::Menu::Link do
     let(:active) { false }
 
     it "does not mark link as current page" do
-      expect(page).to have_no_selector("a[aria-current]")
+      expect(page).to have_no_element(:a, aria: { current: true })
     end
   end
 end

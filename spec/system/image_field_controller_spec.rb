@@ -16,7 +16,7 @@ RSpec.describe "image field controller", type: :system do
   it "previews selected image" do
     attach_file "Brand logo", Rails.root.join("spec/fixtures/files/logo.png"), make_visible: true
 
-    expect(page).to have_selector("img[alt=\"Brand logo\"][src^=\"blob:\"]")
+    expect(page).to have_element(:img, alt: "Brand logo", src: /\Ablob:/)
     expect(page).to have_no_content("Select image")
   end
 end

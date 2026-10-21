@@ -16,7 +16,7 @@ RSpec.describe Components::Ui::Button::Navigate do
     subject(:html) { described_class.new("/foo", icon: "pencil").render_in(view_context) }
 
     it "renders link with icon" do
-      expect(page).to have_selector("a[href=\"/foo\"] svg")
+      expect(page.find_link(href: "/foo")).to have_selector("svg")
     end
   end
 
@@ -24,8 +24,7 @@ RSpec.describe Components::Ui::Button::Navigate do
     subject(:html) { described_class.new("/foo", icon: "pencil", title: "Edit").render_in(view_context) }
 
     it "renders link with icon and text" do
-      expect(page).to have_selector("a[href=\"/foo\"] svg")
-      expect(page).to have_link("Edit", href: "/foo")
+      expect(page.find_link("Edit", href: "/foo")).to have_selector("svg")
     end
   end
 

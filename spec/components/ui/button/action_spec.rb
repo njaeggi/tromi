@@ -8,8 +8,8 @@ RSpec.describe Components::Ui::Button::Action do
   end
 
   it "renders button inside form" do
-    expect(page).to have_selector("form[action=\"/foo\"] button svg")
-    expect(page).to have_selector("input[name=\"_method\"][value=\"delete\"]", visible: false)
-    expect(page).to have_button("Sign out")
+    expect(page).to have_element(:form, action: "/foo")
+    expect(page).to have_element(:input, name: "_method", value: "delete", visible: false)
+    expect(page.find_button("Sign out")).to have_selector("svg")
   end
 end

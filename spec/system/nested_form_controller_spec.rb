@@ -19,7 +19,7 @@ RSpec.describe "nested form controller", type: :system do
     click_on "Add entry"
     click_on "Add entry"
 
-    expect(page).to have_selector("[data-nested-form-row]", count: 2)
+    expect(page).to have_element(data: { nested_form_row: true }, count: 2)
   end
 
   describe "remove" do
@@ -29,7 +29,7 @@ RSpec.describe "nested form controller", type: :system do
       click_on "Add entry"
       all("button[data-action=\"nested-form#remove\"]").first.click
 
-      expect(page).to have_no_selector("[data-nested-form-row]")
+      expect(page).to have_no_element(data: { nested_form_row: true })
     end
 
     it "hides persisted row and marks for destruction" do
@@ -37,7 +37,7 @@ RSpec.describe "nested form controller", type: :system do
 
       all("button[data-action=\"nested-form#remove\"]").first.click
 
-      expect(page).to have_no_selector("[data-nested-form-row]")
+      expect(page).to have_no_element(data: { nested_form_row: true })
       expect(
         find("[name=\"product[bill_of_materials_attributes][0][_destroy]\"]", visible: :hidden).value
       ).to eq("1")

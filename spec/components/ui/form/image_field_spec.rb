@@ -12,13 +12,13 @@ RSpec.describe Components::Ui::Form::ImageField do
 
   it "renders file input" do
     expect(page).to have_field("Brand logo", type: "file")
-    expect(page).to have_selector("form[enctype=\"multipart/form-data\"]")
-    expect(page).to have_selector("input[accept=\"image/png,image/jpeg,image/webp\"]")
+    expect(page).to have_element(:form, enctype: "multipart/form-data")
+    expect(page).to have_element(:input, accept: "image/png,image/jpeg,image/webp")
     expect(page).to have_content("PNG, JPEG or WebP, max. 5 MB.")
   end
 
   it "renders preview" do
-    expect(page).to have_selector("img[alt=\"Brand logo\"][src*=\"logo.png\"]")
+    expect(page).to have_element(:img, alt: "Brand logo", src: /logo\.png/)
     expect(page).to have_content("Change")
     expect(page).to have_no_selector("span", text: "Select image")
   end

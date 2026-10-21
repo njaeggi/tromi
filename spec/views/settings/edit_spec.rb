@@ -7,7 +7,7 @@ RSpec.describe Views::Settings::Edit do
   subject(:html) { described_class.new(setting:).render_in(view_context) }
 
   it "renders form" do
-    expect(page).to have_selector("form[action=\"/settings\"]")
+    expect(page).to have_element(:form, action: "/settings")
     expect(page).to have_field("Label name", type: "text")
     expect(page).to have_field("Label code", type: "text")
     expect(page).to have_field("Brand logo", type: "file")

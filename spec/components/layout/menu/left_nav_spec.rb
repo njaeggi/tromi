@@ -6,7 +6,7 @@ RSpec.describe Components::Layout::Menu::LeftNav do
   subject(:html) { described_class.new.render_in(view_context) }
 
   it "renders link for each menu item" do
-    expect(page).to have_selector("nav[data-controller=\"menu\"]")
+    expect(page).to have_element(:nav, data: { controller: "menu" })
 
     expect(page).to have_link("Dashboard", href: "/")
     expect(page).to have_link("Materials", href: "/materials")

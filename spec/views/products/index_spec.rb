@@ -30,14 +30,12 @@ RSpec.describe Views::Products::Index do
   end
 
   it "renders edit button in action cell" do
-    expect(page).to have_selector("a[href=\"#{edit_product_path(product)}\"]")
+    expect(page).to have_link(href: edit_product_path(product))
   end
 
   it "renders destroy button in action cell" do
-    expect(page).to have_selector(
-      "form[method=\"post\"][action=\"#{product_path(product)}\"] input[name=\"_method\"][value=\"delete\"]",
-      visible: false
-    )
-    expect(page).to have_selector("button[data-turbo-confirm=\"Are you sure you want to delete this?\"]")
+    expect(page).to have_element(:form, method: "post", action: product_path(product))
+    expect(page).to have_element(:input, name: "_method", value: "delete", visible: false)
+    expect(page).to have_element(:button, data: { turbo_confirm: "Are you sure you want to delete this?" })
   end
 end

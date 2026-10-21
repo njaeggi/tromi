@@ -12,7 +12,7 @@ RSpec.describe Components::Ui::Form::TextArea do
   end
 
   it "renders textarea" do
-    expect(page).to have_selector("textarea[name=\"product[care_instructions]\"]")
+    expect(page).to have_field("product[care_instructions]", type: "textarea")
   end
 
   it "renders current attribute value" do
@@ -20,6 +20,6 @@ RSpec.describe Components::Ui::Form::TextArea do
   end
 
   it "renders with additional html option" do
-    expect(page).to have_selector("textarea[placeholder=\"Some Placeholder\"]")
+    expect(page).to have_field(placeholder: "Some Placeholder")
   end
 end

@@ -13,11 +13,11 @@ RSpec.describe Components::Ui::Form::SelectField do
 
   it "renders select with choices" do
     expect(page).to have_select("Material", options: ["Please select", "Denim", "Thread"])
-    expect(page).to have_selector("select[data-foo=\"bar\"]")
+    expect(page).to have_element(:select, data: { foo: "bar" })
   end
 
   it "renders placeholder as empty option" do
-    expect(page).to have_selector("option[value=\"\"]", text: "Please select")
+    expect(page).to have_element(:option, value: "", text: "Please select")
   end
 
   it "renders current value" do

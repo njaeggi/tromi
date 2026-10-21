@@ -9,10 +9,8 @@ RSpec.describe Components::Ui::Flash do
     let(:options) { { alert: "Some alert" } }
 
     it "renders dismissible alert toast" do
-      expect(page).to have_selector(
-        "div[role=\"alert\"][data-controller=\"toast\"]", text: "Some alert"
-      )
-      expect(page).to have_selector("div[role=\"alert\"] button[data-action=\"toast#dismiss\"]")
+      expect(page).to have_element(:div, role: "alert", data: { controller: "toast" }, text: "Some alert")
+      expect(page).to have_element(:button, data: { action: "toast#dismiss" })
     end
   end
 
@@ -20,10 +18,8 @@ RSpec.describe Components::Ui::Flash do
     let(:options) { { notice: "Some notice" } }
 
     it "renders dismissible notice toast" do
-      expect(page).to have_selector(
-        "div[role=\"status\"][data-controller=\"toast\"]", text: "Some notice"
-      )
-      expect(page).to have_selector("div[role=\"status\"] button")
+      expect(page).to have_element(:div, role: "status", data: { controller: "toast" }, text: "Some notice")
+      expect(page).to have_element(:button, data: { action: "toast#dismiss" })
     end
   end
 

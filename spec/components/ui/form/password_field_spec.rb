@@ -10,7 +10,7 @@ RSpec.describe Components::Ui::Form::PasswordField do
   end
 
   it "renders password input" do
-    expect(page).to have_selector("input[type=\"password\"][name=\"password\"]")
+    expect(page).to have_field("password", type: "password")
     expect(page).to have_field("Custom Password", type: "password")
   end
 end

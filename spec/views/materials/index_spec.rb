@@ -31,22 +31,20 @@ RSpec.describe Views::Materials::Index do
   end
 
   it "renders bulk qr code download button" do
-    expect(page).to have_selector("a[href=\"#{material_qr_codes_path}\"][data-turbo=\"false\"]", text: "QR codes")
+    expect(page).to have_element(:a, href: material_qr_codes_path, data: { turbo: "false" }, text: "QR codes")
   end
 
   it "renders qr code download button in action cell" do
-    expect(page).to have_selector("a[href=\"#{material_qr_code_path(fabric)}\"][data-turbo=\"false\"]")
+    expect(page).to have_element(:a, href: material_qr_code_path(fabric), data: { turbo: "false" })
   end
 
   it "renders edit button in action cell" do
-    expect(page).to have_selector("a[href=\"#{edit_material_path(fabric)}\"]")
+    expect(page).to have_link(href: edit_material_path(fabric))
   end
 
   it "renders destroy button in action cell" do
-    expect(page).to have_selector(
-      "form[method=\"post\"][action=\"#{material_path(fabric)}\"] input[name=\"_method\"][value=\"delete\"]",
-      visible: false
-    )
-    expect(page).to have_selector("button[data-turbo-confirm=\"Are you sure you want to delete this?\"]")
+    expect(page).to have_element(:form, method: "post", action: material_path(fabric))
+    expect(page).to have_element(:input, name: "_method", value: "delete", visible: false)
+    expect(page).to have_element(:button, data: { turbo_confirm: "Are you sure you want to delete this?" })
   end
 end

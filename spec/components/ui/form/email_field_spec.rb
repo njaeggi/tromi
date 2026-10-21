@@ -11,6 +11,6 @@ RSpec.describe Components::Ui::Form::EmailField do
 
   it "renders email input" do
     expect(page).to have_field("Email address", type: "email")
-    expect(page).to have_selector("input[type=\"email\"][name=\"email_address\"]")
+    expect(page).to have_field("email_address", type: "email")
   end
 end

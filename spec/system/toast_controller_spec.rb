@@ -12,20 +12,20 @@ RSpec.describe "toast controller", type: :system do
   end
 
   it "shows message" do
-    expect(page).to have_selector("[role=\"alert\"]", text: "Something went wrong")
+    expect(page).to have_element(role: "alert", text: "Something went wrong")
   end
 
   it "dismisses on click" do
     find("[role=\"alert\"] button").click
 
-    expect(page).to have_no_selector("[role=\"alert\"]")
+    expect(page).to have_no_element(role: "alert")
   end
 
   it "dismisses after delay" do
-    expect(page).to have_selector("[role=\"alert\"]")
+    expect(page).to have_element(role: "alert")
 
     using_wait_time(2) do
-      expect(page).to have_no_selector("[role=\"alert\"]")
+      expect(page).to have_no_element(role: "alert")
     end
   end
 end
