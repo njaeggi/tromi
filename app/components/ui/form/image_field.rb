@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 class Components::Ui::Form::ImageField < Components::Ui::Form::Field
-  FIELD_CLASSES = "group relative flex h-32 w-56 cursor-pointer items-center justify-center overflow-hidden " \
-                  "rounded-lg border bg-surface shadow-xs transition-all duration-150"
+  FIELD_CLASSES = "input-field group relative flex h-32 w-56 cursor-pointer items-center justify-center " \
+                  "overflow-hidden"
   PLACEHOLDER_CLASSES = "flex flex-col items-center gap-1.5 text-sm font-medium text-muted group-hover:text-primary"
   PREVIEW_CLASSES = "size-full bg-white object-contain p-2"
   OVERLAY_CLASSES = "absolute inset-0 flex items-center justify-center gap-1.5 bg-black/50 text-sm font-medium " \

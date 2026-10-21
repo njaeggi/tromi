@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Components::Ui::Card < Components::Base
-  CLASSES = "flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:gap-5 sm:p-5"
+  CLASSES = "rounded-corner flex flex-col gap-4 p-4 sm:gap-5 sm:p-5"
 
   def initialize(title:, subtitle: nil, **html_options)
     @title = title

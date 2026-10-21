@@ -2,8 +2,7 @@
 
 class Components::Ui::Button::Base < Components::Base
   BASE_CLASSES = "inline-flex items-center justify-center gap-1 text-xs font-medium cursor-pointer " \
-                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/40 " \
-                 "focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:gap-1.5 sm:text-sm"
+                 "focus-ring focus-visible:ring-offset-2 sm:gap-1.5 sm:text-sm"
 
   ICON_CLASSES = "size-3.5 sm:size-4"
 

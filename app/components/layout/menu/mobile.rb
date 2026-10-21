@@ -2,8 +2,7 @@
 
 class Components::Layout::Menu::Mobile < Components::Layout::Menu
   TOGGLE_CLASSES = "flex size-9 cursor-pointer list-none items-center justify-center rounded-lg text-primary " \
-                   "transition-colors hover:bg-primary/[0.05] focus-visible:outline-none " \
-                   "focus-visible:ring-2 focus-visible:ring-secondary/40 [&::-webkit-details-marker]:hidden"
+                   "transition-colors hover:bg-primary/5 focus-ring [&::-webkit-details-marker]:hidden"
   PANEL_CLASSES = "absolute inset-x-0 top-full border-b border-border bg-surface px-3 py-3 " \
                   "shadow-lg shadow-primary/10"
 

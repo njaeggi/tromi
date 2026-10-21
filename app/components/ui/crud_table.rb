@@ -12,7 +12,7 @@ class Components::Ui::CrudTable < Components::Base
   end
 
   def view_template(&)
-    div(class: "w-full overflow-x-auto rounded-2xl border border-border bg-surface shadow-sm") do
+    div(class: "rounded-corner w-full overflow-x-auto") do
       table(class: "w-full border-separate border-spacing-0 text-left text-xs sm:text-sm") do
         render_head
         render_body(&)

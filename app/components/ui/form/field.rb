@@ -5,9 +5,8 @@ class Components::Ui::Form::Field < Components::Base
 
   LABEL_CLASSES = "text-xs font-medium text-primary sm:text-sm"
 
-  INPUT_CLASSES = "block w-full rounded-lg border bg-surface px-3 text-base text-primary shadow-xs sm:text-sm " \
-                  "transition-all duration-150 placeholder:text-muted/70 focus:outline-none focus:ring-4 " \
-                  "disabled:cursor-not-allowed disabled:opacity-60"
+  INPUT_CLASSES = "input-field block w-full px-3 text-base text-primary sm:text-sm placeholder:text-muted/70 " \
+                  "focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:opacity-60"
   VALID_INPUT_CLASSES = "border-border hover:border-primary/25 focus:border-secondary focus:ring-secondary/10"
   INVALID_INPUT_CLASSES = "border-red-300 bg-red-50/40 focus:border-red-500 focus:ring-red-500/10"
 

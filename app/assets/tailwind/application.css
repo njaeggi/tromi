@@ -11,3 +11,16 @@
   --color-border: #d4d4da;
   --color-muted: #6b6b74;
 }
+
+@utility focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/40
+    focus-visible:ring-offset-background;
+}
+
+@utility rounded-corner {
+  @apply rounded-2xl border border-border bg-surface shadow-sm;
+}
+
+@utility input-field {
+  @apply rounded-lg border bg-surface shadow-xs transition-all duration-150;
+}
