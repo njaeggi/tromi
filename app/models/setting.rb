@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class Setting < ApplicationRecord
+  has_one_attached :brand_logo
   # Blank settings should be nil and not empty strings
   # A setting is either defined or not present
   normalizes(*attribute_names.select { type_for_attribute(it).type == :string }, with: lambda { |value|
@@ -8,6 +9,8 @@ class Setting < ApplicationRecord
   })
 
   validate :product_sku_pattern_placeholders, if: :product_sku_pattern
+  validates :brand_logo, content_type: -> { Rails.configuration.x.uploads.image_content_types },
+                         size: { less_than_or_equal_to: -> { Rails.configuration.x.uploads.image_max_size } }
 
   def self.instance = take || create_or_find_by!({})
 

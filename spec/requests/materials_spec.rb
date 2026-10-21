@@ -36,14 +36,32 @@ RSpec.describe "Materials", type: :request do
     it "creates material" do
       expect do
         post materials_path, params: {
-          material: { name: "Metal Button", sku: "TRIM-99", unit_cost: 0.5, type: "Material::Trim" }
+          material: {
+            name: "Raw Denim",
+            sku: "FABRIC-99",
+            quantity: 20,
+            unit_cost: 12.5,
+            composition: "100% Cotton",
+            weight: 400,
+            width: 140,
+            type: "Material::Fabric"
+          }
         }
-      end.to change(Material::Trim, :count).by(1)
+      end.to change(Material::Fabric, :count).by(1)
+
+      expect(Material.last).to have_attributes(
+        name: "Raw Denim",
+        sku: "FABRIC-99",
+        quantity: 20,
+        unit_cost: 12.5,
+        composition: "100% Cotton",
+        weight: 400,
+        width: 140
+      )
+
       expect(response).to redirect_to(materials_path)
-
       follow_redirect!
-
-      expect(response.body).to include("Metal Button (TRIM-99) has been created.")
+      expect(response.body).to include("Raw Denim (FABRIC-99) has been created.")
     end
 
     it "renders form again when invalid" do
@@ -69,21 +87,35 @@ RSpec.describe "Materials", type: :request do
 
   describe "PATCH#update" do
     it "updates material" do
-      expect do
-        patch material_path(fabric), params: { material: { name: "Updated Denim" } }
-      end.to change { fabric.reload.name }.to "Updated Denim"
+      patch material_path(fabric), params: {
+        material: {
+          name: "Updated Denim",
+          sku: "FABRIC-99",
+          quantity: 20,
+          composition: "100% Cotton",
+          weight: 400,
+          width: 140
+        }
+      }
+
+      expect(fabric.reload).to have_attributes(
+        name: "Updated Denim",
+        sku: "FABRIC-99",
+        quantity: 20,
+        composition: "100% Cotton",
+        weight: 400,
+        width: 140
+      )
 
       expect(response).to redirect_to(materials_path)
-
       follow_redirect!
-
-      expect(response.body).to include("Updated Denim (#{fabric.sku}) has been updated.")
+      expect(response.body).to include("Updated Denim (FABRIC-99) has been updated.")
     end
 
     it "ignores unit_cost" do
       expect do
         patch material_path(fabric), params: { material: { name: "Updated Denim", unit_cost: 99 } }
-      end.not_to raise_error
+      end.not_to(change { fabric.reload.unit_cost })
     end
 
     it "renders form again when invalid" do

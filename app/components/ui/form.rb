@@ -55,6 +55,10 @@ class Components::Ui::Form < Components::Base
     field_for(Components::Ui::Form::PasswordField, attribute, **)
   end
 
+  def image_field(attribute, **)
+    field_for(Components::Ui::Form::ImageField, attribute, **)
+  end
+
   def select_field(attribute, choices, **)
     field_for(Components::Ui::Form::SelectField, attribute, choices:, **)
   end

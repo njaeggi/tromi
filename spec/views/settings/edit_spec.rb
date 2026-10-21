@@ -8,10 +8,14 @@ RSpec.describe Views::Settings::Edit do
 
   it "renders form" do
     expect(page).to have_selector("form[action=\"/settings\"]")
+    expect(page).to have_field("Label name", type: "text")
+    expect(page).to have_field("Label code", type: "text")
+    expect(page).to have_field("Brand logo", type: "file")
+    expect(page).to have_field("Product SKU pattern", type: "text")
     expect(page).to have_button("Save")
   end
 
-  it "renders settings in different groups" do
+  it "renders general group" do
     expect(page).to have_selector("h2", text: "General")
   end
 end
