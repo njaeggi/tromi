@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_21_084314) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_21_114817) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -54,6 +54,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_21_084314) do
     t.index ["product_id", "position"], name: "index_bill_of_materials_on_product_id_and_position"
   end
 
+  create_table "collections", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "code", null: false
+    t.string "edition"
+    t.integer "products_count", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["code"], name: "index_collections_on_code", unique: true
+  end
+
   create_table "material_quantity_logs", force: :cascade do |t|
     t.bigint "material_id", null: false
     t.bigint "user_id", null: false
@@ -86,7 +96,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_21_084314) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "sku_number"
-    t.string "collection"
     t.string "country_of_origin"
     t.text "care_instructions"
     t.string "washing"
@@ -95,6 +104,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_21_084314) do
     t.string "ironing"
     t.string "professional_cleaning"
     t.string "line", null: false
+    t.bigint "collection_id", null: false
+    t.index ["collection_id"], name: "index_products_on_collection_id"
     t.index ["sku"], name: "index_products_on_sku", unique: true
     t.index ["sku_number"], name: "index_products_on_sku_number", unique: true
     t.check_constraint "bleaching::text = ANY (ARRAY['any_bleach'::character varying::text, 'non_chlorine_only'::character varying::text, 'do_not_bleach'::character varying::text])", name: "products_bleaching_check"
@@ -138,5 +149,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_21_084314) do
   add_foreign_key "bill_of_materials", "products"
   add_foreign_key "material_quantity_logs", "materials"
   add_foreign_key "material_quantity_logs", "users"
+  add_foreign_key "products", "collections"
   add_foreign_key "sessions", "users"
 end

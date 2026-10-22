@@ -7,7 +7,7 @@ RSpec.describe Components::Ui::Form::NestedFields do
   let(:sortable) { false }
 
   subject(:html) do
-    Components::Ui::Form.new(model: product, path: products_path) do |form|
+    Components::Ui::Form.new(model: product, path: collections_path) do |form|
       form.nested_fields_for(:bill_of_materials, sortable:) do |nested_form|
         nested_form.number_field :quantity
       end

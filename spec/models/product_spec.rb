@@ -31,6 +31,13 @@ RSpec.describe Product, type: :model do
       expect(product.errors.full_messages).to eq ["Line can't be blank"]
     end
 
+    it "is invalid without collection" do
+      product.collection = nil
+
+      expect(product).to be_invalid
+      expect(product.errors.full_messages).to eq ["Collection must exist"]
+    end
+
     it "is invalid with duplicate sku" do
       create(:product, sku: "PRODUCT-99")
       product.sku = "PRODUCT-99"
@@ -93,6 +100,10 @@ RSpec.describe Product, type: :model do
 
     it "unit_cost is readonly" do
       expect { product.sku_number = 1 }.to raise_error(ActiveRecord::ReadonlyAttributeError)
+    end
+
+    it "collection is readonly" do
+      expect { product.collection = create(:collection) }.to raise_error(ActiveRecord::ReadonlyAttributeError)
     end
   end
 

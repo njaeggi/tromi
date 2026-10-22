@@ -6,7 +6,7 @@ class Components::Layout::Menu < Components::Base
   ITEMS = [
     { i18n_key: :dashboard, path: :root_path, icon: "layout-dashboard" },
     { i18n_key: :materials, path: :materials_path, icon: "boxes" },
-    { i18n_key: :products, path: :products_path, icon: "shirt" }
+    { i18n_key: :collections, path: :collections_path, icon: "shirt" }
   ].freeze
 
   BOTTOM_ITEMS = [

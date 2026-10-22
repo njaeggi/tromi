@@ -47,7 +47,7 @@ class Views::Materials::Index < Views::Base
   def render_table
     Ui::CrudTable(@materials, table_headers: TABLE_HEADERS, action_header: true) do |material, table|
       table.cell do
-        div(class: "font-medium") { material.name }
+        div { material.name }
         div(class: "mt-0.5 font-mono text-xs text-muted") { material.sku }
       end
 

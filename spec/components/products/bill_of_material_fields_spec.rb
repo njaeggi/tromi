@@ -8,7 +8,7 @@ RSpec.describe Components::Products::BillOfMaterialFields do
   let(:bill_of_material) { build(:bill_of_material, material: thread, quantity: 2.5) }
 
   subject(:html) do
-    Components::Ui::Form.new(model: bill_of_material, path: products_path) do |form|
+    Components::Ui::Form.new(model: bill_of_material, path: collections_path) do |form|
       form.render described_class.new(form:, materials: [fabric, thread])
     end.render_in(view_context)
   end

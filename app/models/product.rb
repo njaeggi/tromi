@@ -60,6 +60,8 @@ class Product < ApplicationRecord
        prefix: true,
        validate: { allow_nil: true }
 
+  belongs_to :collection, counter_cache: true
+
   has_many :bill_of_materials, -> { order(:position) }, inverse_of: :product,
                                                         dependent: :destroy
   has_many :materials, through: :bill_of_materials
@@ -70,7 +72,7 @@ class Product < ApplicationRecord
 
   normalizes :country_of_origin, with: -> { it.presence }
 
-  attr_readonly :sku_number
+  attr_readonly :sku_number, :collection_id
 
   with_options on: :create, if: -> { Setting.instance.product_sku_pattern } do
     before_validation :generate_sku

@@ -3,7 +3,9 @@
 Rails.application.routes.draw do
   resource :session
   resources :materials, except: :show
-  resources :products, except: :show
+  resources :collections do
+    resources :products, except: [:index, :show]
+  end
   resource :settings, only: [:edit, :update]
 
   get "materials/:material_id/deduct" => "materials/deductions#new", as: :deduct

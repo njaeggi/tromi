@@ -6,7 +6,7 @@ RSpec.describe Components::Ui::Form::TextArea do
   let(:product) { build(:product) }
 
   subject(:html) do
-    Components::Ui::Form.new(model: product, path: products_path) do |form|
+    Components::Ui::Form.new(model: product, path: collections_path) do |form|
       form.text_area(:care_instructions, placeholder: "Some Placeholder")
     end.render_in(view_context)
   end

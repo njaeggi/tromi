@@ -7,7 +7,7 @@ RSpec.describe "sortable controller", type: :system do
     product = create(:bill_of_material, quantity: 2.5).product
 
     render_component do
-      Components::Ui::Form(model: product, path: products_path) do |form|
+      Components::Ui::Form(model: product, path: collections_path) do |form|
         form.nested_fields_for(:bill_of_materials, sortable: true) do |nested_form|
           nested_form.number_field :quantity
         end

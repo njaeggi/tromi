@@ -7,41 +7,38 @@ RSpec.describe "Products", type: :request do
   let(:fabric) { create(:fabric) }
   let(:trim) { create(:trim) }
   let!(:product) { create(:product) }
+  let(:collection) { product.collection }
   let!(:bill_of_material) { create(:bill_of_material, material: fabric, product: product) }
 
   before do
     sign_in_as(user)
   end
 
-  describe "GET#index" do
-    it "renders table" do
-      get products_path
-
-      expect(response).to have_http_status(:success)
-      expect(response.body).to include("Denim Jacket")
-    end
-  end
-
   describe "GET#new" do
     it "renders form" do
-      get new_product_path
+      get new_collection_product_path(collection)
 
       expect(response).to have_http_status(:success)
-      expect(response.body).to include("action=\"/products\"")
+      expect(response.body).to include("action=\"#{collection_products_path(collection)}\"")
       expect(response.body).to include("method=\"post\"")
+    end
+
+    it "returns not found for unknown collection" do
+      get new_collection_product_path(collection_id: 0)
+
+      expect(response).to have_http_status(:not_found)
     end
   end
 
   describe "POST#create" do
     it "creates product" do
       expect do
-        post products_path, params: {
+        post collection_products_path(collection), params: {
           product: {
             name: "Denim Vest",
             sku: "PRODUCT-99",
             sku_number: 99,
             line: "W",
-            collection: "Spring 2027",
             country_of_origin: "CH",
             care_instructions: "Wash inside out\nDo not soak",
             washing: "hand_wash",
@@ -65,7 +62,7 @@ RSpec.describe "Products", type: :request do
         sku: "PRODUCT-99",
         sku_number: 99,
         line: "W",
-        collection: "Spring 2027",
+        collection_id: collection.id,
         country_of_origin: "CH",
         care_instructions: "Wash inside out\nDo not soak",
         washing: "hand_wash",
@@ -80,14 +77,14 @@ RSpec.describe "Products", type: :request do
         position: 1
       )
 
-      expect(response).to redirect_to(products_path)
+      expect(response).to redirect_to(collection_path(collection))
       follow_redirect!
       expect(response.body).to include("Denim Vest (PRODUCT-99) has been created.")
     end
 
     it "ignores blank bill of material rows" do
       expect do
-        post products_path, params: {
+        post collection_products_path(collection), params: {
           product: {
             name: "Denim Vest",
             sku: "PRODUCT-99",
@@ -102,7 +99,7 @@ RSpec.describe "Products", type: :request do
 
     it "renders form again when invalid" do
       expect do
-        post products_path, params: {
+        post collection_products_path(collection), params: {
           product: {
             name: "",
             sku: ""
@@ -115,7 +112,7 @@ RSpec.describe "Products", type: :request do
     end
 
     it "returns bad request without product params" do
-      post products_path
+      post collection_products_path(collection)
 
       expect(response).to have_http_status(:bad_request)
     end
@@ -123,14 +120,20 @@ RSpec.describe "Products", type: :request do
 
   describe "GET#edit" do
     it "renders form" do
-      get edit_product_path(bill_of_material.product)
+      get edit_collection_product_path(collection, product)
 
       expect(response).to have_http_status(:success)
-      expect(response.body).to include("action=\"#{product_path(bill_of_material.product)}\"")
+      expect(response.body).to include("action=\"#{collection_product_path(collection, product)}\"")
     end
 
     it "returns not found for unknown product" do
-      get edit_product_path(id: 0)
+      get edit_collection_product_path(collection, id: 0)
+
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it "returns not found for product of other collection" do
+      get edit_collection_product_path(create(:collection), product)
 
       expect(response).to have_http_status(:not_found)
     end
@@ -138,12 +141,11 @@ RSpec.describe "Products", type: :request do
 
   describe "PATCH#update" do
     it "updates product" do
-      patch product_path(product), params: {
+      patch collection_product_path(collection, product), params: {
         product: {
           name: "Denim Vest",
           sku: "PRODUCT-99",
           line: "K",
-          collection: "Fall 2027",
           country_of_origin: "IT",
           care_instructions: "Do not soak",
           washing: "hand_wash",
@@ -166,7 +168,6 @@ RSpec.describe "Products", type: :request do
         name: "Denim Vest",
         sku: "PRODUCT-99",
         line: "K",
-        collection: "Fall 2027",
         country_of_origin: "IT",
         care_instructions: "Do not soak",
         washing: "hand_wash",
@@ -181,14 +182,22 @@ RSpec.describe "Products", type: :request do
         position: 2
       )
 
-      expect(response).to redirect_to(products_path)
+      expect(response).to redirect_to(collection_path(collection))
       follow_redirect!
       expect(response.body).to include("Denim Vest (PRODUCT-99) has been updated.")
     end
 
+    it "ignores collection change" do
+      patch collection_product_path(collection, product), params: {
+        product: { collection_id: create(:collection).id }
+      }
+
+      expect(product.reload.collection).to eq(collection)
+    end
+
     it "removes bill of material" do
       expect do
-        patch product_path(product), params: {
+        patch collection_product_path(collection, product), params: {
           product: {
             bill_of_materials_attributes: {
               "0" => { id: bill_of_material.id, _destroy: "1" }
@@ -199,7 +208,7 @@ RSpec.describe "Products", type: :request do
     end
 
     it "renders form again when invalid" do
-      patch product_path(product), params: { product: { name: "" } }
+      patch collection_product_path(collection, product), params: { product: { name: "" } }
 
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include("be blank")
@@ -209,9 +218,9 @@ RSpec.describe "Products", type: :request do
   describe "DELETE#destroy" do
     it "destroys product" do
       expect do
-        delete product_path(product)
+        delete collection_product_path(collection, product)
       end.to change(Product, :count).by(-1)
-      expect(response).to redirect_to(products_path)
+      expect(response).to redirect_to(collection_path(collection))
       expect(response).to have_http_status(:see_other)
 
       follow_redirect!
@@ -225,9 +234,9 @@ RSpec.describe "Products", type: :request do
         throw(:abort)
       end
 
-      delete product_path(product)
+      delete collection_product_path(collection, product)
 
-      expect(response).to redirect_to(products_path)
+      expect(response).to redirect_to(collection_path(collection))
       expect(response).to have_http_status(:see_other)
 
       follow_redirect!

@@ -5,7 +5,7 @@ FactoryBot.define do
     sequence(:sku) { "PRODUCT-#{it}" }
     name { "Denim Jacket" }
     line { "U" }
-    collection { "Spring 2027" }
+    collection
     country_of_origin { "CH" }
     care_instructions { "Wash inside out\nWash with similar colours" }
     washing { "machine_30_gentle" }

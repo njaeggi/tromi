@@ -17,7 +17,6 @@ class Components::Products::Form < Components::Base
       end
       form.row do
         form.enum_select_field :line
-        form.text_field :collection
         form.select_field :country_of_origin, country_choices
       end
 
@@ -34,7 +33,7 @@ class Components::Products::Form < Components::Base
 
       form.actions do
         form.submit t("global.save")
-        form.cancel t("global.cancel"), products_path
+        form.cancel t("global.cancel"), collection_path(@product.collection)
       end
     end
   end

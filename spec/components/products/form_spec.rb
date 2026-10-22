@@ -3,11 +3,16 @@
 require "rails_helper"
 
 RSpec.describe Components::Products::Form do
-  let(:product) { build(:product) }
+  let(:collection) { create(:collection) }
+  let(:product) { build(:product, collection:) }
   let(:materials) { [build(:fabric, sku: "FABRIC-1")] }
 
   subject(:html) do
-    described_class.new(product:, materials:, path: products_path).render_in(view_context)
+    described_class.new(
+      product:,
+      materials:,
+      path: collection_products_path(collection)
+    ).render_in(view_context)
   end
 
   it "renders product fields" do
@@ -15,7 +20,6 @@ RSpec.describe Components::Products::Form do
     expect(page).to have_field("SKU", exact: true)
     expect(page).to have_no_field("SKU number")
     expect(page).to have_select("Line", with_options: ["Menswear", "Womenswear", "Unisex", "Kids", "Accessories"])
-    expect(page).to have_field("Collection")
     expect(page).to have_select("Country of origin", with_options: ["Portugal", "Switzerland"])
     expect(page).to have_select("Washing")
     expect(page).to have_select("Bleaching")
@@ -33,6 +37,10 @@ RSpec.describe Components::Products::Form do
 
   it "renders submit button" do
     expect(page).to have_button("Save")
+  end
+
+  it "renders cancel link to collection" do
+    expect(page).to have_link("Cancel", href: collection_path(collection))
   end
 
   it "renders bill of materials section" do

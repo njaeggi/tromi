@@ -4,6 +4,9 @@ en:
       bill_of_material:
         one: "Bill of Material"
         other: "Bills of Material"
+      collection:
+        one: "Collection"
+        other: "Collections"
       material:
         one: "Material"
         other: "Materials"
@@ -44,6 +47,14 @@ en:
         position: "Position"
         created_at: "Created at"
         updated_at: "Updated at"
+      collection:
+        name: "Name"
+        code: "Code"
+        edition: "Edition"
+        products: "Products"
+        products_count: "Products count"
+        created_at: "Created at"
+        updated_at: "Updated at"
       material:
         type: "Type"
         name: "Name"
@@ -75,6 +86,7 @@ en:
         bill_of_materials: "Materials"
         materials: "Materials"
         collection: "Collection"
+        collection_id: "Collection"
         country_of_origin: "Country of origin"
         care_instructions: "Care instructions"
         washing: "Washing"
@@ -216,7 +228,7 @@ en:
     menu:
       dashboard: "Dashboard"
       materials: "Materials"
-      products: "Products"
+      collections: "Collections"
       settings: "Settings"
   views:
     dashboard:
@@ -244,12 +256,22 @@ en:
         new:
           quantity_label: "Quantity to deduct"
           submit: "Deduct"
-    products:
+    collections:
       index:
-        title: "Products"
+        title: "Collections"
+        table:
+          collection: "Collection"
+          products: "Products"
+      show:
+        new_product: "New product"
         table:
           product: "Product / SKU"
           material_cost: "Material cost"
+      new:
+        title: "New collection"
+      edit:
+        title: "Edit collection"
+    products:
       new:
         title: "New product"
       edit:
