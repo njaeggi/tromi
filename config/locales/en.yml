@@ -261,6 +261,7 @@ en:
         title: "Collections"
         table:
           collection: "Collection"
+          edition: "Edition"
           products: "Products"
       show:
         new_product: "New product"

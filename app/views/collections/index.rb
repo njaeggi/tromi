@@ -3,6 +3,7 @@
 class Views::Collections::Index < Views::Base
   TABLE_HEADERS = [
     "views.collections.index.table.collection",
+    "views.collections.index.table.edition",
     "views.collections.index.table.products"
   ].freeze
 
@@ -24,7 +25,9 @@ class Views::Collections::Index < Views::Base
 
   def render_table
     Ui::CrudTable(@collections, table_headers: TABLE_HEADERS, action_header: true) do |collection, table|
-      table.cell { collection.to_s }
+      table.cell { collection.name }
+
+      table.cell { collection.edition }
 
       table.cell { collection.products_count }
 
