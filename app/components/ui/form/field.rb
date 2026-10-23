@@ -4,6 +4,7 @@ class Components::Ui::Form::Field < Components::Base
   WRAPPER_CLASSES = "flex flex-col gap-1.5"
 
   LABEL_CLASSES = "text-xs font-medium text-primary sm:text-sm"
+  REQUIRED_CLASSES = "ml-0.5 text-red-600"
 
   INPUT_CLASSES = "input-field block w-full px-3 text-base text-primary sm:text-sm placeholder:text-muted/70 " \
                   "focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:opacity-60"
@@ -23,7 +24,7 @@ class Components::Ui::Form::Field < Components::Base
 
   def view_template
     div(class: WRAPPER_CLASSES) do
-      label(for: @form.field_id(@attribute), class: LABEL_CLASSES) { @label || default_label }
+      render_label
       render_input
       render_hint
       render_errors
@@ -36,10 +37,19 @@ class Components::Ui::Form::Field < Components::Base
     raise NotImplementedError, "#{self.class} must implement #render_input"
   end
 
+  def render_label
+    label(for: @form.field_id(@attribute), class: LABEL_CLASSES) do
+      plain @label || default_label
+      span(class: REQUIRED_CLASSES) { "*" } if required?
+    end
+  end
+
   def readonly?
     object = @form.object
     object&.persisted? && object.class.readonly_attributes.include?(@attribute.to_s)
   end
+
+  def required? = @form.object&.required_attribute?(@attribute)
 
   def default_label
     @form.object ? @form.object.class.human_attribute_name(@attribute) : @attribute.to_s.humanize

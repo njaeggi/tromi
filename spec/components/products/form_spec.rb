@@ -17,7 +17,7 @@ RSpec.describe Components::Products::Form do
 
   it "renders product fields" do
     expect(page).to have_field("Name")
-    expect(page).to have_field("SKU", exact: true)
+    expect(page).to have_field("SKU")
     expect(page).to have_no_field("SKU number")
     expect(page).to have_select("Line", with_options: ["Menswear", "Womenswear", "Unisex", "Kids", "Accessories"])
     expect(page).to have_select("Country of origin", with_options: ["Portugal", "Switzerland"])

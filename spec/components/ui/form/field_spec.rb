@@ -28,7 +28,7 @@ RSpec.describe Components::Ui::Form::Field do
     end
 
     it "does not render error message" do
-      expect(page).to have_no_selector(".text-red-600")
+      expect(page).to have_no_text("can't be blank")
     end
 
     it "does not render hint" do
@@ -48,6 +48,20 @@ RSpec.describe Components::Ui::Form::Field do
 
       it "renders hint" do
         expect(page).to have_text "Shome important information"
+      end
+    end
+  end
+
+  describe "required attribute" do
+    it "renders required marker" do
+      expect(page).to have_selector("label", exact_text: "Name*")
+    end
+
+    context "optional attribute" do
+      let(:attribute) { :supplier }
+
+      it "does not render required marker" do
+        expect(page).to have_selector("label", exact_text: "Supplier")
       end
     end
   end
