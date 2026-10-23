@@ -15,6 +15,11 @@ RSpec.describe Components::Collections::Form do
     expect(page).to have_field("Name")
     expect(page).to have_field("Edition")
     expect(page).to have_field("Code")
+    expect(page).to have_text("Short identifier used to generate product SKUs.")
+  end
+
+  it "renders details group" do
+    expect(page).to have_selector("section h2", text: "Details")
   end
 
   it "renders actions" do

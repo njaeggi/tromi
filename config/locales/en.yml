@@ -216,6 +216,11 @@ en:
       deleted: "%{record} has been deleted."
 
   components:
+    collections:
+      form:
+        details:
+          title: "Details"
+          code_hint: "Short identifier used to generate product SKUs."
     materials:
       form:
         details:

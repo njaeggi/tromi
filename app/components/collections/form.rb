@@ -9,15 +9,24 @@ class Components::Collections::Form < Components::Base
 
   def view_template
     Ui::Form(model: @collection, path: @path) do |form|
-      form.row do
-        form.text_field :name
-        form.text_field :code
-        form.text_field :edition
-      end
+      render_details(form)
 
       form.actions do
         form.submit t("global.save")
         form.cancel t("global.cancel"), @cancel_path
+      end
+    end
+  end
+
+  private
+
+  def render_details(form)
+    form.group(t(".details.title")) do
+      form.text_field :name
+
+      form.row do
+        form.text_field :edition
+        form.text_field :code, hint: t(".details.code_hint")
       end
     end
   end
