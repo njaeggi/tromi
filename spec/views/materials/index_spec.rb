@@ -22,7 +22,7 @@ RSpec.describe Views::Materials::Index do
     expect(page).to have_selector("td", text: "CHF 10.50")
   end
 
-  it "renders new dropdown button with material type options" do
+  it "renders new menu button with material type options" do
     expect(page).to have_selector("details summary", text: "New")
     expect(page).to have_link("Fabric", href: new_material_path(type: "Material::Fabric"), visible: false)
     expect(page).to have_link("Ribbon", href: new_material_path(type: "Material::Ribbon"), visible: false)
@@ -42,9 +42,8 @@ RSpec.describe Views::Materials::Index do
     expect(page).to have_link(href: edit_material_path(fabric))
   end
 
-  it "renders destroy button in action cell" do
-    expect(page).to have_element(:form, method: "post", action: material_path(fabric))
-    expect(page).to have_element(:input, name: "_method", value: "delete", visible: false)
-    expect(page).to have_element(:button, data: { turbo_confirm: "Are you sure you want to delete this?" })
+  it "renders overflow actions in menu" do
+    expect(page).to have_element(:form, method: "post", action: material_path(fabric), visible: false)
+    expect(page).to have_button("Delete…", visible: false)
   end
 end

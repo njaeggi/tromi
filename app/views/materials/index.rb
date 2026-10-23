@@ -38,9 +38,9 @@ class Views::Materials::Index < Views::Base
   end
 
   def render_new_material_button
-    Ui::Button::Dropdown(title: t("global.new"), icon: "plus") do |dropdown|
+    Ui::Button::Menu(title: t("global.new"), icon: "plus") do |menu|
       Material::TYPES.each do |type|
-        dropdown.item(type.constantize.model_name.human, new_material_path(type:))
+        menu.item(type.constantize.model_name.human, new_material_path(type:))
       end
     end
   end
@@ -63,10 +63,12 @@ class Views::Materials::Index < Views::Base
 
         row.group_cell do
           Ui::Button::Navigate(
-            material_qr_code_path(material), icon: "qr-code", variant: :outline, data: { turbo: "false" }
+            material_qr_code_path(material), icon: "qr-code", variant: :plain, data: { turbo: "false" }
           )
-          Ui::Button::Edit(edit_material_path(material))
-          Ui::Button::Destroy(material_path(material))
+          Ui::Button::Edit(edit_material_path(material), variant: :plain)
+          Ui::Button::Menu(icon: "ellipsis", variant: :plain, chevron: false) do |menu|
+            menu.destroy_item(material_path(material))
+          end
         end
       end
     end

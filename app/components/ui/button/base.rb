@@ -11,7 +11,7 @@ class Components::Ui::Button::Base < Components::Base
              "hover:bg-primary/85 sm:px-2.5 sm:py-2",
     outline: "rounded-lg px-2 py-1.5 bg-surface text-primary border border-border shadow-xs " \
              "hover:bg-background hover:border-primary/20 sm:px-2.5 sm:py-2",
-    plain: "text-muted transition-colors hover:text-primary"
+    plain: "rounded-md p-1.5 text-muted transition-colors hover:bg-background hover:text-primary"
   }.freeze
 
   def initialize(title: nil, icon: nil, variant: :primary, **html_options)

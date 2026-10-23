@@ -207,6 +207,9 @@ en:
       button:
         destroy:
           confirm: "Are you sure you want to delete this?"
+        menu:
+          destroy: "Delete…"
+          confirm: "Are you sure you want to delete this?"
       table:
         empty: "No entries found"
       form:

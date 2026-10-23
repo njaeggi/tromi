@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe "details controller", type: :system do
   before do
     render_component do
-      Components::Ui::Button::Dropdown(title: "Menu") { it.item("First", "#") }
+      Components::Ui::Button::Menu(title: "Menu") { it.item("First", "#") }
       p { "Outside" }
     end
 
