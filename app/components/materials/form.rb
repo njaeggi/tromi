@@ -1,44 +1,6 @@
 # frozen_string_literal: true
 
 class Components::Materials::Form < Components::Base
-  FIELDS = {
-    "Material::Fabric" => [
-      [:hidden_field, :type],
-      [:text_field, :name],
-      [:text_field, :sku],
-      [:text_field, :composition],
-      [:number_field, :quantity, { step: "0.05" }],
-      [:number_field, :unit_cost, { step: "0.05" }],
-      [:number_field, :width, { step: "1" }],
-      [:number_field, :weight]
-    ],
-    "Material::Ribbon" => [
-      [:hidden_field, :type],
-      [:text_field, :name],
-      [:text_field, :sku],
-      [:text_field, :composition],
-      [:number_field, :quantity, { step: "0.05" }],
-      [:number_field, :unit_cost, { step: "0.05" }],
-      [:number_field, :width, { step: "1" }]
-    ],
-    "Material::Thread" => [
-      [:hidden_field, :type],
-      [:text_field, :name],
-      [:text_field, :sku],
-      [:text_field, :composition],
-      [:number_field, :quantity, { step: "0.05" }],
-      [:number_field, :unit_cost, { step: "0.05" }],
-      [:number_field, :weight]
-    ],
-    "Material::Trim" => [
-      [:hidden_field, :type],
-      [:text_field, :name],
-      [:text_field, :sku],
-      [:number_field, :quantity, { step: "0.05" }],
-      [:number_field, :unit_cost, { step: "0.05" }]
-    ]
-  }.freeze
-
   def initialize(material:, path:)
     @material = material
     @path = path
@@ -46,14 +8,64 @@ class Components::Materials::Form < Components::Base
 
   def view_template
     Ui::Form(model: @material, path: @path, scope: "material") do |form|
-      FIELDS.fetch(@material.type).each do |kind, attribute, html_options|
-        form.public_send(kind, attribute, **(html_options || {}))
-      end
+      form.hidden_field :type
+
+      render_details(form)
+      render_stock(form)
+      render_specifications(form) unless @material.is_a?(Material::Trim)
+      render_sourcing(form)
 
       form.actions do
-        form.submit I18n.t("global.save")
-        form.cancel I18n.t("global.cancel"), materials_path
+        form.submit t("global.save")
+        form.cancel t("global.cancel"), materials_path
       end
+    end
+  end
+
+  private
+
+  def render_details(form)
+    form.group(t(".details.title")) do
+      form.row do
+        form.text_field :name
+        form.text_field :sku
+      end
+
+      form.text_field :composition unless @material.is_a?(Material::Trim)
+    end
+  end
+
+  def render_stock(form)
+    form.group(t(".stock.title")) do
+      form.row do
+        form.number_field :quantity, step: "0.05"
+        form.number_field :unit_cost, step: "0.05"
+      end
+    end
+  end
+
+  def render_specifications(form)
+    form.group(t(".specifications.title")) do
+      form.row do
+        form.number_field :width, step: "1" unless @material.is_a?(Material::Thread)
+        form.number_field :weight unless @material.is_a?(Material::Ribbon)
+      end
+    end
+  end
+
+  def render_sourcing(form)
+    form.group(t(".sourcing.title")) do
+      form.row do
+        form.text_field :manufacturer
+        form.number_field :moq, step: "1"
+      end
+
+      form.row do
+        form.text_field :supplier
+        form.text_field :supplier_sku, hint: t(".sourcing.supplier_sku_hint")
+      end
+
+      form.country_select_field :country_of_origin
     end
   end
 end

@@ -7,7 +7,12 @@ Material::Fabric.create!(
   unit_cost: 10.5,
   composition: "100% Wool",
   width: 150,
-  weight: 465
+  weight: 465,
+  manufacturer: "Pitti Raboni SRL",
+  supplier: "Sylkre SRL",
+  supplier_sku: "SYL-4P8L3",
+  country_of_origin: "IT",
+  moq: 100
 )
 
 Material::Fabric.create!(
@@ -17,7 +22,12 @@ Material::Fabric.create!(
   unit_cost: 10.5,
   composition: "100% Cotton",
   width: 80,
-  weight: 397
+  weight: 397,
+  manufacturer: "Pitti Raboni SRL",
+  supplier: "Sylkre SRL",
+  supplier_sku: "SYL-6C2V9",
+  country_of_origin: "IT",
+  moq: 100
 )
 
 Material::Thread.create!(
@@ -26,7 +36,12 @@ Material::Thread.create!(
   quantity: 120,
   unit_cost: 41.25,
   composition: "100% Silk",
-  weight: 40
+  weight: 40,
+  manufacturer: "Pitti Raboni SRL",
+  supplier: "Sylkre SRL",
+  supplier_sku: "SYL-1J7Z5",
+  country_of_origin: "IT",
+  moq: 100
 )
 
 Material::Thread.create!(
@@ -35,7 +50,12 @@ Material::Thread.create!(
   quantity: 120,
   unit_cost: 41.25,
   composition: "100% Linen",
-  weight: 20
+  weight: 20,
+  manufacturer: "Pitti Raboni SRL",
+  supplier: "Sylkre SRL",
+  supplier_sku: "SYL-8R3K6",
+  country_of_origin: "IT",
+  moq: 100
 )
 
 Material::Ribbon.create!(
@@ -44,12 +64,22 @@ Material::Ribbon.create!(
   quantity: 900,
   unit_cost: 3.70,
   composition: "100% Cotton",
-  width: 3
+  width: 3,
+  manufacturer: "Pitti Raboni SRL",
+  supplier: "Sylkre SRL",
+  supplier_sku: "SYL-2N5Y7",
+  country_of_origin: "IT",
+  moq: 100
 )
 
 Material::Trim.create!(
   sku: "TRIM-001",
   name: "Corozo Button",
   quantity: 6000,
-  unit_cost: 0.3
+  unit_cost: 0.3,
+  manufacturer: "Pitti Raboni SRL",
+  supplier: "Sylkre SRL",
+  supplier_sku: "SYL-7G4F1",
+  country_of_origin: "IT",
+  moq: 100
 )

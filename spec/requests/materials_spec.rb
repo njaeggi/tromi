@@ -44,6 +44,11 @@ RSpec.describe "Materials", type: :request do
             composition: "100% Cotton",
             weight: 400,
             width: 140,
+            manufacturer: "Pitti Raboni SRL",
+            supplier: "Sylkre SRL",
+            supplier_sku: "SYL-8F3N5",
+            country_of_origin: "IT",
+            moq: 100,
             type: "Material::Fabric"
           }
         }
@@ -56,7 +61,12 @@ RSpec.describe "Materials", type: :request do
         unit_cost: 12.5,
         composition: "100% Cotton",
         weight: 400,
-        width: 140
+        width: 140,
+        manufacturer: "Pitti Raboni SRL",
+        supplier: "Sylkre SRL",
+        supplier_sku: "SYL-8F3N5",
+        country_of_origin: "IT",
+        moq: 100
       )
 
       expect(response).to redirect_to(materials_path)
@@ -94,7 +104,12 @@ RSpec.describe "Materials", type: :request do
           quantity: 20,
           composition: "100% Cotton",
           weight: 400,
-          width: 140
+          width: 140,
+          manufacturer: "Pitti Raboni SRL",
+          supplier: "Sylkre SRL",
+          supplier_sku: "SYL-2D6H1",
+          country_of_origin: "IT",
+          moq: 100
         }
       }
 
@@ -104,7 +119,12 @@ RSpec.describe "Materials", type: :request do
         quantity: 20,
         composition: "100% Cotton",
         weight: 400,
-        width: 140
+        width: 140,
+        manufacturer: "Pitti Raboni SRL",
+        supplier: "Sylkre SRL",
+        supplier_sku: "SYL-2D6H1",
+        country_of_origin: "IT",
+        moq: 100
       )
 
       expect(response).to redirect_to(materials_path)

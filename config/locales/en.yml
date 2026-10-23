@@ -64,6 +64,11 @@ en:
         composition: "Composition"
         weight: "Weight"
         width: "Width"
+        manufacturer: "Manufacturer"
+        supplier: "Supplier"
+        supplier_sku: "Supplier SKU"
+        country_of_origin: "Country of origin"
+        moq: "Minimum order quantity"
         quantity_logs: "Material Quantity Logs"
         bill_of_materials: "Products"
         products: "Products"
@@ -203,6 +208,17 @@ en:
       deleted: "%{record} has been deleted."
 
   components:
+    materials:
+      form:
+        details:
+          title: "Details"
+        stock:
+          title: "Stock & cost"
+        specifications:
+          title: "Specifications"
+        sourcing:
+          title: "Sourcing"
+          supplier_sku_hint: "The supplier's article number for this material, used when ordering."
     ui:
       button:
         destroy:

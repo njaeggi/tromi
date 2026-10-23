@@ -7,6 +7,15 @@ RSpec.describe Components::Materials::Form do
     described_class.new(material:, path: materials_path).render_in(view_context)
   end
 
+  def expect_sourcing_fields
+    expect(page).to have_field("Manufacturer")
+    expect(page).to have_field("Minimum order quantity", type: "number")
+    expect(page).to have_field("Supplier")
+    expect(page).to have_field("Supplier SKU")
+    expect(page).to have_text("The supplier's article number for this material, used when ordering.")
+    expect(page).to have_select("Country of origin", with_options: ["Portugal", "Switzerland"])
+  end
+
   context "fabric" do
     let(:material) { build(:fabric) }
 
@@ -18,6 +27,14 @@ RSpec.describe Components::Materials::Form do
       expect(page).to have_field("Composition")
       expect(page).to have_field("Width")
       expect(page).to have_field("Weight")
+      expect_sourcing_fields
+    end
+
+    it "renders groups" do
+      expect(page).to have_selector("section h2", text: "Details")
+      expect(page).to have_selector("section h2", text: "Stock & cost")
+      expect(page).to have_selector("section h2", text: "Specifications")
+      expect(page).to have_selector("section h2", text: "Sourcing")
     end
 
     it "renders submit button" do
@@ -35,44 +52,42 @@ RSpec.describe Components::Materials::Form do
       expect(page).to have_field("Unit cost")
       expect(page).to have_field("Composition")
       expect(page).to have_field("Width")
-    end
-
-    it "does not render other fields" do
       expect(page).to have_no_field("Weight")
+      expect_sourcing_fields
     end
   end
 
   context "thread" do
     let(:material) { build(:thread) }
 
-    it "renders thread specific fields" do
+    it "renders thread fields" do
       expect(page).to have_field("Name")
       expect(page).to have_field("SKU")
       expect(page).to have_field("Quantity")
       expect(page).to have_field("Unit cost")
       expect(page).to have_field("Composition")
       expect(page).to have_field("Weight")
-    end
-
-    it "does not render other fields" do
       expect(page).to have_no_field("Width")
+      expect_sourcing_fields
     end
   end
 
   context "trim" do
     let(:material) { build(:trim) }
 
-    it "renders thread specific fields" do
+    it "renders trim fields" do
       expect(page).to have_field("Name")
       expect(page).to have_field("SKU")
       expect(page).to have_field("Quantity")
       expect(page).to have_field("Unit cost")
-    end
-
-    it "does not render other fields" do
       expect(page).to have_no_field("Composition")
       expect(page).to have_no_field("Weight")
       expect(page).to have_no_field("Width")
+      expect_sourcing_fields
+    end
+
+    it "does not render specifications group" do
+      expect(page).to have_no_selector("section h2", text: "Specifications")
     end
   end
 
@@ -81,14 +96,6 @@ RSpec.describe Components::Materials::Form do
 
     it "disables unit cost" do
       expect(page).to have_field("Unit cost", disabled: true)
-    end
-  end
-
-  context "with non existing material type" do
-    let(:material) { build(:fabric, type: "Material::Thatdoesntexist") }
-
-    it "raises an error" do
-      expect { html }.to raise_error(KeyError)
     end
   end
 end

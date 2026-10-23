@@ -14,11 +14,15 @@ class Material < ApplicationRecord
   has_many :bill_of_materials, dependent: :restrict_with_error
   has_many :products, through: :bill_of_materials
 
+  normalizes :country_of_origin, with: -> { it.presence }
+
   attr_readonly :unit_cost
 
   validates :name, :sku, :type, presence: true
   validates :sku, uniqueness: true
   validates :quantity, :unit_cost, numericality: { greater_than_or_equal_to: 0 }
+  validates :country_of_origin, inclusion: { in: ISO3166::Country.codes }, allow_nil: true
+  validates :moq, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
 
   def self.stock_value = sum("quantity * unit_cost").to_d
 

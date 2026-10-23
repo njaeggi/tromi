@@ -4,6 +4,10 @@ class Components::Ui::Form < Components::Base
   FORM_CLASSES = "flex flex-col gap-4 sm:gap-5"
   ROW_CLASSES = "grid gap-4 sm:auto-cols-fr sm:grid-flow-col sm:gap-5"
   ACTIONS_CLASSES = "mt-2 flex items-center gap-2"
+  GROUP_CLASSES = "grid gap-3 border-b border-border pb-5 sm:pb-6 md:grid-cols-[16rem_1fr] md:gap-8"
+  GROUP_TITLE_CLASSES = "text-sm font-semibold text-primary"
+  GROUP_HINT_CLASSES = "mt-1 text-xs text-muted"
+  GROUP_FIELDS_CLASSES = "flex flex-col gap-4 sm:gap-5"
   BASE_ERRORS_CLASSES = "flex flex-col gap-1 rounded-xl border border-red-300 bg-red-100 px-4 py-3 " \
                         "text-sm font-medium text-red-800"
 
@@ -25,6 +29,17 @@ class Components::Ui::Form < Components::Base
 
   def row(&)
     div(class: ROW_CLASSES, &)
+  end
+
+  def group(title, hint: nil, &)
+    section(class: GROUP_CLASSES) do
+      div do
+        h2(class: GROUP_TITLE_CLASSES) { title }
+        p(class: GROUP_HINT_CLASSES) { hint } if hint
+      end
+
+      div(class: GROUP_FIELDS_CLASSES, &)
+    end
   end
 
   def actions(&)
@@ -61,6 +76,14 @@ class Components::Ui::Form < Components::Base
 
   def select_field(attribute, choices, **)
     field_for(Components::Ui::Form::SelectField, attribute, choices:, **)
+  end
+
+  def country_select_field(attribute, **)
+    choices = ISO3166::Country.translations(I18n.locale)
+                              .map { |code, name| [name, code] }
+                              .sort_by { |name, _code| I18n.transliterate(name) }
+
+    select_field(attribute, choices, **)
   end
 
   def enum_select_field(attribute, **)

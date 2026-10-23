@@ -23,6 +23,37 @@ RSpec.describe Components::Ui::Form do
     expect(page).to have_no_element(role: "alert")
   end
 
+  describe "#group" do
+    context "with hint" do
+      subject(:html) do
+        described_class.new(model: material, path: materials_path, scope: "material") do |form|
+          form.group("Details", hint: "How the material is named.") { form.text_field :name }
+        end.render_in(view_context)
+      end
+
+      it "renders title and hint" do
+        expect(page).to have_selector("section h2", text: "Details")
+        expect(page).to have_selector("section p", text: "How the material is named.")
+      end
+
+      it "renders fields" do
+        expect(page.find("section")).to have_field("Name")
+      end
+    end
+
+    context "without hint" do
+      subject(:html) do
+        described_class.new(model: material, path: materials_path, scope: "material") do |form|
+          form.group("Details") { form.text_field :name }
+        end.render_in(view_context)
+      end
+
+      it "does not render hint" do
+        expect(page).to have_no_selector("section h2 + p")
+      end
+    end
+  end
+
   context "with errors" do
     before do
       material.errors.add(:base, "Help! Help! Something is not working")

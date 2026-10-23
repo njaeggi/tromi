@@ -17,7 +17,7 @@ class Components::Products::Form < Components::Base
       end
       form.row do
         form.enum_select_field :line
-        form.select_field :country_of_origin, country_choices
+        form.country_select_field :country_of_origin
       end
 
       form.row do
@@ -48,11 +48,5 @@ class Components::Products::Form < Components::Base
         Products::BillOfMaterialFields(form: nested_form, materials: @materials)
       end
     end
-  end
-
-  def country_choices
-    ISO3166::Country.translations(I18n.locale)
-                    .map { |code, name| [name, code] }
-                    .sort_by { |name, _code| I18n.transliterate(name) }
   end
 end

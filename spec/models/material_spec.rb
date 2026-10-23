@@ -66,6 +66,28 @@ RSpec.describe Material, type: :model do
       expect(material).to be_invalid
       expect(material.errors.full_messages).to eq ["Unit cost must be greater than or equal to 0"]
     end
+
+    it "is invalid with unknown country of origin" do
+      material.country_of_origin = "thisdoesntexist"
+
+      expect(material).to be_invalid
+      expect(material.errors.full_messages).to eq ["Country of origin is not included in the list"]
+    end
+
+    it "is invalid with zero moq" do
+      material.moq = 0
+
+      expect(material).to be_invalid
+      expect(material.errors.full_messages).to eq ["Minimum order quantity must be greater than 0"]
+    end
+  end
+
+  describe "normalization" do
+    it "normalizes blank country_of_origin to nil" do
+      material.country_of_origin = ""
+
+      expect(material.country_of_origin).to be_nil
+    end
   end
 
   describe "readonly" do

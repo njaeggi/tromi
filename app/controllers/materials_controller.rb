@@ -50,7 +50,10 @@ class MaterialsController < ApplicationController
   end
 
   def material_params
-    permitted = [:name, :sku, :quantity, :composition, :weight, :width]
+    permitted = [
+      :name, :sku, :quantity, :composition, :weight, :width,
+      :manufacturer, :supplier, :supplier_sku, :country_of_origin, :moq
+    ]
     permitted << :unit_cost if material.new_record?
     params.expect(material: permitted)
   end
