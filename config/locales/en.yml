@@ -198,6 +198,14 @@ en:
         precision: 2
         format: "%u %n"
 
+  units:
+    meter: "m"
+    centimeter: "cm"
+    gsm: "g/m²"
+    tex: "tex"
+    spool: "spools"
+    piece: "pcs"
+
   global:
     new: "New"
     save: Save

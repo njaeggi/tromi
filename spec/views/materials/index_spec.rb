@@ -14,8 +14,8 @@ RSpec.describe Views::Materials::Index do
     expect(page).to have_selector("td", text: "Black Washed Denim#{fabric.sku}")
   end
 
-  it "formats quantity without trailing zeros" do
-    expect(page).to have_selector("td", text: "127.5")
+  it "formats quantity with unit without trailing zeros" do
+    expect(page).to have_selector("td", exact_text: "127.5 m")
   end
 
   it "formats unit cost as currency" do

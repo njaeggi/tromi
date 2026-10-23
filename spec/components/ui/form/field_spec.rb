@@ -50,6 +50,20 @@ RSpec.describe Components::Ui::Form::Field do
         expect(page).to have_text "Shome important information"
       end
     end
+
+    it "does not render addons" do
+      expect(page).to have_no_selector("div.input-field")
+    end
+
+    context "with addons" do
+      let(:field_options) { { prefix: "CHF", suffix: "cm" } }
+
+      it "renders addons around input" do
+        expect(page).to have_selector("div.input-field span:first-child", exact_text: "CHF")
+        expect(page).to have_selector("div.input-field span:last-child", exact_text: "cm")
+        expect(page).to have_selector("div.input-field input")
+      end
+    end
   end
 
   describe "required attribute" do

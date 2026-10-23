@@ -6,26 +6,34 @@ class Components::Ui::Form::Field < Components::Base
   LABEL_CLASSES = "text-xs font-medium text-primary sm:text-sm"
   REQUIRED_CLASSES = "ml-0.5 text-red-600"
 
-  INPUT_CLASSES = "input-field block w-full px-3 text-base text-primary sm:text-sm placeholder:text-muted/70 " \
-                  "focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:opacity-60"
-  VALID_INPUT_CLASSES = "border-border hover:border-primary/25 focus:border-secondary focus:ring-secondary/10"
-  INVALID_INPUT_CLASSES = "border-red-300 bg-red-50/40 focus:border-red-500 focus:ring-red-500/10"
+  INPUT_CLASSES = "block w-full px-3 text-base text-primary sm:text-sm placeholder:text-muted/70 " \
+                  "focus:outline-none disabled:cursor-not-allowed"
+  FRAME_CLASSES = "input-field focus-within:ring-4 disabled:opacity-60 has-disabled:opacity-60"
+  VALID_INPUT_CLASSES = "border-border hover:border-primary/25 focus-within:border-secondary " \
+                        "focus-within:ring-secondary/10"
+  INVALID_INPUT_CLASSES = "border-red-300 bg-red-50/40 focus-within:border-red-500 focus-within:ring-red-500/10"
+
+  ADDON_WRAPPER_CLASSES = "flex overflow-hidden"
+  ADDON_INPUT_CLASSES = "min-w-0 flex-1"
+  ADDON_CLASSES = "flex shrink-0 items-center bg-background/60 px-3 text-sm text-muted select-none"
 
   HINT_CLASSES = "text-xs text-muted"
   ERROR_CLASSES = "flex items-center gap-1 text-xs font-medium text-red-600"
 
-  def initialize(form:, attribute:, label: nil, hint: nil, **html_options)
+  def initialize(form:, attribute:, label: nil, hint: nil, prefix: nil, suffix: nil, **html_options)
     @form = form
     @attribute = attribute
     @label = label
     @hint = hint
+    @prefix = prefix
+    @suffix = suffix
     @html_options = mix({ disabled: readonly? }, html_options)
   end
 
   def view_template
     div(class: WRAPPER_CLASSES) do
       render_label
-      render_input
+      render_control
       render_hint
       render_errors
     end
@@ -36,6 +44,24 @@ class Components::Ui::Form::Field < Components::Base
   def render_input
     raise NotImplementedError, "#{self.class} must implement #render_input"
   end
+
+  def render_control
+    return render_input unless addons?
+
+    div(class: [ADDON_WRAPPER_CLASSES, input_size_classes, frame_classes]) do
+      render_addon(@prefix)
+      render_input
+      render_addon(@suffix)
+    end
+  end
+
+  def render_addon(text)
+    return unless text
+
+    span(class: ADDON_CLASSES) { text }
+  end
+
+  def addons? = @prefix || @suffix
 
   def render_label
     label(for: @form.field_id(@attribute), class: LABEL_CLASSES) do
@@ -75,8 +101,11 @@ class Components::Ui::Form::Field < Components::Base
   end
 
   def input_options
-    mix({ class: [INPUT_CLASSES, input_size_classes, validation_classes] }, @html_options)
+    classes = addons? ? ADDON_INPUT_CLASSES : [input_size_classes, frame_classes]
+    mix({ class: [INPUT_CLASSES, classes] }, @html_options)
   end
+
+  def frame_classes = [FRAME_CLASSES, validation_classes]
 
   def validation_classes
     errors.empty? ? VALID_INPUT_CLASSES : INVALID_INPUT_CLASSES

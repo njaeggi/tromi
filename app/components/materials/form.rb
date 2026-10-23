@@ -38,8 +38,8 @@ class Components::Materials::Form < Components::Base
   def render_stock(form)
     form.group(t(".stock.title")) do
       form.row do
-        form.number_field :quantity, step: "0.05"
-        form.number_field :unit_cost, step: "0.05"
+        form.number_field :quantity, step: "0.05", suffix: type_unit(:quantity)
+        form.number_field :unit_cost, step: "0.05", prefix: t("number.currency.format.unit")
       end
     end
   end
@@ -47,8 +47,8 @@ class Components::Materials::Form < Components::Base
   def render_specifications(form)
     form.group(t(".specifications.title")) do
       form.row do
-        form.number_field :width, step: "1" unless @material.is_a?(Material::Thread)
-        form.number_field :weight unless @material.is_a?(Material::Ribbon)
+        form.number_field :width, step: "1", suffix: type_unit(:width) unless @material.is_a?(Material::Thread)
+        form.number_field :weight, suffix: type_unit(:weight) unless @material.is_a?(Material::Ribbon)
       end
     end
   end
@@ -68,4 +68,6 @@ class Components::Materials::Form < Components::Base
       form.country_select_field :country_of_origin
     end
   end
+
+  def type_unit(attribute) = human_unit(@material.class.unit(attribute))
 end

@@ -7,6 +7,7 @@ class Material < ApplicationRecord
     "Material::Thread",
     "Material::Trim"
   ].freeze
+  UNITS = {}.freeze
 
   has_many :quantity_logs, class_name: "Material::QuantityLog",
                            inverse_of: :material,
@@ -23,6 +24,8 @@ class Material < ApplicationRecord
   validates :quantity, :unit_cost, numericality: { greater_than_or_equal_to: 0 }
   validates :country_of_origin, inclusion: { in: ISO3166::Country.codes }, allow_nil: true
   validates :moq, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
+
+  def self.unit(attribute) = self::UNITS[attribute]
 
   def self.stock_value = sum("quantity * unit_cost").to_d
 

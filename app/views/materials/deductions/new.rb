@@ -24,7 +24,9 @@ class Views::Materials::Deductions::New < Views::Base
 
       div(class: "mt-5 text-sm text-muted") { @material.class.human_attribute_name(:quantity) }
       div(class: "text-2xl font-semibold tabular-nums sm:text-3xl") do
-        number_with_precision(@material.quantity, strip_insignificant_zeros: true)
+        plain number_with_precision(@material.quantity, strip_insignificant_zeros: true)
+        whitespace
+        span(class: "text-base font-normal text-muted") { human_unit(@material.class.unit(:quantity)) }
       end
     end
   end
@@ -36,7 +38,8 @@ class Views::Materials::Deductions::New < Views::Base
                                    step: "0.05",
                                    min: "0.05",
                                    required: true,
-                                   autofocus: true
+                                   autofocus: true,
+                                   suffix: human_unit(@material.class.unit(:quantity))
 
       form.actions do
         form.submit t(".submit"), class: "w-full"

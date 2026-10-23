@@ -7,6 +7,7 @@ class Components::Base < Phlex::HTML
   include Phlex::Rails::Helpers::NumberToCurrency
   include Phlex::Rails::Helpers::NumberWithPrecision
   include Phlex::Rails::Helpers::Translate
+  include UnitHelper
 
   if Rails.env.development?
     def before_template
