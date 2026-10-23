@@ -15,7 +15,9 @@ RSpec.describe Views::Settings::Edit do
     expect(page).to have_button("Save")
   end
 
-  it "renders general group" do
-    expect(page).to have_selector("h2", text: "General")
+  it "renders groups" do
+    expect(page).to have_selector("section h2", text: "Brand")
+    expect(page).to have_selector("section h2", text: "Product SKUs")
+    expect(page).to have_text("Automatically generate SKUs for products based on a pattern.")
   end
 end

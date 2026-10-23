@@ -9,14 +9,18 @@ class Views::Settings::Edit < Views::Base
     h1(class: "mb-6 text-xl font-semibold tracking-tight sm:text-2xl") { t(".title") }
 
     Ui::Form(model: @setting, path: settings_path) do |form|
-      Ui::Card(title: t(".groups.general")) do
+      form.group(t(".brand.title")) do
         form.row do
           form.text_field :brand_name
           form.text_field :brand_code
         end
+
         form.image_field :brand_logo
+      end
+
+      form.group(t(".product_skus.title"), hint: t(".product_skus.hint")) do
         form.text_field :product_sku_pattern,
-                        hint: t(".hints.product_sku_pattern", placeholders: available_placeholders)
+                        hint: t(".product_skus.pattern_hint", placeholders: available_placeholders)
       end
 
       form.actions do

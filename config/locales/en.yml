@@ -311,10 +311,12 @@ en:
     settings:
       edit:
         title: "Settings"
-        groups:
-          general: "General"
-        hints:
-          product_sku_pattern: "Template for generated product SKUs, e.g. PRODUCT-{sku_number}. Available placeholders are: %{placeholders}."
+        brand:
+          title: "Brand"
+        product_skus:
+          title: "Product SKUs"
+          hint: "Automatically generate SKUs for products based on a pattern."
+          pattern_hint: "Template for generated product SKUs, e.g. PRODUCT-{sku_number}. Available placeholders are: %{placeholders}."
     sessions:
       new:
         title: "Sign in"
