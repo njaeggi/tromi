@@ -43,8 +43,10 @@ class Views::Collections::Show < Views::Base
         row.cell { number_to_currency(product.material_cost) }
 
         row.group_cell do
-          Ui::Button::Edit(edit_collection_product_path(@collection, product))
-          Ui::Button::Destroy(collection_product_path(@collection, product))
+          Ui::Button::Edit(edit_collection_product_path(@collection, product), variant: :plain)
+          Ui::Button::Menu(icon: "ellipsis", variant: :plain, chevron: false) do |menu|
+            menu.destroy_item(collection_product_path(@collection, product))
+          end
         end
       end
     end
