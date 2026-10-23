@@ -70,7 +70,7 @@ class Product < ApplicationRecord
                                 reject_if: ->(attributes) { attributes[:id].blank? && attributes[:material_id].blank? },
                                 allow_destroy: true
 
-  normalizes :country_of_origin, with: -> { it.presence }
+  normalizes :manufacturing_country, with: -> { it.presence }
 
   attr_readonly :sku_number, :collection_id
 
@@ -80,7 +80,7 @@ class Product < ApplicationRecord
   end
 
   validates :name, :sku, :line, presence: true
-  validates :country_of_origin, inclusion: { in: ISO3166::Country.codes }, allow_nil: true
+  validates :manufacturing_country, inclusion: { in: ISO3166::Country.codes }, allow_nil: true
   validates :sku, :sku_number, uniqueness: true, allow_nil: true
   validates :sku_number, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
   validate :unique_materials

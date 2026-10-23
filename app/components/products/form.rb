@@ -9,27 +9,9 @@ class Components::Products::Form < Components::Base
 
   def view_template
     Ui::Form(model: @product, path: @path) do |form|
-      form.text_field :name
-      if Setting.instance.product_sku_pattern
-        form.number_field :sku_number
-      else
-        form.text_field :sku
-      end
-      form.row do
-        form.enum_select_field :line
-        form.country_select_field :country_of_origin
-      end
-
-      form.row do
-        form.enum_select_field :washing
-        form.enum_select_field :bleaching
-        form.enum_select_field :tumble_drying
-        form.enum_select_field :ironing
-        form.enum_select_field :professional_cleaning
-      end
-      form.text_area :care_instructions
-
+      render_details(form)
       render_bill_of_materials(form)
+      render_care(form)
 
       form.actions do
         form.submit t("global.save")
@@ -40,13 +22,47 @@ class Components::Products::Form < Components::Base
 
   private
 
-  def render_bill_of_materials(form)
-    section(class: "flex flex-col gap-3") do
-      h2(class: "text-sm font-semibold text-primary") { Product.human_attribute_name(:bill_of_materials) }
+  def render_details(form)
+    form.group(t(".details.title")) do
+      form.row do
+        form.text_field :name
 
+        if Setting.instance.product_sku_pattern
+          form.number_field :sku_number
+        else
+          form.text_field :sku
+        end
+      end
+
+      form.row do
+        form.enum_select_field :line
+        form.country_select_field :manufacturing_country
+      end
+    end
+  end
+
+  def render_bill_of_materials(form)
+    form.group(t(".materials.title")) do
       form.nested_fields_for(:bill_of_materials, sortable: true) do |nested_form|
         Products::BillOfMaterialFields(form: nested_form, materials: @materials)
       end
+    end
+  end
+
+  def render_care(form)
+    form.group(t(".care.title")) do
+      form.row do
+        form.enum_select_field :washing
+        form.enum_select_field :bleaching
+        form.enum_select_field :tumble_drying
+      end
+
+      form.row do
+        form.enum_select_field :ironing
+        form.enum_select_field :professional_cleaning
+      end
+
+      form.text_area :care_instructions
     end
   end
 end

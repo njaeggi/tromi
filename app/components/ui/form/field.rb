@@ -20,6 +20,7 @@ class Components::Ui::Form::Field < Components::Base
   HINT_CLASSES = "text-xs text-muted"
   ERROR_CLASSES = "flex items-center gap-1 text-xs font-medium text-red-600"
 
+  # rubocop:disable-next Metrics/ParameterLists
   def initialize(form:, attribute:, label: nil, hint: nil, prefix: nil, suffix: nil, **html_options)
     @form = form
     @attribute = attribute

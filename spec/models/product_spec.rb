@@ -76,11 +76,11 @@ RSpec.describe Product, type: :model do
       expect(product.errors.full_messages).to eq ["Washing is not included in the list"]
     end
 
-    it "is invalid with unknown country of origin" do
-      product.country_of_origin = "thisdoesntexist"
+    it "is invalid with unknown manufacturing country" do
+      product.manufacturing_country = "thisdoesntexist"
 
       expect(product).to be_invalid
-      expect(product.errors.full_messages).to eq ["Country of origin is not included in the list"]
+      expect(product.errors.full_messages).to eq ["Manufacturing country is not included in the list"]
     end
 
     it "is invalid with duplicate material" do
@@ -108,10 +108,10 @@ RSpec.describe Product, type: :model do
   end
 
   describe "normalization" do
-    it "normalizes blank country_of_origin to nil" do
-      product.country_of_origin = ""
+    it "normalizes blank manufacturing_country to nil" do
+      product.manufacturing_country = ""
 
-      expect(product.country_of_origin).to be_nil
+      expect(product.manufacturing_country).to be_nil
     end
   end
 

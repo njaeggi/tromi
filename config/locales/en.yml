@@ -92,7 +92,7 @@ en:
         materials: "Materials"
         collection: "Collection"
         collection_id: "Collection"
-        country_of_origin: "Country of origin"
+        manufacturing_country: "Manufacturing country"
         care_instructions: "Care instructions"
         washing: "Washing"
         bleaching: "Bleaching"
@@ -221,6 +221,14 @@ en:
         details:
           title: "Details"
           code_hint: "Short identifier used to generate product SKUs."
+    products:
+      form:
+        details:
+          title: "Details"
+        materials:
+          title: "Materials"
+        care:
+          title: "Care"
     materials:
       form:
         details:

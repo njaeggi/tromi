@@ -6,7 +6,7 @@ FactoryBot.define do
     name { "Denim Jacket" }
     line { "U" }
     collection
-    country_of_origin { "CH" }
+    manufacturing_country { "CH" }
     care_instructions { "Wash inside out\nWash with similar colours" }
     washing { "machine_30_gentle" }
     bleaching { "do_not_bleach" }

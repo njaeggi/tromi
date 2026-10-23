@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 class Material::Fabric < Material
-  UNITS = { 
-    quantity: :meter, 
-    width: :centimeter, 
-    weight: :gsm 
+  UNITS = {
+    quantity: :meter,
+    width: :centimeter,
+    weight: :gsm
   }.freeze
 
   validates :composition, presence: true
