@@ -4,7 +4,8 @@ class Views::Materials::Index < Views::Base
   TABLE_HEADERS = [
     "views.materials.index.table.material",
     "views.materials.index.table.quantity",
-    "views.materials.index.table.cost_per_unit"
+    "views.materials.index.table.cost_per_unit",
+    nil
   ].freeze
 
   def initialize(materials:)
@@ -45,26 +46,28 @@ class Views::Materials::Index < Views::Base
   end
 
   def render_table
-    Ui::CrudTable(@materials, table_headers: TABLE_HEADERS, action_header: true) do |material, table|
-      table.cell do
-        div { material.name }
-        div(class: "mt-0.5 font-mono text-xs text-muted") { material.sku }
-      end
+    Ui::Table(@materials, table_headers: TABLE_HEADERS) do |material, table|
+      table.row do |row|
+        row.cell do
+          div { material.name }
+          div(class: "mt-0.5 font-mono text-xs text-muted") { material.sku }
+        end
 
-      table.cell do
-        number_with_precision(material.quantity, strip_insignificant_zeros: true)
-      end
+        row.cell do
+          number_with_precision(material.quantity, strip_insignificant_zeros: true)
+        end
 
-      table.cell do
-        number_to_currency(material.unit_cost)
-      end
+        row.cell do
+          number_to_currency(material.unit_cost)
+        end
 
-      table.actions_cell do
-        Ui::Button::Navigate(
-          material_qr_code_path(material), icon: "qr-code", variant: :outline, data: { turbo: "false" }
-        )
-        Ui::Button::Edit(edit_material_path(material))
-        Ui::Button::Destroy(material_path(material))
+        row.group_cell do
+          Ui::Button::Navigate(
+            material_qr_code_path(material), icon: "qr-code", variant: :outline, data: { turbo: "false" }
+          )
+          Ui::Button::Edit(edit_material_path(material))
+          Ui::Button::Destroy(material_path(material))
+        end
       end
     end
   end

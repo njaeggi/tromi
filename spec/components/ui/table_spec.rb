@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe Components::Ui::CrudTable do
+RSpec.describe Components::Ui::Table do
   let(:fabric) { create(:fabric) }
   let(:trim) { create(:trim) }
 
@@ -12,16 +12,12 @@ RSpec.describe Components::Ui::CrudTable do
         [fabric, trim],
         table_headers: ["views.materials.index.table.material"]
       ).render_in(view_context) do |record, table|
-        table.cell { record.name }
+        table.row { |row| row.cell { record.name } }
       end
     end
 
     it "renders header cell for each table header" do
       expect(page).to have_selector("thead th", text: "Material")
-    end
-
-    it "does not render action header by default" do
-      expect(page).to have_no_selector("thead th", text: "Actions")
     end
 
     it "renders a row per record" do
@@ -41,29 +37,44 @@ RSpec.describe Components::Ui::CrudTable do
         [],
         table_headers: ["views.materials.index.table.material"]
       ).render_in(view_context) do |record, table|
-        table.cell { record.name }
+        table.row { |row| row.cell { record.name } }
       end
     end
 
     it "renders no record message" do
-      expect(page).to have_selector("tbody tr td", text: "No entries found")
+      expect(page).to have_text("No entries found")
     end
   end
 
-  context "action header and cell" do
+  context "with nil header" do
     subject(:html) do
       described_class.new(
         [fabric, trim],
-        table_headers: ["views.materials.index.table.material"],
-        action_header: true
+        table_headers: ["views.materials.index.table.material", nil]
       ).render_in(view_context) do |record, table|
-        table.cell { record.name }
-        table.actions_cell { "Delete" }
+        table.row do |row|
+          row.cell { record.name }
+          row.group_cell { "Delete" }
+        end
       end
     end
 
-    it "renders actions header aligned to right" do
-      expect(page).to have_selector("thead th", text: "Actions", class: "text-right")
+    it "renders empty header" do
+      expect(page).to have_selector("thead th", count: 2)
+      expect(page).to have_selector("thead th", exact_text: "")
+    end
+  end
+
+  context "multiple rows" do
+    subject(:html) do
+      described_class.new([fabric]).render_in(view_context) do |_record, table|
+        table.row { "First row" }
+        table.row { "Second row" }
+      end
+    end
+
+    it "renders multiple rows per record" do
+      expect(page).to have_selector("tbody tr", count: 2)
     end
   end
 end

@@ -207,8 +207,7 @@ en:
       button:
         destroy:
           confirm: "Are you sure you want to delete this?"
-      crud_table:
-        actions: "Actions"
+      table:
         empty: "No entries found"
       form:
         image_field:

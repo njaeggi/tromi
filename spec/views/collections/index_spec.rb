@@ -20,9 +20,8 @@ RSpec.describe Views::Collections::Index do
     expect(page).to have_selector("th", text: "Collection")
     expect(page).to have_selector("th", text: "Edition")
     expect(page).to have_selector("th", text: "Products")
-    expect(page).to have_selector("td", text: "Larry")
-    expect(page).to have_selector("td", text: "Fall/Winter 2019")
-    expect(page).to have_selector("td", text: "2")
-    expect(page).to have_link(href: collection_path(collection))
+    expect(page).to have_link("Larry", href: collection_path(collection))
+    expect(page).to have_link("Fall/Winter 2019", href: collection_path(collection))
+    expect(page).to have_link("2", href: collection_path(collection))
   end
 end

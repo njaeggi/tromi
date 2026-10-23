@@ -3,7 +3,8 @@
 class Views::Collections::Show < Views::Base
   TABLE_HEADERS = [
     "views.collections.show.table.product",
-    "views.collections.show.table.material_cost"
+    "views.collections.show.table.material_cost",
+    nil
   ].freeze
 
   def initialize(collection:, products:)
@@ -32,17 +33,19 @@ class Views::Collections::Show < Views::Base
   private
 
   def render_table
-    Ui::CrudTable(@products, table_headers: TABLE_HEADERS, action_header: true) do |product, table|
-      table.cell do
-        div { product.name }
-        div(class: "mt-0.5 font-mono text-xs text-muted") { product.sku }
-      end
+    Ui::Table(@products, table_headers: TABLE_HEADERS) do |product, table|
+      table.row do |row|
+        row.cell do
+          div { product.name }
+          div(class: "mt-0.5 font-mono text-xs text-muted") { product.sku }
+        end
 
-      table.cell { number_to_currency(product.material_cost) }
+        row.cell { number_to_currency(product.material_cost) }
 
-      table.actions_cell do
-        Ui::Button::Edit(edit_collection_product_path(@collection, product))
-        Ui::Button::Destroy(collection_product_path(@collection, product))
+        row.group_cell do
+          Ui::Button::Edit(edit_collection_product_path(@collection, product))
+          Ui::Button::Destroy(collection_product_path(@collection, product))
+        end
       end
     end
   end

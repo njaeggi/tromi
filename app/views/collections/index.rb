@@ -4,7 +4,8 @@ class Views::Collections::Index < Views::Base
   TABLE_HEADERS = [
     "views.collections.index.table.collection",
     "views.collections.index.table.edition",
-    "views.collections.index.table.products"
+    "views.collections.index.table.products",
+    nil
   ].freeze
 
   def initialize(collections:)
@@ -24,15 +25,19 @@ class Views::Collections::Index < Views::Base
   private
 
   def render_table
-    Ui::CrudTable(@collections, table_headers: TABLE_HEADERS, action_header: true) do |collection, table|
-      table.cell { collection.name }
+    Ui::Table(@collections, table_headers: TABLE_HEADERS) do |collection, table|
+      table.row(href: collection_path(collection)) do |row|
+        row.cell { collection.name }
 
-      table.cell { collection.edition }
+        row.cell { collection.edition }
 
-      table.cell { collection.products_count }
+        row.cell { collection.products_count }
 
-      table.actions_cell do
-        Ui::Button::Navigate(collection_path(collection), icon: "eye", variant: :outline)
+        row.cell(class: "w-px") do
+          span(class: "flex justify-end text-muted transition-colors group-hover:text-secondary") do
+            render PhlexIcons::Icon.new("chevron-right", class: "size-4")
+          end
+        end
       end
     end
   end
