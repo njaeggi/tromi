@@ -64,20 +64,20 @@ RSpec.describe Components::Materials::Form do
     end
   end
 
-  context "thread" do
-    let(:material) { build(:thread) }
+  context "button" do
+    let(:material) { build(:button) }
 
-    it "renders thread fields" do
+    it "renders button fields" do
       expect(page).to have_field("Name")
       expect(page).to have_field("SKU")
       expect(page).to have_field("Quantity")
-      expect(page).to have_selector("div.input-field span", exact_text: "spools")
+      expect(page).to have_selector("div.input-field span", exact_text: "pcs")
       expect(page).to have_field("Unit cost")
       expect(page).to have_selector("div.input-field span", exact_text: "CHF")
       expect(page).to have_field("Composition")
-      expect(page).to have_field("Weight")
-      expect(page).to have_selector("div.input-field span", exact_text: "tex")
-      expect(page).to have_no_field("Width")
+      expect(page).to have_field("Width")
+      expect(page).to have_selector("div.input-field span", exact_text: "L")
+      expect(page).to have_no_field("Weight")
       expect_sourcing_fields
     end
   end

@@ -2,9 +2,9 @@
 
 class Material < ApplicationRecord
   TYPES = [
+    "Material::Button",
     "Material::Fabric",
     "Material::Ribbon",
-    "Material::Thread",
     "Material::Trim"
   ].freeze
   UNITS = {}.freeze

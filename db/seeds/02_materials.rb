@@ -30,13 +30,13 @@ Material::Fabric.create!(
   moq: 100
 )
 
-Material::Thread.create!(
-  sku: "THREAD-001",
-  name: "Silk Thread",
-  quantity: 120,
-  unit_cost: 41.25,
-  composition: "100% Silk",
-  weight: 40,
+Material::Button.create!(
+  sku: "BUTTON-001",
+  name: "Corozo Button",
+  quantity: 6000,
+  unit_cost: 0.3,
+  composition: "100% Corozo",
+  width: 24,
   manufacturer: "Pitti Raboni SRL",
   supplier: "Sylkre SRL",
   supplier_sku: "SYL-1J7Z5",
@@ -44,13 +44,13 @@ Material::Thread.create!(
   moq: 100
 )
 
-Material::Thread.create!(
-  sku: "THREAD-002",
-  name: "Waxed Linen Thread",
-  quantity: 120,
-  unit_cost: 41.25,
-  composition: "100% Linen",
-  weight: 20,
+Material::Button.create!(
+  sku: "BUTTON-002",
+  name: "Horn Button",
+  quantity: 2000,
+  unit_cost: 0.85,
+  composition: "100% Horn",
+  width: 18,
   manufacturer: "Pitti Raboni SRL",
   supplier: "Sylkre SRL",
   supplier_sku: "SYL-8R3K6",
@@ -74,9 +74,9 @@ Material::Ribbon.create!(
 
 Material::Trim.create!(
   sku: "TRIM-001",
-  name: "Corozo Button",
-  quantity: 6000,
-  unit_cost: 0.3,
+  name: "Brass Zipper",
+  quantity: 500,
+  unit_cost: 10.2,
   manufacturer: "Pitti Raboni SRL",
   supplier: "Sylkre SRL",
   supplier_sku: "SYL-7G4F1",

@@ -23,7 +23,7 @@ RSpec.describe Components::Ui::Table do
     it "renders a row per record" do
       expect(page).to have_selector("td", count: 2)
       expect(page).to have_selector("tbody tr td", text: "Black Washed Denim")
-      expect(page).to have_selector("tbody tr td", text: "Corozo Button")
+      expect(page).to have_selector("tbody tr td", text: "Brass Zipper")
     end
 
     it "does not render no record message" do

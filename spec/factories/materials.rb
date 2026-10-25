@@ -16,13 +16,13 @@ FactoryBot.define do
     moq { 100 }
   end
 
-  factory :thread, class: "Material::Thread" do
-    sequence(:sku) { "THREAD-#{it}" }
-    quantity { 40 }
-    unit_cost { 41.25 }
-    name { "Silk Thread" }
-    composition { "100% Silk" }
-    weight { 40 }
+  factory :button, class: "Material::Button" do
+    sequence(:sku) { "BUTTON-#{it}" }
+    quantity { 2310 }
+    unit_cost { 0.3 }
+    name { "Corozo Button" }
+    composition { "100% Corozo" }
+    width { 24 }
     manufacturer { "Pitti Raboni SRL" }
     supplier { "Sylkre SRL" }
     supplier_sku { "SYL-3M9X8" }
@@ -48,7 +48,7 @@ FactoryBot.define do
     sequence(:sku) { "TRIM-#{it}" }
     quantity { 2310 }
     unit_cost { 0.3 }
-    name { "Corozo Button" }
+    name { "Brass Zipper" }
     manufacturer { "Pitti Raboni SRL" }
     supplier { "Sylkre SRL" }
     supplier_sku { "SYL-9B2W4" }

@@ -168,10 +168,10 @@ RSpec.describe Product, type: :model do
     it "sums cost of all materials" do
       product.bill_of_materials = [
         build(:bill_of_material, material: build(:fabric), quantity: 2.5),
-        build(:bill_of_material, material: build(:thread), quantity: 0.2)
+        build(:bill_of_material, material: build(:button), quantity: 8)
       ]
 
-      expect(product.material_cost).to eq 34.5
+      expect(product.material_cost).to eq 28.65
     end
 
     it "returns zero without materials" do

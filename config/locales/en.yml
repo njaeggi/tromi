@@ -10,6 +10,9 @@ en:
       material:
         one: "Material"
         other: "Materials"
+      material/button:
+        one: "Button"
+        other: "Buttons"
       material/fabric:
         one: "Fabric"
         other: "Fabrics"
@@ -19,9 +22,6 @@ en:
       material/ribbon:
         one: "Ribbon"
         other: "Ribbons"
-      material/thread:
-        one: "Thread"
-        other: "Threads"
       material/trim:
         one: "Trim"
         other: "Trims"
@@ -202,8 +202,7 @@ en:
     meter: "m"
     centimeter: "cm"
     gsm: "g/m²"
-    tex: "tex"
-    spool: "spools"
+    ligne: "L"
     piece: "pcs"
 
   global:

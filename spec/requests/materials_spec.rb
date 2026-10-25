@@ -162,7 +162,7 @@ RSpec.describe "Materials", type: :request do
 
       follow_redirect!
 
-      expect(response.body).to include("Corozo Button (#{trim.sku}) has been deleted.")
+      expect(response.body).to include("Brass Zipper (#{trim.sku}) has been deleted.")
     end
 
     it "does show alert message if destroy fails" do

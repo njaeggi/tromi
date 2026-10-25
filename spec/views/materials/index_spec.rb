@@ -24,9 +24,9 @@ RSpec.describe Views::Materials::Index do
 
   it "renders new menu button with material type options" do
     expect(page).to have_selector("details summary", text: "New")
+    expect(page).to have_link("Button", href: new_material_path(type: "Material::Button"), visible: false)
     expect(page).to have_link("Fabric", href: new_material_path(type: "Material::Fabric"), visible: false)
     expect(page).to have_link("Ribbon", href: new_material_path(type: "Material::Ribbon"), visible: false)
-    expect(page).to have_link("Thread", href: new_material_path(type: "Material::Thread"), visible: false)
     expect(page).to have_link("Trim", href: new_material_path(type: "Material::Trim"), visible: false)
   end
 

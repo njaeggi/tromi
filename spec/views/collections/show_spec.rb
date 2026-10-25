@@ -12,7 +12,7 @@ RSpec.describe Views::Collections::Show do
 
   before do
     create(:bill_of_material, product:, material: create(:fabric, unit_cost: 10.5), quantity: 2.5)
-    create(:bill_of_material, product:, material: create(:thread, unit_cost: 41.25), quantity: 0.2)
+    create(:bill_of_material, product:, material: create(:ribbon, unit_cost: 41.25), quantity: 0.2)
   end
 
   it "renders title with back link" do

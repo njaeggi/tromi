@@ -47,8 +47,8 @@ class Components::Materials::Form < Components::Base
   def render_specifications(form)
     form.group(t(".specifications.title")) do
       form.row do
-        form.number_field :width, step: "1", suffix: type_unit(:width) unless @material.is_a?(Material::Thread)
-        form.number_field :weight, suffix: type_unit(:weight) unless @material.is_a?(Material::Ribbon)
+        form.number_field :width, step: "1", suffix: type_unit(:width)
+        form.number_field :weight, suffix: type_unit(:weight) if @material.is_a?(Material::Fabric)
       end
     end
   end

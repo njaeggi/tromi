@@ -155,7 +155,7 @@ RSpec.describe Material, type: :model do
   describe "#unit" do
     it "returns unit of attribute" do
       expect(Material::Fabric.unit(:quantity)).to eq :meter
-      expect(Material::Thread.unit(:quantity)).to eq :spool
+      expect(Material::Button.unit(:width)).to eq :ligne
     end
 
     it "returns nil without unit" do
@@ -165,7 +165,7 @@ RSpec.describe Material, type: :model do
 
   describe "#to_s" do
     it "returns name with sku" do
-      expect(material.to_s).to eq "Corozo Button (TRIM-15)"
+      expect(material.to_s).to eq "Brass Zipper (TRIM-15)"
     end
   end
 end
