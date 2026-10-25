@@ -53,5 +53,11 @@ RSpec.describe Products::SkuGenerator do
     it "resolves line" do
       expect(resolve(:line)).to eq "U"
     end
+
+    it "resolves collection_code" do
+      product.collection = build(:collection, code: "SS19")
+
+      expect(resolve(:collection_code)).to eq "SS19"
+    end
   end
 end
