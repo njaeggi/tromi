@@ -4,7 +4,8 @@ Tromi (**T**extile & **R**esource **O**rganizer for **M**aterial **I**nventory) 
 
 ## What it can do
 
-- Materials: Add and manage materials and all related information
+- Materials: Manage fabrics, ribbons, buttons and trims
+- Collections: Group products into collections
 - Products: Create products, link materials and get calculated product cost breakdowns
 - Deductions: Take used material out of stock, every deduction gets logged, monthly breakdowns of material value used for simpler accounting
 - QR codes: Print QR codes for materials, stick them to the fabric rolls for quick deduction
