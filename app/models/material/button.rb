@@ -1,11 +1,9 @@
 # frozen_string_literal: true
 
 class Material::Button < Material
-  UNITS = {
-    quantity: :piece,
-    width: :ligne
-  }.freeze
+  self.quantity_unit = :piece
+  self.specifications = { size: :ligne }
 
-  validates :width, presence: true
-  validates :weight, absence: true
+  validates :composition, presence: true
+  validates :size, presence: true, numericality: { greater_than: 0, allow_nil: true }
 end

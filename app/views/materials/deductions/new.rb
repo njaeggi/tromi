@@ -26,7 +26,7 @@ class Views::Materials::Deductions::New < Views::Base
       div(class: "text-2xl font-semibold tabular-nums sm:text-3xl") do
         plain number_with_precision(@material.quantity, strip_insignificant_zeros: true)
         whitespace
-        span(class: "text-base font-normal text-muted") { human_unit(@material.class.unit(:quantity)) }
+        span(class: "text-base font-normal text-muted") { human_unit(@material.quantity_unit) }
       end
     end
   end
@@ -39,7 +39,7 @@ class Views::Materials::Deductions::New < Views::Base
                                    min: "0.05",
                                    required: true,
                                    autofocus: true,
-                                   suffix: human_unit(@material.class.unit(:quantity))
+                                   suffix: human_unit(@material.quantity_unit)
 
       form.actions do
         form.submit t(".submit"), class: "w-full"

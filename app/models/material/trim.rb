@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Material::Trim < Material
-  UNITS = { quantity: :piece }.freeze
+  self.quantity_unit = :piece
 
-  validates :width, :weight, :composition, absence: true
+  validates :composition, absence: true
 end

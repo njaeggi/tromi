@@ -21,7 +21,7 @@ RSpec.describe Material::Fabric, type: :model do
       fabric.width = nil
 
       expect(fabric).to be_invalid
-      expect(fabric.errors.full_messages).to eq ["Width is not a number"]
+      expect(fabric.errors.full_messages).to eq ["Width can't be blank"]
     end
 
     it "is invalid with width of zero" do
@@ -35,7 +35,7 @@ RSpec.describe Material::Fabric, type: :model do
       fabric.weight = nil
 
       expect(fabric).to be_invalid
-      expect(fabric.errors.full_messages).to eq ["Weight is not a number"]
+      expect(fabric.errors.full_messages).to eq ["Weight can't be blank"]
     end
 
     it "is invalid with weight of zero" do

@@ -75,6 +75,6 @@ class Views::Materials::Index < Views::Base
   def render_quantity(material)
     plain number_with_precision(material.quantity, strip_insignificant_zeros: true)
     whitespace
-    span(class: "text-muted") { human_unit(material.class.unit(:quantity)) }
+    span(class: "text-muted") { human_unit(material.quantity_unit) }
   end
 end

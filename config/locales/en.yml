@@ -64,6 +64,7 @@ en:
         composition: "Composition"
         weight: "Weight"
         width: "Width"
+        size: "Size"
         manufacturer: "Manufacturer"
         supplier: "Supplier"
         supplier_sku: "Supplier SKU"

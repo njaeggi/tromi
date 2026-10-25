@@ -7,7 +7,11 @@ class Material < ApplicationRecord
     "Material::Ribbon",
     "Material::Trim"
   ].freeze
-  UNITS = {}.freeze
+  SPECIFICATION_ATTRIBUTES = [:width, :weight, :size].freeze
+
+  # Each type declares the units of its quantity and the specification attributes it uses
+  class_attribute :quantity_unit, instance_writer: false
+  class_attribute :specifications, default: {}, instance_writer: false
 
   has_many :quantity_logs, class_name: "Material::QuantityLog",
                            inverse_of: :material,
@@ -24,8 +28,7 @@ class Material < ApplicationRecord
   validates :quantity, :unit_cost, numericality: { greater_than_or_equal_to: 0 }
   validates :country_of_origin, inclusion: { in: ISO3166::Country.codes }, allow_nil: true
   validates :moq, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
-
-  def self.unit(attribute) = self::UNITS[attribute]
+  validate :unspecified_attributes_absence
 
   def self.stock_value = sum("quantity * unit_cost").to_d
 
@@ -36,6 +39,16 @@ class Material < ApplicationRecord
       quantity_logs.create(quantity:, user:).tap do |log|
         update!(quantity: self.quantity - log.quantity) if log.persisted?
       end
+    end
+  end
+
+  private
+
+  # Every non specified specification attribute on a model type gets
+  # checked for absence true
+  def unspecified_attributes_absence
+    (SPECIFICATION_ATTRIBUTES - specifications.keys).each do |attribute|
+      errors.add(attribute, :present) if self[attribute].present?
     end
   end
 end

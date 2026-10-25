@@ -80,6 +80,13 @@ RSpec.describe Material, type: :model do
       expect(material).to be_invalid
       expect(material.errors.full_messages).to eq ["Minimum order quantity must be greater than 0"]
     end
+
+    it "is invalid with unspecified specification attributes present" do
+      material.assign_attributes(width: 10, weight: 10, size: 10)
+
+      expect(material).to be_invalid
+      expect(material.errors.full_messages).to eq ["Width must be blank", "Weight must be blank", "Size must be blank"]
+    end
   end
 
   describe "normalization" do
@@ -152,14 +159,13 @@ RSpec.describe Material, type: :model do
     end
   end
 
-  describe "#unit" do
-    it "returns unit of attribute" do
-      expect(Material::Fabric.unit(:quantity)).to eq :meter
-      expect(Material::Button.unit(:width)).to eq :ligne
+  describe ".specifications" do
+    it "returns specification units" do
+      expect(Material::Fabric.specifications).to eq(width: :centimeter, weight: :gsm)
     end
 
-    it "returns nil without unit" do
-      expect(Material::Trim.unit(:weight)).to be_nil
+    it "defaults to no specifications" do
+      expect(Material::Trim.specifications).to eq({})
     end
   end
 

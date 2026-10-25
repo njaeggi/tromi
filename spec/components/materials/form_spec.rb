@@ -31,6 +31,7 @@ RSpec.describe Components::Materials::Form do
       expect(page).to have_selector("div.input-field span", exact_text: "cm")
       expect(page).to have_field("Weight")
       expect(page).to have_selector("div.input-field span", exact_text: "g/m²")
+      expect(page).to have_no_field("Size")
       expect_sourcing_fields
     end
 
@@ -60,6 +61,7 @@ RSpec.describe Components::Materials::Form do
       expect(page).to have_field("Width")
       expect(page).to have_selector("div.input-field span", exact_text: "cm")
       expect(page).to have_no_field("Weight")
+      expect(page).to have_no_field("Size")
       expect_sourcing_fields
     end
   end
@@ -75,8 +77,9 @@ RSpec.describe Components::Materials::Form do
       expect(page).to have_field("Unit cost")
       expect(page).to have_selector("div.input-field span", exact_text: "CHF")
       expect(page).to have_field("Composition")
-      expect(page).to have_field("Width")
+      expect(page).to have_field("Size")
       expect(page).to have_selector("div.input-field span", exact_text: "L")
+      expect(page).to have_no_field("Width")
       expect(page).to have_no_field("Weight")
       expect_sourcing_fields
     end
@@ -95,6 +98,7 @@ RSpec.describe Components::Materials::Form do
       expect(page).to have_no_field("Composition")
       expect(page).to have_no_field("Weight")
       expect(page).to have_no_field("Width")
+      expect(page).to have_no_field("Size")
       expect_sourcing_fields
     end
 

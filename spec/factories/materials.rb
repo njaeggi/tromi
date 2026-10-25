@@ -22,7 +22,7 @@ FactoryBot.define do
     unit_cost { 0.3 }
     name { "Corozo Button" }
     composition { "100% Corozo" }
-    width { 24 }
+    size { 24 }
     manufacturer { "Pitti Raboni SRL" }
     supplier { "Sylkre SRL" }
     supplier_sku { "SYL-3M9X8" }

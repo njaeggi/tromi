@@ -12,7 +12,7 @@ class Components::Materials::Form < Components::Base
 
       render_details(form)
       render_stock(form)
-      render_specifications(form) unless @material.is_a?(Material::Trim)
+      render_specifications(form) if @material.specifications.any?
       render_sourcing(form)
 
       form.actions do
@@ -38,7 +38,7 @@ class Components::Materials::Form < Components::Base
   def render_stock(form)
     form.group(t(".stock.title")) do
       form.row do
-        form.number_field :quantity, step: "0.05", suffix: type_unit(:quantity)
+        form.number_field :quantity, step: "0.05", suffix: human_unit(@material.quantity_unit)
         form.number_field :unit_cost, step: "0.05", prefix: t("number.currency.format.unit")
       end
     end
@@ -47,8 +47,9 @@ class Components::Materials::Form < Components::Base
   def render_specifications(form)
     form.group(t(".specifications.title")) do
       form.row do
-        form.number_field :width, step: "1", suffix: type_unit(:width)
-        form.number_field :weight, suffix: type_unit(:weight) if @material.is_a?(Material::Fabric)
+        @material.specifications.each do |attribute, unit|
+          form.number_field attribute, step: "1", suffix: human_unit(unit)
+        end
       end
     end
   end
@@ -68,6 +69,4 @@ class Components::Materials::Form < Components::Base
       form.country_select_field :country_of_origin
     end
   end
-
-  def type_unit(attribute) = human_unit(@material.class.unit(attribute))
 end

@@ -1,11 +1,9 @@
 # frozen_string_literal: true
 
 class Material::Ribbon < Material
-  UNITS = {
-    quantity: :meter,
-    width: :centimeter
-  }.freeze
+  self.quantity_unit = :meter
+  self.specifications = { width: :centimeter }
 
-  validates :width, :composition, presence: true
-  validates :weight, absence: true
+  validates :composition, presence: true
+  validates :width, presence: true, numericality: { greater_than: 0, allow_nil: true }
 end

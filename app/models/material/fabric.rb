@@ -1,12 +1,9 @@
 # frozen_string_literal: true
 
 class Material::Fabric < Material
-  UNITS = {
-    quantity: :meter,
-    width: :centimeter,
-    weight: :gsm
-  }.freeze
+  self.quantity_unit = :meter
+  self.specifications = { width: :centimeter, weight: :gsm }
 
   validates :composition, presence: true
-  validates :width, :weight, numericality: { greater_than: 0 }
+  validates :width, :weight, presence: true, numericality: { greater_than: 0, allow_nil: true }
 end
