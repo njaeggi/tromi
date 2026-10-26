@@ -17,7 +17,7 @@ class Views::Dashboard::Show < Views::Base
         Time.zone.now.beginning_of_month,
         Time.zone.now
       ).sum(:total_cost).to_d))
-      render_stat(:stock_value, number_to_currency(Material.stock_value))
+      render_stat(:stock_value, number_to_currency(Material.total_stock_value))
     end
   end
 

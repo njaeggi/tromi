@@ -47,7 +47,7 @@ class Views::Materials::Index < Views::Base
 
   def render_table
     Ui::Table(@materials, table_headers: TABLE_HEADERS) do |material, table|
-      table.row do |row|
+      table.row(href: material_path(material)) do |row|
         row.cell do
           div { material.name }
           div(class: "mt-0.5 font-mono text-xs text-muted") { material.sku }

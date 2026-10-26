@@ -103,23 +103,29 @@ RSpec.describe Material, type: :model do
     end
   end
 
-  describe "#stock_value" do
+  describe ".total_stock_value" do
     it "sums total value of all materials" do
       create(:fabric, quantity: 10, unit_cost: 10.5)
       create(:trim, quantity: 2310, unit_cost: 0.3)
 
-      expect(described_class.stock_value).to eq 798
+      expect(described_class.total_stock_value).to eq 798
     end
 
     it "respects scopes" do
       create(:fabric, quantity: 10, unit_cost: 10.5)
       create(:trim, quantity: 2310, unit_cost: 0.3)
 
-      expect(Material::Fabric.stock_value).to eq 105
+      expect(Material::Fabric.total_stock_value).to eq 105
     end
 
     it "returns zero without materials" do
-      expect(Material.none.stock_value).to eq 0
+      expect(Material.none.total_stock_value).to eq 0
+    end
+  end
+
+  describe "#stock_value" do
+    it "multiplies quantity with unit cost" do
+      expect(material.stock_value).to eq 693
     end
   end
 

@@ -209,6 +209,7 @@ en:
 
   global:
     new: "New"
+    edit: "Edit"
     save: Save
     cancel: "Cancel"
     flash:
@@ -288,6 +289,15 @@ en:
           material: "Material / SKU"
           quantity: "Quantity"
           cost_per_unit: "Cost / Unit"
+      show:
+        stats:
+          quantity:
+            title: "In stock"
+          unit_cost:
+            title: "Unit cost"
+          stock_value:
+            title: "Stock value"
+
       new:
         title: "New material"
       edit:

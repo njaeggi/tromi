@@ -22,6 +22,21 @@ RSpec.describe "Materials", type: :request do
     end
   end
 
+  describe "GET#show" do
+    it "renders material" do
+      get material_path(fabric)
+
+      expect(response).to have_http_status(:success)
+      expect(response.body).to include("Black Washed Denim (#{fabric.sku})")
+    end
+
+    it "returns not found for unknown material" do
+      get material_path(id: 0)
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
   describe "GET#new" do
     it "renders form for given type" do
       get new_material_path(type: Material::Ribbon.sti_name)

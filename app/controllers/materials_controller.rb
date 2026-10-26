@@ -5,6 +5,10 @@ class MaterialsController < ApplicationController
     render Views::Materials::Index.new(materials:)
   end
 
+  def show
+    render Views::Materials::Show.new(material:)
+  end
+
   def new
     render Views::Materials::New.new(material:)
   end

@@ -2,7 +2,6 @@
 
 Rails.application.routes.draw do
   resource :session
-  resources :materials, except: :show
   resources :collections do
     resources :products, except: [:index, :show]
   end
@@ -12,6 +11,7 @@ Rails.application.routes.draw do
   post "materials/:material_id/deduct" => "materials/deductions#create"
   get "materials/qr_codes" => "materials/qr_codes#index", as: :material_qr_codes
   get "materials/:material_id/qr_code" => "materials/qr_codes#show", as: :material_qr_code
+  resources :materials
 
   get "up" => "rails/health#show", as: :rails_health_check
 

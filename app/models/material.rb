@@ -30,7 +30,9 @@ class Material < ApplicationRecord
   validates :moq, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
   validate :unspecified_attributes_absence
 
-  def self.stock_value = sum("quantity * unit_cost").to_d
+  def self.total_stock_value = sum("quantity * unit_cost").to_d
+
+  def stock_value = quantity * unit_cost
 
   def to_s = "#{name} (#{sku})"
 
