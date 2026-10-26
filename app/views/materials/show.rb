@@ -32,7 +32,7 @@ class Views::Materials::Show < Views::Base
       render_stat(:quantity) do
         value_with_unit(@material.quantity, @material.quantity_unit)
       end
-      render_stat(:unit_cost) { number_to_currency(@material.unit_cost) }
+      render_stat(:unit_cost) { currency_per_unit(@material.unit_cost, @material.quantity_unit) }
       render_stat(:stock_value) { number_to_currency(@material.stock_value) }
     end
   end

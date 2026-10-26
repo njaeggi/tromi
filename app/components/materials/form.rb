@@ -38,8 +38,12 @@ class Components::Materials::Form < Components::Base
   def render_stock(form)
     form.group(t(".stock.title")) do
       form.row do
-        form.number_field :quantity, step: "0.05", suffix: human_unit(@material.quantity_unit)
-        form.number_field :unit_cost, step: "0.05", prefix: t("number.currency.format.unit")
+        form.number_field :quantity, step: "0.05", 
+                                     suffix: human_unit(@material.quantity_unit)
+
+        form.number_field :unit_cost, step: "0.05", 
+                                      prefix: t("number.currency.format.unit"),
+                                      suffix: "/#{human_unit(@material.quantity_unit)}"
       end
     end
   end

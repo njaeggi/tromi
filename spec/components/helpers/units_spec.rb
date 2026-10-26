@@ -28,4 +28,24 @@ RSpec.describe Components::Helpers::Units do
       end
     end
   end
+
+  describe "#currency_per_unit" do
+    context "with unit" do
+      subject(:html) { render_template { currency_per_unit(14.75, :meter) } }
+
+      it "renders currency and unit" do
+        expect(page).to have_text("CHF 14.75 /m", exact: true)
+        expect(page).to have_selector("span.text-muted", exact_text: "/m")
+      end
+    end
+
+    context "without unit" do
+      subject(:html) { render_template { currency_per_unit(14.75, nil) } }
+
+      it "renders currency only" do
+        expect(page).to have_text("CHF 14.75", exact: true)
+        expect(page).to have_no_selector("span")
+      end
+    end
+  end
 end

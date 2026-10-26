@@ -21,7 +21,7 @@ RSpec.describe Views::Materials::Show do
 
   it "renders stats" do
     expect(page).to have_selector("section", exact_text: "In stock10 m")
-    expect(page).to have_selector("section", exact_text: "Unit costCHF 10.50")
+    expect(page).to have_selector("section", exact_text: "Unit costCHF 10.50 /m")
     expect(page).to have_selector("section", exact_text: "Stock valueCHF 105.00")
   end
 

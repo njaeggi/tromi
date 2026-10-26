@@ -51,9 +51,7 @@ class Views::Materials::Index < Views::Base
 
         row.cell { value_with_unit(material.quantity, material.quantity_unit) }
 
-        row.cell do
-          number_to_currency(material.unit_cost)
-        end
+        row.cell { currency_per_unit(material.unit_cost, material.quantity_unit) }
 
         row.group_cell do
           Ui::Button::Navigate(

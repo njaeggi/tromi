@@ -18,8 +18,8 @@ RSpec.describe Views::Materials::Index do
     expect(page).to have_selector("td", exact_text: "127.5 m")
   end
 
-  it "formats unit cost as currency" do
-    expect(page).to have_selector("td", text: "CHF 10.50")
+  it "formats unit cost as currency per unit" do
+    expect(page).to have_selector("td", exact_text: "CHF 10.50 /m")
   end
 
   it "renders new menu button with material type options" do
