@@ -29,7 +29,9 @@ class Views::Materials::Show < Views::Base
 
   def render_stats
     div(class: "grid grid-cols-2 gap-4 lg:grid-cols-4") do
-      render_stat(:quantity) { render_quantity }
+      render_stat(:quantity) do
+        value_with_unit(@material.quantity, @material.quantity_unit)
+      end
       render_stat(:unit_cost) { number_to_currency(@material.unit_cost) }
       render_stat(:stock_value) { number_to_currency(@material.stock_value) }
     end
@@ -47,11 +49,7 @@ class Views::Materials::Show < Views::Base
         render_attribute(:composition, @material.composition) unless @material.is_a?(Material::Trim)
 
         @material.specifications.each do |attribute, unit|
-          render_attribute(attribute, @material[attribute]) do |value|
-            plain number_with_precision(value, strip_insignificant_zeros: true)
-            whitespace
-            span(class: "text-muted") { human_unit(unit) }
-          end
+          render_attribute(attribute, @material[attribute]) { |value| value_with_unit(value, unit) }
         end
 
         render_attribute(:type, @material.model_name.human)
@@ -74,11 +72,5 @@ class Views::Materials::Show < Views::Base
 
   def render_attribute(attribute, value, &)
     Ui::LabeledAttribute(label: @material.class.human_attribute_name(attribute), value:, &)
-  end
-
-  def render_quantity
-    plain number_with_precision(@material.quantity, strip_insignificant_zeros: true)
-    whitespace
-    span(class: "text-sm font-normal text-muted") { human_unit(@material.quantity_unit) }
   end
 end

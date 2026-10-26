@@ -24,9 +24,7 @@ class Views::Materials::Deductions::New < Views::Base
 
       div(class: "mt-5 text-sm text-muted") { @material.class.human_attribute_name(:quantity) }
       div(class: "text-2xl font-semibold tabular-nums sm:text-3xl") do
-        plain number_with_precision(@material.quantity, strip_insignificant_zeros: true)
-        whitespace
-        span(class: "text-base font-normal text-muted") { human_unit(@material.quantity_unit) }
+        value_with_unit(@material.quantity, @material.quantity_unit)
       end
     end
   end

@@ -11,6 +11,7 @@ class Components::Base < Phlex::HTML
   include UnitHelper
   include TimestampHelper
   include CountryHelper
+  include Components::Helpers::Units
 
   if Rails.env.development?
     def before_template

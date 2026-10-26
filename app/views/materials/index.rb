@@ -49,7 +49,7 @@ class Views::Materials::Index < Views::Base
           div(class: "mt-0.5 text-xs text-muted") { material.sku }
         end
 
-        row.cell { render_quantity(material) }
+        row.cell { value_with_unit(material.quantity, material.quantity_unit) }
 
         row.cell do
           number_to_currency(material.unit_cost)
@@ -66,11 +66,5 @@ class Views::Materials::Index < Views::Base
         end
       end
     end
-  end
-
-  def render_quantity(material)
-    plain number_with_precision(material.quantity, strip_insignificant_zeros: true)
-    whitespace
-    span(class: "text-muted") { human_unit(material.quantity_unit) }
   end
 end
