@@ -33,7 +33,7 @@ class Views::Collections::Show < Views::Base
       table.row do |row|
         row.cell do
           div { product.name }
-          div(class: "mt-0.5 font-mono text-xs text-muted") { product.sku }
+          div(class: "mt-0.5 text-xs text-muted") { product.sku }
         end
 
         row.cell { number_to_currency(product.material_cost) }

@@ -212,6 +212,7 @@ en:
     edit: "Edit"
     save: Save
     cancel: "Cancel"
+    timestamps: "Created %{created_at}, Last updated %{updated_at}"
     flash:
       created: "%{record} has been created."
       updated: "%{record} has been updated."
@@ -290,6 +291,10 @@ en:
           quantity: "Quantity"
           cost_per_unit: "Cost / Unit"
       show:
+        specifications:
+          title: "Specifications"
+        sourcing:
+          title: "Sourcing"
         stats:
           quantity:
             title: "In stock"

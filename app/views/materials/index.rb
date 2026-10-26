@@ -46,7 +46,7 @@ class Views::Materials::Index < Views::Base
       table.row(href: material_path(material)) do |row|
         row.cell do
           div { material.name }
-          div(class: "mt-0.5 font-mono text-xs text-muted") { material.sku }
+          div(class: "mt-0.5 text-xs text-muted") { material.sku }
         end
 
         row.cell { render_quantity(material) }

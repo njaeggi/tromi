@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
 class Components::Ui::PageHeader < Components::Base
-  def initialize(title:, back_path: nil, back_title: nil, **html_options)
+  def initialize(title:, subtitle: nil, back_path: nil, back_title: nil, **html_options)
     @title = title
+    @subtitle = subtitle
     @back_path = back_path
     @back_title = back_title
     @html_options = html_options
@@ -13,7 +14,11 @@ class Components::Ui::PageHeader < Components::Base
       Ui::Button::Back(@back_path, title: @back_title, class: "mb-2") if @back_path
 
       div(class: "flex items-end justify-between gap-4") do
-        h1(class: "text-xl font-semibold tracking-tight sm:text-2xl") { @title }
+        div do
+          h1(class: "text-xl font-semibold tracking-tight sm:text-2xl") { @title }
+          p(class: "mt-1 text-xs text-muted sm:text-sm") { @subtitle } if @subtitle
+        end
+
         div(class: "flex items-center gap-2", &) if block_given?
       end
     end

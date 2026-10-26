@@ -16,7 +16,17 @@ RSpec.describe Components::Ui::Card do
     end
 
     it "renders block content" do
-      expect(page).to have_selector("section", text: "Card body")
+      expect(page).to have_selector("section div.p-4", exact_text: "Card body")
+    end
+  end
+
+  context "with footer" do
+    subject(:html) do
+      described_class.new(title: "Stock", footer: "Last updated today").render_in(view_context) { "Card body" }
+    end
+
+    it "renders footer" do
+      expect(page).to have_selector("section footer", exact_text: "Last updated today")
     end
   end
 

@@ -79,11 +79,7 @@ class Components::Ui::Form < Components::Base
   end
 
   def country_select_field(attribute, **)
-    choices = ISO3166::Country.translations(I18n.locale)
-                              .map { |code, name| [name, code] }
-                              .sort_by { |name, _code| I18n.transliterate(name) }
-
-    select_field(attribute, choices, **)
+    select_field(attribute, country_select_options, **)
   end
 
   def enum_select_field(attribute, **)
