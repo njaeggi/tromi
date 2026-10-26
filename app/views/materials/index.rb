@@ -13,13 +13,9 @@ class Views::Materials::Index < Views::Base
   end
 
   def view_template
-    div(class: "mb-6 flex items-end justify-between gap-4") do
-      h1(class: "text-xl font-semibold tracking-tight sm:text-2xl") { t(".title") }
-
-      div(class: "flex items-center gap-2") do
-        render_qr_codes_button
-        render_new_material_button
-      end
+    Ui::PageHeader(title: t(".title")) do
+      render_qr_codes_button
+      render_new_material_button
     end
 
     render_table

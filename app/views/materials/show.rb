@@ -6,18 +6,14 @@ class Views::Materials::Show < Views::Base
   end
 
   def view_template
-    div(class: "mb-6") do
-      Ui::Button::Back(materials_path, title: t("layout.menu.materials"), class: "mb-2")
-
-      div(class: "flex items-end justify-between gap-4") do
-        h1(class: "text-xl font-semibold tracking-tight sm:text-2xl") { @material.to_s }
-
-        div(class: "flex items-center gap-2") do
-          Ui::Button::Edit(edit_material_path(@material), title: t("global.edit"))
-          Ui::Button::Menu(icon: "ellipsis", variant: :outline, chevron: false) do |menu|
-            menu.destroy_item(material_path(@material))
-          end
-        end
+    Ui::PageHeader(
+      title: @material.to_s,
+      back_path: materials_path,
+      back_title: t("layout.menu.materials")
+    ) do
+      Ui::Button::Edit(edit_material_path(@material), title: t("global.edit"))
+      Ui::Button::Menu(icon: "ellipsis", variant: :outline, chevron: false) do |menu|
+        menu.destroy_item(material_path(@material))
       end
     end
 

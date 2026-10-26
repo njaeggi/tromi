@@ -6,7 +6,7 @@ class Views::Settings::Edit < Views::Base
   end
 
   def view_template
-    h1(class: "mb-6 text-xl font-semibold tracking-tight sm:text-2xl") { t(".title") }
+    Ui::PageHeader(title: t(".title"))
 
     Ui::Form(model: @setting, path: settings_path) do |form|
       form.group(t(".brand.title")) do

@@ -13,18 +13,14 @@ class Views::Collections::Show < Views::Base
   end
 
   def view_template
-    div(class: "mb-6") do
-      Ui::Button::Back(collections_path, title: t("layout.menu.collections"), class: "mb-2")
-
-      div(class: "flex items-end justify-between gap-4") do
-        h1(class: "text-xl font-semibold tracking-tight sm:text-2xl") { @collection.to_s }
-
-        div(class: "flex items-center gap-2") do
-          Ui::Button::Edit(edit_collection_path(@collection))
-          Ui::Button::Destroy(collection_path(@collection))
-          Ui::Button::Navigate(new_collection_product_path(@collection), title: t(".new_product"), icon: "plus")
-        end
-      end
+    Ui::PageHeader(
+      title: @collection.to_s,
+      back_path: collections_path,
+      back_title: t("layout.menu.collections")
+    ) do
+      Ui::Button::Edit(edit_collection_path(@collection))
+      Ui::Button::Destroy(collection_path(@collection))
+      Ui::Button::Navigate(new_collection_product_path(@collection), title: t(".new_product"), icon: "plus")
     end
 
     render_table

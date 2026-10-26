@@ -13,9 +13,7 @@ class Views::Collections::Index < Views::Base
   end
 
   def view_template
-    div(class: "mb-6 flex items-end justify-between gap-4") do
-      h1(class: "text-xl font-semibold tracking-tight sm:text-2xl") { t(".title") }
-
+    Ui::PageHeader(title: t(".title")) do
       Ui::Button::Navigate(new_collection_path, title: t("global.new"), icon: "plus")
     end
 
