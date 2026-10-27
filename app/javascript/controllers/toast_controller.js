@@ -12,7 +12,7 @@ export default class extends Controller {
   }
 
   dismiss() {
-    this.element.classList.add("opacity-0")
+    this.element.dataset.dismissed = true
     this.element.addEventListener("transitionend", () => this.element.remove(), { once: true })
   }
 }

@@ -3,7 +3,8 @@
 class Components::Ui::Flash < Components::Base
   CONTAINER_CLASSES = "pointer-events-none fixed inset-x-4 top-16 z-50 flex flex-col items-end gap-2"
   TOAST_CLASSES = "pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-xl border px-4 py-3 " \
-                  "text-sm font-medium shadow-lg transition-opacity duration-300"
+                  "text-sm font-medium shadow-lg transition-opacity duration-300 motion-safe:animate-toast-in " \
+                  "data-dismissed:opacity-0"
   ALERT_CLASSES = "#{TOAST_CLASSES} border-red-300 bg-red-100 text-red-800".freeze
   NOTICE_CLASSES = "#{TOAST_CLASSES} border-green-300 bg-green-100 text-green-800".freeze
   DISMISS_CLASSES = "shrink-0 rounded-md opacity-60 transition-opacity hover:opacity-100"
