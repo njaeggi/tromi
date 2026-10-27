@@ -8,5 +8,7 @@ class BillOfMaterial < ApplicationRecord
   validates :position, numericality: { greater_than_or_equal_to: 0 }
   validates :material_id, uniqueness: { scope: :product_id }
 
-  def cost = quantity * material.unit_cost
+  delegate :name, :sku, :composition, :unit_cost, :quantity_unit, to: :material
+
+  def cost = quantity * unit_cost
 end

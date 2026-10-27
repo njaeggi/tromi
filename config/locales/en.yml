@@ -336,6 +336,12 @@ en:
             title: "Line"
           country_of_origin:
             title: "Country of origin"
+        table:
+          material: "Material"
+          composition: "Composition"
+          quantity: "Quantity"
+          cost_per_unit: "Cost / unit"
+          cost: "Cost"
       new:
         title: "New product"
       edit:

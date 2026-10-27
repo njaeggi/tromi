@@ -7,6 +7,9 @@ RSpec.describe Views::Products::Show do
     create(:product, created_at: Time.zone.local(2026, 1, 5, 9, 30), updated_at: Time.zone.local(2026, 2, 7, 14, 15))
   end
   let(:collection) { product.collection }
+  let(:fabric) { create(:fabric) }
+  let(:ribbon) { create(:ribbon) }
+
   subject(:html) do
     described_class.new(
       product: Product.includes(bill_of_materials: :material).find(product.id)
@@ -14,8 +17,8 @@ RSpec.describe Views::Products::Show do
   end
 
   before do
-    create(:bill_of_material, product:, material: create(:fabric), quantity: 2.5)
-    create(:bill_of_material, product:, material: create(:ribbon), quantity: 0.2)
+    create(:bill_of_material, product:, material: fabric, quantity: 2.5, position: 0)
+    create(:bill_of_material, product:, material: ribbon, quantity: 0.2, position: 1)
   end
 
   it "renders title" do
@@ -35,5 +38,14 @@ RSpec.describe Views::Products::Show do
     expect(page).to have_selector("section", exact_text: "Material costCHF 26.99")
     expect(page).to have_selector("section", exact_text: "LineUnisex")
     expect(page).to have_selector("section", exact_text: "Country of originSwitzerland")
+  end
+
+  it "renders bill of materials" do
+    expect(page).to have_selector(
+      "tbody tr", exact_text: "Black Washed Denim#{fabric.sku}100% Wool2.5 mCHF 10.50 /mCHF 26.25"
+    )
+    expect(page).to have_selector(
+      "tbody tr", exact_text: "Cotton Twill Ribbon#{ribbon.sku}100% Cotton0.2 mCHF 3.70 /mCHF 0.74"
+    )
   end
 end

@@ -1,6 +1,14 @@
 # frozen_string_literal: true
 
 class Views::Products::Show < Views::Base
+  TABLE_HEADERS = [
+    "views.products.show.table.material",
+    "views.products.show.table.composition",
+    "views.products.show.table.quantity",
+    "views.products.show.table.cost_per_unit",
+    "views.products.show.table.cost"
+  ].freeze
+
   def initialize(product:)
     @product = product
   end
@@ -20,7 +28,10 @@ class Views::Products::Show < Views::Base
       end
     end
 
-    render_stats
+    div(class: "flex flex-col gap-6") do
+      render_stats
+      render_bill_of_materials
+    end
   end
 
   private
@@ -36,6 +47,21 @@ class Views::Products::Show < Views::Base
   def render_stat(key, &)
     Ui::Card(title: t(".stats.#{key}.title")) do
       div(class: "text-lg font-semibold tracking-tight text-primary", &)
+    end
+  end
+
+  def render_bill_of_materials
+    Ui::Table(@product.bill_of_materials, table_headers: TABLE_HEADERS) do |bill_of_material, table|
+      table.row do |row|
+        row.cell do
+          plain bill_of_material.name
+          div(class: "mt-0.5 text-xs text-muted") { bill_of_material.sku }
+        end
+        row.cell { bill_of_material.composition }
+        row.cell { value_with_unit(bill_of_material.quantity, bill_of_material.quantity_unit) }
+        row.cell { currency_per_unit(bill_of_material.unit_cost, bill_of_material.quantity_unit) }
+        row.cell { number_to_currency(bill_of_material.cost) }
+      end
     end
   end
 end
