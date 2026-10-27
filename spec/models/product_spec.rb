@@ -69,13 +69,6 @@ RSpec.describe Product, type: :model do
       expect(product.errors.full_messages).to eq ["SKU number has already been taken"]
     end
 
-    it "is invalid with unknown care symbol" do
-      product.washing = "thisdoesntexist"
-
-      expect(product).to be_invalid
-      expect(product.errors.full_messages).to eq ["Washing is not included in the list"]
-    end
-
     it "is invalid with unknown manufacturing country" do
       product.manufacturing_country = "thisdoesntexist"
 

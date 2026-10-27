@@ -95,11 +95,6 @@ en:
         collection_id: "Collection"
         manufacturing_country: "Manufacturing country"
         care_instructions: "Care instructions"
-        washing: "Washing"
-        bleaching: "Bleaching"
-        tumble_drying: "Tumble drying"
-        ironing: "Ironing"
-        professional_cleaning: "Professional cleaning"
         created_at: "Created at"
         updated_at: "Updated at"
       session:
@@ -133,44 +128,6 @@ en:
           U: "Unisex"
           K: "Kids"
           A: "Accessories"
-        washing:
-          machine_95: "Machine wash 95°C"
-          machine_70: "Machine wash 70°C"
-          machine_60: "Machine wash 60°C"
-          machine_60_gentle: "Machine wash 60°C, gentle"
-          machine_50: "Machine wash 50°C"
-          machine_50_gentle: "Machine wash 50°C, gentle"
-          machine_40: "Machine wash 40°C"
-          machine_40_gentle: "Machine wash 40°C, gentle"
-          machine_40_very_gentle: "Machine wash 40°C, very gentle"
-          machine_30: "Machine wash 30°C"
-          machine_30_gentle: "Machine wash 30°C, gentle"
-          machine_30_very_gentle: "Machine wash 30°C, very gentle"
-          hand_wash: "Hand wash"
-          do_not_wash: "Do not wash"
-        bleaching:
-          any_bleach: "Any bleach allowed"
-          non_chlorine_only: "Only non-chlorine bleach"
-          do_not_bleach: "Do not bleach"
-        tumble_drying:
-          normal_temperature: "Tumble dry, normal temperature"
-          low_temperature: "Tumble dry, low temperature"
-          do_not_tumble_dry: "Do not tumble dry"
-        ironing:
-          high: "Iron at high temperature (200°C)"
-          medium: "Iron at medium temperature (150°C)"
-          low: "Iron at low temperature (110°C), no steam"
-          do_not_iron: "Do not iron"
-        professional_cleaning:
-          dry_clean_p: "Dry clean (P)"
-          dry_clean_p_gentle: "Dry clean (P), gentle"
-          dry_clean_f: "Dry clean (F)"
-          dry_clean_f_gentle: "Dry clean (F), gentle"
-          do_not_dry_clean: "Do not dry clean"
-          wet_clean: "Professional wet clean"
-          wet_clean_gentle: "Professional wet clean, gentle"
-          wet_clean_very_gentle: "Professional wet clean, very gentle"
-          do_not_wet_clean: "Do not wet clean"
     errors:
       messages:
         restrict_dependent_destroy:

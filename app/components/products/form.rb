@@ -51,17 +51,6 @@ class Components::Products::Form < Components::Base
 
   def render_care(form)
     form.group(t(".care.title")) do
-      form.row do
-        form.enum_select_field :washing
-        form.enum_select_field :bleaching
-        form.enum_select_field :tumble_drying
-      end
-
-      form.row do
-        form.enum_select_field :ironing
-        form.enum_select_field :professional_cleaning
-      end
-
       form.text_area :care_instructions
     end
   end

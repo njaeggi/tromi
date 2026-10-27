@@ -29,11 +29,7 @@ RSpec.describe Components::Products::Form do
       "product[bill_of_materials_attributes][0][material_id]", selected: "Black Washed Denim (FABRIC-1)"
     )
 
-    expect(page).to have_select("Washing")
-    expect(page).to have_select("Bleaching")
-    expect(page).to have_select("Tumble drying")
-    expect(page).to have_select("Ironing")
-    expect(page).to have_select("Professional cleaning")
+    expect(page).to have_field("Care instructions")
   end
 
   it "renders groups" do

@@ -56,11 +56,6 @@ RSpec.describe "Products", type: :request do
             line: "W",
             manufacturing_country: "CH",
             care_instructions: "Wash inside out\nDo not soak",
-            washing: "hand_wash",
-            bleaching: "do_not_bleach",
-            tumble_drying: "do_not_tumble_dry",
-            ironing: "low",
-            professional_cleaning: "do_not_dry_clean",
             bill_of_materials_attributes: {
               "0" => {
                 material_id: fabric.id,
@@ -79,12 +74,7 @@ RSpec.describe "Products", type: :request do
         line: "W",
         collection_id: collection.id,
         manufacturing_country: "CH",
-        care_instructions: "Wash inside out\nDo not soak",
-        washing: "hand_wash",
-        bleaching: "do_not_bleach",
-        tumble_drying: "do_not_tumble_dry",
-        ironing: "low",
-        professional_cleaning: "do_not_dry_clean"
+        care_instructions: "Wash inside out\nDo not soak"
       )
       expect(BillOfMaterial.last).to have_attributes(
         material_id: fabric.id,
@@ -163,11 +153,6 @@ RSpec.describe "Products", type: :request do
           line: "K",
           manufacturing_country: "IT",
           care_instructions: "Do not soak",
-          washing: "hand_wash",
-          bleaching: "any_bleach",
-          tumble_drying: "low_temperature",
-          ironing: "low",
-          professional_cleaning: "do_not_dry_clean",
           bill_of_materials_attributes: {
             "0" => {
               id: bill_of_material.id,
@@ -184,12 +169,7 @@ RSpec.describe "Products", type: :request do
         sku: "PRODUCT-99",
         line: "K",
         manufacturing_country: "IT",
-        care_instructions: "Do not soak",
-        washing: "hand_wash",
-        bleaching: "any_bleach",
-        tumble_drying: "low_temperature",
-        ironing: "low",
-        professional_cleaning: "do_not_dry_clean"
+        care_instructions: "Do not soak"
       )
       expect(bill_of_material.reload).to have_attributes(
         material_id: trim.id,

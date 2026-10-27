@@ -15,12 +15,7 @@ Collection.find_each do |collection|
     line: "M",
     collection:,
     manufacturing_country: "CH",
-    care_instructions: "Wash inside out\nWash with similar colours",
-    washing: "machine_30_gentle",
-    bleaching: "do_not_bleach",
-    tumble_drying: "do_not_tumble_dry",
-    ironing: "medium",
-    professional_cleaning: "dry_clean_p"
+    care_instructions: "Wash inside out\nWash with similar colours"
   )
   BillOfMaterial.create!(product: jacket, material: black_denim, quantity: 2.5, position: 0)
   BillOfMaterial.create!(product: jacket, material: twill_ribbon, quantity: 0.5, position: 1)
@@ -32,12 +27,7 @@ Collection.find_each do |collection|
     line: "W",
     collection:,
     manufacturing_country: "CH",
-    care_instructions: "Wash inside out\nColour may transfer when new",
-    washing: "machine_30",
-    bleaching: "do_not_bleach",
-    tumble_drying: "low_temperature",
-    ironing: "medium",
-    professional_cleaning: "dry_clean_p"
+    care_instructions: "Wash inside out\nColour may transfer when new"
   )
   BillOfMaterial.create!(product: jeans, material: black_denim, quantity: 1.5, position: 0)
   BillOfMaterial.create!(product: jeans, material: brass_zipper, quantity: 1, position: 1)
@@ -49,12 +39,7 @@ Collection.find_each do |collection|
     line: "M",
     collection:,
     manufacturing_country: "CH",
-    care_instructions: "Wash inside out",
-    washing: "machine_40",
-    bleaching: "non_chlorine_only",
-    tumble_drying: "low_temperature",
-    ironing: "high",
-    professional_cleaning: "wet_clean"
+    care_instructions: "Wash inside out"
   )
   BillOfMaterial.create!(product: shirt, material: cotton_denim, quantity: 1.8, position: 0)
   BillOfMaterial.create!(product: shirt, material: horn_button, quantity: 7, position: 1)
@@ -65,12 +50,7 @@ Collection.find_each do |collection|
     line: "A",
     collection:,
     manufacturing_country: "CH",
-    care_instructions: "Wash inside out",
-    washing: "hand_wash",
-    bleaching: "do_not_bleach",
-    tumble_drying: "do_not_tumble_dry",
-    ironing: "low",
-    professional_cleaning: "do_not_dry_clean"
+    care_instructions: "Wash inside out"
   )
   BillOfMaterial.create!(product: bag, material: cotton_denim, quantity: 0.8, position: 0)
   BillOfMaterial.create!(product: bag, material: twill_ribbon, quantity: 1.2, position: 1)
