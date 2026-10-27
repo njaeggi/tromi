@@ -3,7 +3,7 @@
 Rails.application.routes.draw do
   resource :session
   resources :collections do
-    resources :products, except: [:index, :show]
+    resources :products, except: :index
   end
   resource :settings, only: [:edit, :update]
 

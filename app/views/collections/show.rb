@@ -30,7 +30,7 @@ class Views::Collections::Show < Views::Base
 
   def render_table
     Ui::Table(@products, table_headers: TABLE_HEADERS) do |product, table|
-      table.row do |row|
+      table.row(href: collection_product_path(@collection, product)) do |row|
         row.cell do
           div { product.name }
           div(class: "mt-0.5 text-xs text-muted") { product.sku }

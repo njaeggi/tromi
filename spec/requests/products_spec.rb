@@ -14,6 +14,21 @@ RSpec.describe "Products", type: :request do
     sign_in_as(user)
   end
 
+  describe "GET#show" do
+    it "renders product" do
+      get collection_product_path(collection, product)
+
+      expect(response).to have_http_status(:success)
+      expect(response.body).to include("Denim Jacket (#{product.sku})")
+    end
+
+    it "returns not found for unknown product" do
+      get collection_product_path(collection, id: 0)
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
   describe "GET#new" do
     it "renders form" do
       get new_collection_product_path(collection)

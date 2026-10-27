@@ -1,6 +1,10 @@
 # frozen_string_literal: true
 
 class ProductsController < ApplicationController
+  def show
+    render Views::Products::Show.new(product:)
+  end
+
   def new
     product.bill_of_materials.build
     render Views::Products::New.new(product:, materials:)

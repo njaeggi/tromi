@@ -29,6 +29,7 @@ RSpec.describe Views::Collections::Show do
   it "renders products table" do
     expect(page).to have_selector("td", text: "Denim Jacket#{product.sku}")
     expect(page).to have_selector("td", text: "CHF 34.50")
+    expect(page).to have_link(href: collection_product_path(collection, product))
     expect(page).to have_link(href: edit_collection_product_path(collection, product))
     expect(page).to have_element(
       :form, method: "post", action: collection_product_path(collection, product), visible: false
