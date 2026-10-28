@@ -7,7 +7,7 @@ RSpec.describe "dialog controller", type: :system do
     render_component do
       button(type: "button", commandfor: "dialog-id", command: "show-modal") { "Open" }
 
-      Components::Ui::Dialog(title: "Some titel", id: "dialog-id") do |dialog|
+      Components::Ui::Dialog(title: "Some title", id: "dialog-id") do |dialog|
         dialog.body { "Dialog body" }
       end
     end
