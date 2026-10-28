@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class Components::Ui::Button::Menu < Components::Ui::Button::Base
+class Components::Ui::Dropdown < Components::Ui::Button::Base
   MENU_CLASSES = "absolute right-0 z-20 mt-2 min-w-44 origin-top-right rounded-xl border border-border " \
                  "bg-surface p-1 shadow-lg shadow-primary/10"
   ITEM_CLASSES = "flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-sm transition-colors cursor-pointer"
@@ -26,8 +26,18 @@ class Components::Ui::Button::Menu < Components::Ui::Button::Base
     end
   end
 
-  def item(title, href)
+  def link_item(title, href)
     a(href:, class: DEFAULT_ITEM_CLASSES) { title }
+  end
+
+  def dialog_item(title, dialog_id)
+    button(
+      type: "button",
+      class: DEFAULT_ITEM_CLASSES,
+      commandfor: dialog_id,
+      command: "show-modal",
+      data: { action: "details#close" }
+    ) { title }
   end
 
   def destroy_item(url)

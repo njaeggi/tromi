@@ -169,6 +169,7 @@ en:
     edit: "Edit"
     save: Save
     cancel: "Cancel"
+    close: "Close"
     timestamps: "Created %{created_at}, Last updated %{updated_at}"
     flash:
       created: "%{record} has been created."
@@ -189,6 +190,8 @@ en:
           title: "Materials"
         care:
           title: "Care"
+      care_label_dialog:
+        title: "Export care label"
     materials:
       form:
         details:
@@ -204,9 +207,9 @@ en:
       button:
         destroy:
           confirm: "Are you sure you want to delete this?"
-        menu:
-          destroy: "Delete…"
-          confirm: "Are you sure you want to delete this?"
+      dropdown:
+        destroy: "Delete…"
+        confirm: "Are you sure you want to delete this?"
       table:
         empty: "No entries found"
       form:
@@ -286,6 +289,9 @@ en:
         title: "Edit collection"
     products:
       show:
+        export:
+          title: "Export"
+          care_label: "Care label"
         stats:
           material_cost:
             title: "Material cost"

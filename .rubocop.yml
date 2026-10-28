@@ -52,6 +52,12 @@ Style/SymbolArray:
 Style/WordArray:
   EnforcedStyle: brackets
 
+# Table columns read better as uniform `{ it.attribute }` blocks
+Style/SymbolProc:
+  AllowedMethods:
+    - define_method
+    - column
+
 Style/EndlessMethod:
   EnforcedStyle: allow_single_line
 

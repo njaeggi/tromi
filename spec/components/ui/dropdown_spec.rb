@@ -2,12 +2,12 @@
 
 require "rails_helper"
 
-RSpec.describe Components::Ui::Button::Menu do
+RSpec.describe Components::Ui::Dropdown do
   context "with items" do
     subject(:html) do
       described_class.new(title: "New", icon: "plus").render_in(view_context) do |menu|
-        menu.item("Fabric", "/foo")
-        menu.item("Trim", "/bar")
+        menu.link_item("Fabric", "/foo")
+        menu.link_item("Trim", "/bar")
       end
     end
 
@@ -29,7 +29,7 @@ RSpec.describe Components::Ui::Button::Menu do
   context "without icon" do
     subject(:html) do
       described_class.new(title: "New").render_in(view_context) do |menu|
-        menu.item("Fabric", "/foo")
+        menu.link_item("Fabric", "/foo")
       end
     end
 
@@ -39,10 +39,27 @@ RSpec.describe Components::Ui::Button::Menu do
     end
   end
 
+  context "with dialog item" do
+    subject(:html) do
+      described_class.new(title: "Export").render_in(view_context) do |menu|
+        menu.dialog_item("Care label", "care-label-dialog")
+      end
+    end
+
+    it "renders button opening dialog" do
+      expect(page).to have_element(:button,
+                                   text: "Care label",
+                                   commandfor: "care-label-dialog",
+                                   command: "show-modal",
+                                   data: { action: "details#close" },
+                                   visible: false)
+    end
+  end
+
   context "without chevron" do
     subject(:html) do
       described_class.new(icon: "ellipsis", chevron: false).render_in(view_context) do |menu|
-        menu.item("Fabric", "/foo")
+        menu.link_item("Fabric", "/foo")
       end
     end
 

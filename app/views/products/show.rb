@@ -1,14 +1,6 @@
 # frozen_string_literal: true
 
 class Views::Products::Show < Views::Base
-  TABLE_HEADERS = [
-    "views.products.show.table.material",
-    "views.products.show.table.composition",
-    "views.products.show.table.quantity",
-    "views.products.show.table.cost_per_unit",
-    "views.products.show.table.cost"
-  ].freeze
-
   def initialize(product:)
     @product = product
   end
@@ -20,12 +12,9 @@ class Views::Products::Show < Views::Base
       back_path: collection_path(@product.collection),
       back_title: @product.collection.to_s
     ) do
-      Ui::Button::Edit(
-        edit_collection_product_path(@product.collection, @product), title: t("global.edit"), variant: :primary
-      )
-      Ui::Button::Menu(icon: "ellipsis", variant: :outline, chevron: false) do |menu|
-        menu.destroy_item(collection_product_path(@product.collection, @product))
-      end
+      render_export_button
+      render_edit_button
+      render_overflow_button
     end
 
     div(class: "flex flex-col gap-6") do
@@ -35,6 +24,26 @@ class Views::Products::Show < Views::Base
   end
 
   private
+
+  def render_export_button
+    Ui::Dropdown(title: t(".export.title"), icon: "file-down", variant: :outline) do |menu|
+      menu.dialog_item(t(".export.care_label"), Components::Products::CareLabelDialog::ID)
+    end
+
+    Components::Products::CareLabelDialog()
+  end
+
+  def render_edit_button
+    Ui::Button::Edit(
+      edit_collection_product_path(@product.collection, @product), title: t("global.edit"), variant: :primary
+    )
+  end
+
+  def render_overflow_button
+    Ui::Dropdown(icon: "ellipsis", variant: :outline, chevron: false) do |menu|
+      menu.destroy_item(collection_product_path(@product.collection, @product))
+    end
+  end
 
   def render_stats
     div(class: "grid grid-cols-2 gap-4 lg:grid-cols-4") do
@@ -51,17 +60,12 @@ class Views::Products::Show < Views::Base
   end
 
   def render_bill_of_materials
-    Ui::Table(@product.bill_of_materials, table_headers: TABLE_HEADERS) do |bill_of_material, table|
-      table.row do |row|
-        row.cell do
-          plain bill_of_material.name
-          div(class: "mt-0.5 text-xs text-muted") { bill_of_material.sku }
-        end
-        row.cell { bill_of_material.composition }
-        row.cell { value_with_unit(bill_of_material.quantity, bill_of_material.quantity_unit) }
-        row.cell { currency_per_unit(bill_of_material.unit_cost, bill_of_material.quantity_unit) }
-        row.cell { number_to_currency(bill_of_material.cost) }
-      end
+    Ui::Table(@product.bill_of_materials) do |table|
+      table.column(t(".table.material")) { Ui::NameWithSku(it) }
+      table.column(t(".table.composition")) { it.composition }
+      table.column(t(".table.quantity")) { value_with_unit(it.quantity, it.quantity_unit) }
+      table.column(t(".table.cost_per_unit")) { currency_per_unit(it.unit_cost, it.quantity_unit) }
+      table.column(t(".table.cost")) { number_to_currency(it.cost) }
     end
   end
 end

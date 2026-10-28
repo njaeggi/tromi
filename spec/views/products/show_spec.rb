@@ -34,6 +34,12 @@ RSpec.describe Views::Products::Show do
     )
   end
 
+  it "renders export menu" do
+    expect(page).to have_selector("details summary", text: "Export")
+    expect(page).to have_element(:button, text: "Care label", commandfor: "care-label-dialog", visible: false)
+    expect(page).to have_element(:dialog, id: "care-label-dialog", visible: false)
+  end
+
   it "renders stats" do
     expect(page).to have_selector("section", exact_text: "Material costCHF 26.99")
     expect(page).to have_selector("section", exact_text: "LineUnisex")

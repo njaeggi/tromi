@@ -1,13 +1,6 @@
 # frozen_string_literal: true
 
 class Views::Collections::Index < Views::Base
-  TABLE_HEADERS = [
-    "views.collections.index.table.collection",
-    "views.collections.index.table.edition",
-    "views.collections.index.table.products",
-    nil
-  ].freeze
-
   def initialize(collections:)
     @collections = collections
   end
@@ -23,19 +16,13 @@ class Views::Collections::Index < Views::Base
   private
 
   def render_table
-    Ui::Table(@collections, table_headers: TABLE_HEADERS) do |collection, table|
-      table.row(href: collection_path(collection)) do |row|
-        row.cell { collection.name }
+    Ui::Table(@collections, href: -> { collection_path(it) }) do |table|
+      table.column(t(".table.collection")) { it.name }
+      table.column(t(".table.edition")) { it.edition }
+      table.column(t(".table.products")) { it.products_count }
 
-        row.cell { collection.edition }
-
-        row.cell { collection.products_count }
-
-        row.cell(class: "w-px") do
-          span(class: "flex justify-end text-muted transition-colors group-hover:text-secondary") do
-            render PhlexIcons::Icon.new("chevron-right", class: "size-4")
-          end
-        end
+      table.column(class: "w-px") do
+        render PhlexIcons::Icon.new("chevron-right", class: "size-4")
       end
     end
   end

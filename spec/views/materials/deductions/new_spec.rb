@@ -9,8 +9,8 @@ RSpec.describe Views::Materials::Deductions::New do
   end
 
   it "renders material with current quantity" do
-    expect(page).to have_selector("h1", text: "Black Washed Denim")
-    expect(page).to have_text(material.sku)
+    expect(page).to have_selector("div", exact_text: "Black Washed Denim")
+    expect(page).to have_selector("div", exact_text: material.sku)
     expect(page).to have_text("12.5 m")
   end
 

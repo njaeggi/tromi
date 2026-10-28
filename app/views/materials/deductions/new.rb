@@ -19,8 +19,7 @@ class Views::Materials::Deductions::New < Views::Base
 
   def render_material
     div(class: "rounded-corner p-4 sm:p-5") do
-      h1(class: "mt-1 text-xl font-semibold tracking-tight") { @material.name }
-      div(class: "mt-0.5 text-xs text-muted") { @material.sku }
+      Ui::NameWithSku(@material)
 
       div(class: "mt-5 text-sm text-muted") { @material.class.human_attribute_name(:quantity) }
       div(class: "text-2xl font-semibold tabular-nums sm:text-3xl") do

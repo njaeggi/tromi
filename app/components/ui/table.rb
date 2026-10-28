@@ -5,25 +5,40 @@ class Components::Ui::Table < Components::Base
   HEADER_CELL_CLASSES = "whitespace-nowrap border-b border-border px-3 py-2.5 text-xs font-medium uppercase " \
                         "tracking-wider text-muted sm:px-5"
 
+  ROW_CLASSES = "group transition-colors not-last:*:border-b *:border-border/60 hover:bg-border/60 " \
+                "focus-within:bg-border/40"
+  CELL_CLASSES = "px-3 py-2.5 sm:px-5 sm:py-3"
+  CELL_LINK_CLASSES = "#{CELL_CLASSES} block".freeze
+  ACTIONS_CLASSES = "flex items-center justify-end gap-1"
+
   EMPTY_ROW_CLASSES = "px-5 py-16 text-center"
   EMPTY_ROW_ICON_CLASSES = "mx-auto mb-3 grid size-10 place-items-center rounded-full bg-background text-muted"
 
-  def initialize(records, table_headers: [])
+  Column = Data.define(:header, :html_options, :content, :actions)
+
+  def initialize(records, href: nil)
     @records = records
-    @table_headers = table_headers
+    @href = href
+    @columns = []
   end
 
   def view_template(&)
+    vanish(self, &)
+
     div(class: "rounded-corner w-full overflow-x-auto") do
       table(class: TABLE_CLASSES) do
         render_head
-        render_body(&)
+        render_body
       end
     end
   end
 
-  def row(href: nil, **html_options, &)
-    render Row.new(href:, **html_options), &
+  def column(header = nil, **html_options, &content)
+    @columns << Column.new(header:, html_options:, content:, actions: false)
+  end
+
+  def actions(&content)
+    @columns << Column.new(header: nil, html_options: {}, content:, actions: true)
   end
 
   private
@@ -31,35 +46,59 @@ class Components::Ui::Table < Components::Base
   def render_head
     thead(class: "bg-background/60") do
       tr do
-        @table_headers.each do |header|
-          header ? th(class: HEADER_CELL_CLASSES) { t(header) } : th(class: [HEADER_CELL_CLASSES, "w-px"])
+        @columns.each do |column|
+          next th(class: [HEADER_CELL_CLASSES, "w-px"]) unless column.header
+
+          th(class: HEADER_CELL_CLASSES) { column.header }
         end
       end
     end
   end
 
-  def render_body(&)
+  def render_body
     tbody do
-      if @records.any?
-        @records.each { |record| yield(record, self) }
-      else
-        render_empty_row
+      next render_empty_row if @records.none?
+
+      @records.each do |record|
+        tr(class: ROW_CLASSES) { @columns.each { |column| render_cell(column, record) } }
       end
     end
   end
 
+  def render_cell(column, record)
+    if column.actions
+      render_actions_cell(column, record)
+    elsif @href
+      render_link_cell(column, record)
+    else
+      render_plain_cell(column, record)
+    end
+  end
+
+  def render_actions_cell(column, record)
+    td(class: [CELL_CLASSES, "whitespace-nowrap"]) do
+      div(class: ACTIONS_CLASSES) { column.content.call(record) }
+    end
+  end
+
+  def render_link_cell(column, record)
+    td(**column.html_options) do
+      a(href: @href.call(record), class: CELL_LINK_CLASSES) { column.content.call(record) }
+    end
+  end
+
+  def render_plain_cell(column, record)
+    td(**mix({ class: CELL_CLASSES }, column.html_options)) { column.content.call(record) }
+  end
+
   def render_empty_row
     tr do
-      td(colspan: column_count, class: EMPTY_ROW_CLASSES) do
+      td(colspan: @columns.size, class: EMPTY_ROW_CLASSES) do
         div(class: EMPTY_ROW_ICON_CLASSES) do
           span(class: "size-5") { render PhlexIcons::Icon.new("inbox") }
         end
         p(class: "text-sm text-muted") { t(".empty") }
       end
     end
-  end
-
-  def column_count
-    @table_headers.size
   end
 end

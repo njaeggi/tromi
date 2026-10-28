@@ -1,13 +1,6 @@
 # frozen_string_literal: true
 
 class Views::Materials::Index < Views::Base
-  TABLE_HEADERS = [
-    "views.materials.index.table.material",
-    "views.materials.index.table.quantity",
-    "views.materials.index.table.cost_per_unit",
-    nil
-  ].freeze
-
   def initialize(materials:)
     @materials = materials
   end
@@ -34,35 +27,30 @@ class Views::Materials::Index < Views::Base
   end
 
   def render_new_material_button
-    Ui::Button::Menu(title: t("global.new"), icon: "plus") do |menu|
+    Ui::Dropdown(title: t("global.new"), icon: "plus") do |menu|
       Material::TYPES.each do |type|
-        menu.item(type.constantize.model_name.human, new_material_path(type:))
+        menu.link_item(type.constantize.model_name.human, new_material_path(type:))
       end
     end
   end
 
   def render_table
-    Ui::Table(@materials, table_headers: TABLE_HEADERS) do |material, table|
-      table.row(href: material_path(material)) do |row|
-        row.cell do
-          div { material.name }
-          div(class: "mt-0.5 text-xs text-muted") { material.sku }
-        end
+    Ui::Table(@materials, href: -> { material_path(it) }) do |table|
+      table.column(t(".table.material")) { Ui::NameWithSku(it) }
+      table.column(t(".table.quantity")) { value_with_unit(it.quantity, it.quantity_unit) }
+      table.column(t(".table.cost_per_unit")) { currency_per_unit(it.unit_cost, it.quantity_unit) }
 
-        row.cell { value_with_unit(material.quantity, material.quantity_unit) }
+      table.actions { render_actions(it) }
+    end
+  end
 
-        row.cell { currency_per_unit(material.unit_cost, material.quantity_unit) }
-
-        row.group_cell do
-          Ui::Button::Navigate(
-            material_qr_code_path(material), icon: "qr-code", variant: :plain, data: { turbo: "false" }
-          )
-          Ui::Button::Edit(edit_material_path(material), variant: :plain)
-          Ui::Button::Menu(icon: "ellipsis", variant: :plain, chevron: false) do |menu|
-            menu.destroy_item(material_path(material))
-          end
-        end
-      end
+  def render_actions(material)
+    Ui::Button::Navigate(
+      material_qr_code_path(material), icon: "qr-code", variant: :plain, data: { turbo: "false" }
+    )
+    Ui::Button::Edit(edit_material_path(material), variant: :plain)
+    Ui::Dropdown(icon: "ellipsis", variant: :plain, chevron: false) do |menu|
+      menu.destroy_item(material_path(material))
     end
   end
 end

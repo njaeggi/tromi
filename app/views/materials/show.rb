@@ -13,7 +13,7 @@ class Views::Materials::Show < Views::Base
       back_title: t("layout.menu.materials")
     ) do
       Ui::Button::Edit(edit_material_path(@material), title: t("global.edit"), variant: :primary)
-      Ui::Button::Menu(icon: "ellipsis", variant: :outline, chevron: false) do |menu|
+      Ui::Dropdown(icon: "ellipsis", variant: :outline, chevron: false) do |menu|
         menu.destroy_item(material_path(@material))
       end
     end

@@ -20,16 +20,6 @@ RSpec.describe Components::Ui::Card do
     end
   end
 
-  context "with footer" do
-    subject(:html) do
-      described_class.new(title: "Stock", footer: "Last updated today").render_in(view_context) { "Card body" }
-    end
-
-    it "renders footer" do
-      expect(page).to have_selector("section footer", exact_text: "Last updated today")
-    end
-  end
-
   context "without subtitle" do
     subject(:html) do
       described_class.new(title: "Stock").render_in(view_context) { "Card body" }
