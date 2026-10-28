@@ -11,7 +11,7 @@ class Materials::DeductionsController < ApplicationController
     quantity_log = material.deduct(quantity_param, user: Current.user)
 
     if quantity_log.persisted?
-      redirect_to deduct_path(material), notice: t(".success", quantity: quantity_log.quantity)
+      redirect_to material_deduct_path(material), notice: t(".success", quantity: quantity_log.quantity)
     else
       render Views::Materials::Deductions::New.new(material:, quantity_log:), status: :unprocessable_content
     end

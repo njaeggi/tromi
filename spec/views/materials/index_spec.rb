@@ -31,7 +31,7 @@ RSpec.describe Views::Materials::Index do
   end
 
   it "renders bulk qr code download button" do
-    expect(page).to have_element(:a, href: material_qr_codes_path, data: { turbo: "false" }, text: "QR codes")
+    expect(page).to have_element(:a, href: qr_codes_materials_path, data: { turbo: "false" }, text: "QR codes")
   end
 
   it "renders qr code download button in action cell" do

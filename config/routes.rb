@@ -3,15 +3,22 @@
 Rails.application.routes.draw do
   resource :session
   resources :collections do
-    resources :products, except: :index
+    resources :products, except: :index do
+      resource :care_label, only: :show, module: :products
+    end
   end
   resource :settings, only: [:edit, :update]
 
-  get "materials/:material_id/deduct" => "materials/deductions#new", as: :deduct
-  post "materials/:material_id/deduct" => "materials/deductions#create"
-  get "materials/qr_codes" => "materials/qr_codes#index", as: :material_qr_codes
-  get "materials/:material_id/qr_code" => "materials/qr_codes#show", as: :material_qr_code
-  resources :materials
+  resources :materials do
+    get :qr_codes, on: :collection, to: "materials/qr_codes#index"
+
+    scope module: :materials do
+      resource :qr_code, only: :show
+      # Printed on the QR codes, keep the path stable
+      get :deduct, to: "deductions#new"
+      post :deduct, to: "deductions#create"
+    end
+  end
 
   get "up" => "rails/health#show", as: :rails_health_check
 

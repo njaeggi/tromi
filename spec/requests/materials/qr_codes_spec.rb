@@ -12,7 +12,7 @@ RSpec.describe "Materials::QrCodes", type: :request do
   context "unauthorized" do
     describe "GET#index" do
       it "redirects to sign" do
-        get material_qr_codes_path
+        get qr_codes_materials_path
 
         expect(response).to redirect_to(new_session_path)
       end
@@ -37,7 +37,7 @@ RSpec.describe "Materials::QrCodes", type: :request do
         fabric
         ribbon
 
-        get material_qr_codes_path
+        get qr_codes_materials_path
 
         expect(response).to have_http_status(:success)
         expect(response.media_type).to eq "application/pdf"

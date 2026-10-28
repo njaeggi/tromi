@@ -11,6 +11,10 @@ module PdfHelper
 
   def page_count = PDF::Inspector::Page.analyze(rendered_pdf).pages.size
 
+  def page_size_in_mm(page = 1)
+    PDF::Inspector::Page.analyze(rendered_pdf).pages[page - 1][:size].map { |points| (points / 72 * 25.4).round(1) }
+  end
+
   private
 
   def rendered_pdf = pdf.respond_to?(:render) ? pdf.render : pdf

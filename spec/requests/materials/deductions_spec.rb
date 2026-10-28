@@ -8,7 +8,7 @@ RSpec.describe "Materials::Deductions", type: :request do
 
   context "unauthorized" do
     it "redirects to sign in" do
-      get deduct_path(fabric)
+      get material_deduct_path(fabric)
 
       expect(response).to redirect_to(new_session_path)
     end
@@ -21,7 +21,7 @@ RSpec.describe "Materials::Deductions", type: :request do
 
     describe "GET#new" do
       it "renders form without navigation" do
-        get deduct_path(fabric)
+        get material_deduct_path(fabric)
 
         expect(response).to have_http_status(:success)
         expect(response.body).to include(fabric.name)
@@ -33,7 +33,7 @@ RSpec.describe "Materials::Deductions", type: :request do
     describe "POST#create" do
       it "logs deduction and decreases quantity" do
         expect do
-          post deduct_path(fabric), params: { material_quantity_log: { quantity: "2.5" } }
+          post material_deduct_path(fabric), params: { material_quantity_log: { quantity: "2.5" } }
         end.to change(Material::QuantityLog, :count).by(1)
                                                     .and change { fabric.reload.quantity }.by(-2.5)
 
@@ -41,7 +41,7 @@ RSpec.describe "Materials::Deductions", type: :request do
 
         expect(last_log.user).to eq user
         expect(last_log.material).to eq fabric
-        expect(response).to redirect_to(deduct_path(fabric))
+        expect(response).to redirect_to(material_deduct_path(fabric))
 
         follow_redirect!
 
@@ -50,7 +50,7 @@ RSpec.describe "Materials::Deductions", type: :request do
 
       it "renders form again with unprocessable content if invalid" do
         expect do
-          post deduct_path(fabric), params: { material_quantity_log: { quantity: "11" } }
+          post material_deduct_path(fabric), params: { material_quantity_log: { quantity: "11" } }
         end.not_to change(Material::QuantityLog, :count)
 
         expect(response).to have_http_status(:unprocessable_content)

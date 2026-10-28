@@ -15,7 +15,7 @@ RSpec.describe Views::Materials::Deductions::New do
   end
 
   it "renders deduction form" do
-    expect(page).to have_element(:form, action: deduct_path(material))
+    expect(page).to have_element(:form, action: material_deduct_path(material))
     expect(page).to have_field("Quantity to deduct", type: "number")
     expect(page).to have_selector("div.input-field span", exact_text: "m")
     expect(page).to have_button("Deduct")

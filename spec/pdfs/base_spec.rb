@@ -14,7 +14,7 @@ RSpec.describe Pdfs::Base do
   subject(:pdf) { pdf_class.new }
 
   it "renders pdf as A4" do
-    expect(PDF::Inspector::Page.analyze(pdf.render).pages.first[:size]).to eq [595.28, 841.89]
+    expect(page_size_in_mm).to eq [210, 297]
   end
 
   it "starts text at default margin" do

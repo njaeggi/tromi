@@ -18,7 +18,7 @@ class Views::Materials::Index < Views::Base
 
   def render_qr_codes_button
     Ui::Button(
-      href: material_qr_codes_path,
+      href: qr_codes_materials_path,
       title: t(".qr_codes"),
       icon: "qr-code",
       variant: :outline,
