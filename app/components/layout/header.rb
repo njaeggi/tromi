@@ -14,8 +14,8 @@ class Components::Layout::Header < Components::Base
         end
 
         nav(class: "flex items-center gap-3") do
-          Ui::Button::Action(
-            session_path,
+          Ui::Button(
+            href: session_path,
             title: t("layout.header.sign_out"),
             icon: "log-out",
             method: :delete,

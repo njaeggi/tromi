@@ -34,8 +34,8 @@ class Views::Products::Show < Views::Base
   end
 
   def render_edit_button
-    Ui::Button::Edit(
-      edit_collection_product_path(@product.collection, @product), title: t("global.edit"), variant: :primary
+    Ui::Button(
+      href: edit_collection_product_path(@product.collection, @product), title: t("global.edit"), icon: "pencil"
     )
   end
 

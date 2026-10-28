@@ -21,8 +21,9 @@ RSpec.describe Views::Collections::Show do
   end
 
   it "renders action buttons" do
-    expect(page).to have_link(href: edit_collection_path(collection))
-    expect(page).to have_element(:form, method: "post", action: collection_path(collection))
+    expect(page).to have_link("Edit", href: edit_collection_path(collection))
+    expect(page).to have_element(:form, method: "post", action: collection_path(collection), visible: false)
+    expect(page).to have_button("Delete…", visible: false)
     expect(page).to have_link("New product", href: new_collection_product_path(collection))
   end
 

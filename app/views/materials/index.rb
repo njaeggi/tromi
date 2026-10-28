@@ -17,8 +17,8 @@ class Views::Materials::Index < Views::Base
   private
 
   def render_qr_codes_button
-    Ui::Button::Navigate(
-      material_qr_codes_path,
+    Ui::Button(
+      href: material_qr_codes_path,
       title: t(".qr_codes"),
       icon: "qr-code",
       variant: :outline,
@@ -45,10 +45,8 @@ class Views::Materials::Index < Views::Base
   end
 
   def render_actions(material)
-    Ui::Button::Navigate(
-      material_qr_code_path(material), icon: "qr-code", variant: :plain, data: { turbo: "false" }
-    )
-    Ui::Button::Edit(edit_material_path(material), variant: :plain)
+    Ui::Button(href: material_qr_code_path(material), icon: "qr-code", variant: :plain, data: { turbo: "false" })
+    Ui::Button(href: edit_material_path(material), icon: "pencil", variant: :plain)
     Ui::Dropdown(icon: "ellipsis", variant: :plain, chevron: false) do |menu|
       menu.destroy_item(material_path(material))
     end

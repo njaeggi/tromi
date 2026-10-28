@@ -12,9 +12,11 @@ class Views::Collections::Show < Views::Base
       back_path: collections_path,
       back_title: t("layout.menu.collections")
     ) do
-      Ui::Button::Edit(edit_collection_path(@collection))
-      Ui::Button::Destroy(collection_path(@collection))
-      Ui::Button::Navigate(new_collection_product_path(@collection), title: t(".new_product"), icon: "plus")
+      Ui::Button(href: edit_collection_path(@collection), title: t("global.edit"), icon: "pencil", variant: :outline)
+      Ui::Button(href: new_collection_product_path(@collection), title: t(".new_product"), icon: "plus")
+      Ui::Dropdown(icon: "ellipsis", variant: :outline, chevron: false) do |menu|
+        menu.destroy_item(collection_path(@collection))
+      end
     end
 
     render_table
@@ -28,7 +30,7 @@ class Views::Collections::Show < Views::Base
       table.column(t(".table.material_cost")) { number_to_currency(it.material_cost) }
 
       table.actions do |product|
-        Ui::Button::Edit(edit_collection_product_path(@collection, product), variant: :plain)
+        Ui::Button(href: edit_collection_product_path(@collection, product), icon: "pencil", variant: :plain)
         Ui::Dropdown(icon: "ellipsis", variant: :plain, chevron: false) do |menu|
           menu.destroy_item(collection_product_path(@collection, product))
         end

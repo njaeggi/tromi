@@ -7,7 +7,7 @@ class Views::Collections::Index < Views::Base
 
   def view_template
     Ui::PageHeader(title: t(".title")) do
-      Ui::Button::Navigate(new_collection_path, title: t("global.new"), icon: "plus")
+      Ui::Button(href: new_collection_path, title: t("global.new"), icon: "plus")
     end
 
     render_table

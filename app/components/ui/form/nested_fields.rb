@@ -27,8 +27,11 @@ class Components::Ui::Form::NestedFields < Components::Base
         end
       end
 
-      Ui::Button::Plain(
-        title: @add_title, icon: "plus", variant: :outline, class: "self-start",
+      Ui::Button(
+        title: @add_title,
+        icon: "plus",
+        variant: :outline,
+        class: "self-start",
         data: { action: "nested-form#add" }
       )
     end
@@ -44,8 +47,10 @@ class Components::Ui::Form::NestedFields < Components::Base
       div(class: "flex-1") { yield nested_form }
       nested_form.hidden_field :_destroy, data: { nested_form_destroy: true } if record.persisted?
 
-      Ui::Button::Plain(
-        icon: "trash-2", variant: :outline, class: "mt-5.5 h-9 sm:mt-6.5 sm:h-10",
+      Ui::Button(
+        icon: "trash-2",
+        variant: :outline,
+        class: "mt-5.5 h-9 sm:mt-6.5 sm:h-10",
         data: { action: "nested-form#remove" }
       )
     end

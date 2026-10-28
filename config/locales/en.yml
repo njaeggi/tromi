@@ -170,6 +170,7 @@ en:
     save: Save
     cancel: "Cancel"
     close: "Close"
+    confirm_destroy: "Are you sure you want to delete this?"
     timestamps: "Created %{created_at}, Last updated %{updated_at}"
     flash:
       created: "%{record} has been created."
@@ -204,12 +205,8 @@ en:
           title: "Sourcing"
           supplier_sku_hint: "The supplier's article number for this material, used when ordering."
     ui:
-      button:
-        destroy:
-          confirm: "Are you sure you want to delete this?"
       dropdown:
         destroy: "Delete…"
-        confirm: "Are you sure you want to delete this?"
       table:
         empty: "No entries found"
       form:

@@ -115,11 +115,11 @@ class Components::Ui::Form < Components::Base
   end
 
   def cancel(title, href)
-    Ui::Button::Navigate(href, title:, variant: :outline)
+    Ui::Button(href:, title:, variant: :outline)
   end
 
   def submit(title, **)
-    Ui::Button::Submit(title:, **)
+    Ui::Button(title:, type: "submit", **)
   end
 
   private

@@ -40,11 +40,7 @@ class Components::Ui::Dialog < Components::Base
         p(class: "mt-0.5 text-xs text-muted") { @subtitle } if @subtitle
       end
 
-      Ui::Button::Plain(
-        icon: "x",
-        variant: :plain,
-        data: { action: "dialog#close" }
-      )
+      Ui::Button(icon: "x", variant: :plain, data: { action: "dialog#close" })
     end
   end
 end

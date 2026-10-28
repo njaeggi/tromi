@@ -11,7 +11,7 @@ class Components::Ui::PageHeader < Components::Base
 
   def view_template(&)
     header(**mix({ class: "mb-6" }, @html_options)) do
-      Ui::Button::Back(@back_path, title: @back_title, class: "mb-2") if @back_path
+      Ui::Button(href: @back_path, title: @back_title, icon: "arrow-left", variant: :plain, class: "mb-2") if @back_path
 
       div(class: "flex items-end justify-between gap-4") do
         div do
