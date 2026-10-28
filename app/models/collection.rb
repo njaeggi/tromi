@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Collection < ApplicationRecord
-  has_many :products, dependent: :restrict_with_error
+  has_many :products, dependent: :destroy
 
   validates :name, :code, presence: true
   validates :code, uniqueness: true

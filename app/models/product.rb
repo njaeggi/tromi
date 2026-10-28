@@ -8,7 +8,7 @@ class Product < ApplicationRecord
   belongs_to :collection, counter_cache: true
 
   has_many :bill_of_materials, -> { order(:position) }, inverse_of: :product,
-                                                        dependent: :destroy
+                                                        dependent: :delete_all
   has_many :materials, through: :bill_of_materials
 
   accepts_nested_attributes_for :bill_of_materials,

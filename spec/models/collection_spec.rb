@@ -52,13 +52,14 @@ RSpec.describe Collection, type: :model do
   end
 
   describe "#destroy" do
-    it "is prevent if collection with products" do
-      create(:product, collection:)
+    it "destroys products with bill of materials" do
+      create_list(:bill_of_material, 6, product: create(:product, collection:))
+      create_list(:bill_of_material, 2, product: create(:product, collection:))
 
-      expect { collection.destroy }.not_to change(Collection, :count)
-      expect(collection.errors.full_messages).to eq [
-        "Cannot be deleted because it is still referenced by products."
-      ]
+      expect { collection.destroy }
+        .to change(Collection, :count).by(-1)
+        .and change(Product, :count).by(-2)
+        .and change(BillOfMaterial, :count).by(-8)
     end
   end
 end
