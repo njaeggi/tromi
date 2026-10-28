@@ -193,6 +193,7 @@ en:
           title: "Care"
       care_label_dialog:
         title: "Export care label"
+        download: "Download PDF"
     materials:
       form:
         details:

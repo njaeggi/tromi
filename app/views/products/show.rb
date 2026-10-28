@@ -30,7 +30,7 @@ class Views::Products::Show < Views::Base
       menu.dialog_item(t(".export.care_label"), Components::Products::CareLabelDialog::ID)
     end
 
-    Components::Products::CareLabelDialog()
+    Components::Products::CareLabelDialog(product: @product)
   end
 
   def render_edit_button
