@@ -15,7 +15,7 @@ class Pdfs::Products::CareLabel::Front < Pdfs::Base
   DIVIDER_WIDTH = 12.mm
   DIVIDER_THICKNESS = 1
 
-  def initialize(document, product, height: MIN_HEIGHT, size: "X")
+  def initialize(document, product, size:, height: MIN_HEIGHT)
     @document = document
     @product = product
     @height = [height, MIN_HEIGHT].max

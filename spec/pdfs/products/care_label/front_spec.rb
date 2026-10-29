@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe Pdfs::Products::CareLabel::Front do
-  subject(:pdf) { described_class.new(document, product, height:) }
+  subject(:pdf) { described_class.new(document, product, size: "M", height:) }
 
   let(:document) { Prawn::Document.new(page_size: [40.mm, 200.mm], margin: 4.mm) }
   let(:product) { build(:product, sku: "PRODUCT-1") }
@@ -14,7 +14,7 @@ RSpec.describe Pdfs::Products::CareLabel::Front do
       [15, 494, "FALL/WINTER"],
       [45, 484, "2019"],
       [40, 472, "“LARRY”"],
-      [35, 402, "SIZE X"],
+      [34, 402, "SIZE M"],
       [39, 385, "MADE IN"],
       [27, 377, "SWITZERLAND"],
       [36, 360, "PRODUCT-1"]
@@ -29,7 +29,7 @@ RSpec.describe Pdfs::Products::CareLabel::Front do
         [15, 423, "FALL/WINTER"],
         [45, 413, "2019"],
         [40, 401, "“LARRY”"],
-        [35, 260, "SIZE X"],
+        [34, 260, "SIZE M"],
         [39, 243, "MADE IN"],
         [27, 235, "SWITZERLAND"],
         [36, 219, "PRODUCT-1"]

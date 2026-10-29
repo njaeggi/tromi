@@ -6,14 +6,15 @@ class Pdfs::Products::CareLabel < Pdfs::Base
 
   FOLD_GAP = 20.mm
 
-  def initialize(product)
+  def initialize(product, size:)
     @product = product
+    @size = size
   end
 
   def pdf_template
     Back.new(document, @product).pdf_template
     move_down FOLD_GAP
-    Front.new(document, @product, height: back_section_height).pdf_template
+    Front.new(document, @product, size: @size, height: back_section_height).pdf_template
   end
 
   private
