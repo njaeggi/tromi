@@ -9,4 +9,6 @@ RSpec.describe Pdfs::Products::CareLabel do
     expect(page_count).to eq 1
     expect(page_size_in_mm).to eq [40, 200]
   end
+
+  # TODO: Add specs for full care label after each segment has been implemented
 end

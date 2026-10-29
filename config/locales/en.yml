@@ -329,6 +329,12 @@ en:
   settings:
     update:
       success: "Settings have been saved."
+  pdfs:
+    products:
+      care_label:
+        front:
+          made_in: "Made in"
+          size: "Size %{size}"
   sessions:
     create:
       invalid_credentials: "Try another email address or password."

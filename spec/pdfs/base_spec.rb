@@ -30,4 +30,37 @@ RSpec.describe Pdfs::Base do
   it "raises without pdf template" do
     expect { Class.new(Pdfs::Base).new.render }.to raise_error(NotImplementedError)
   end
+
+  describe "#text" do
+    let(:pdf_class) do
+      Class.new(Pdfs::Base) do
+        def pdf_template
+          text "Summer Nights"
+          text "Autumn Winter Nights", split_words: true
+        end
+      end
+    end
+
+    it "splits words only with split_words" do
+      expect(pdf_text).to eq "Summer Nights\nAutumn\nWinter\nNights"
+    end
+  end
+
+  describe "#t" do
+    let(:pdf_class) do
+      Class.new(Pdfs::Base) do
+        def pdf_template
+          text t(".size", size: "M")
+        end
+      end
+    end
+
+    before do
+      stub_const("Pdfs::Products::CareLabel::Front", pdf_class)
+    end
+
+    it "scopes relative keys to class" do
+      expect(pdf_text).to eq "Size M"
+    end
+  end
 end
