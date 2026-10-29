@@ -9,7 +9,9 @@ class Products::CareLabelsController < ApplicationController
 
   private
 
-  def product = @product ||= collection.products.find(params.expect(:product_id))
+  def product
+    @product ||= collection.products.includes(bill_of_materials: :material).find(params.expect(:product_id))
+  end
 
   def collection = @collection ||= Collection.find(params.expect(:collection_id))
 end

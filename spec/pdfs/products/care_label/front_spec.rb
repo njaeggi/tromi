@@ -5,19 +5,19 @@ require "rails_helper"
 RSpec.describe Pdfs::Products::CareLabel::Front do
   subject(:pdf) { described_class.new(document, product, height:) }
 
-  let(:document) { Pdfs::Products::CareLabel.new(product).document }
+  let(:document) { Prawn::Document.new(page_size: [40.mm, 200.mm], margin: 4.mm) }
   let(:product) { build(:product, sku: "PRODUCT-1") }
   let(:height) { described_class::MIN_HEIGHT }
 
   it "renders care label front" do
     expect(text_with_position).to eq [
-      [15, 466, "FALL/WINTER"],
-      [45, 455, "2019"],
-      [40, 444, "“LARRY”"],
-      [35, 345, "SIZE X"],
-      [39, 328, "MADE IN"],
-      [27, 320, "SWITZERLAND"],
-      [36, 304, "PRODUCT-1"]
+      [15, 494, "FALL/WINTER"],
+      [45, 484, "2019"],
+      [40, 472, "“LARRY”"],
+      [35, 402, "SIZE X"],
+      [39, 385, "MADE IN"],
+      [27, 377, "SWITZERLAND"],
+      [36, 360, "PRODUCT-1"]
     ]
   end
 

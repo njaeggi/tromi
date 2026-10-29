@@ -4,6 +4,8 @@ class Pdfs::Base
   include Prawn::View
 
   PAGE_MARGIN = 36
+  # Largest page size allowed by PDF without page breaks
+  MAX_PAGE_HEIGHT = 14_400
 
   def render
     @render ||= begin
@@ -18,6 +20,12 @@ class Pdfs::Base
 
   def document
     @document ||= Prawn::Document.new(**document_options)
+  end
+
+  def height
+    top = y
+    pdf_template
+    top - y
   end
 
   def text(string, split_words: false, **)
