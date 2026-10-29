@@ -20,13 +20,23 @@ class Pdfs::Base
     @document ||= Prawn::Document.new(**document_options)
   end
 
-  def text(string, **) = document.text(printable(string), **)
+  def text(string, split_words: false, **)
+    string = printable(string)
+    string = split_string(string) if split_words
+    document.text(string, **)
+  end
+
   def text_box(string, **) = document.text_box(printable(string), **)
   def draw_text(string, **) = document.draw_text(printable(string), **)
 
   private
 
-  def document_options = { page_size: "A4", margin: PAGE_MARGIN }
+  # This just copies behviour of lazy translations of rails so that
+  # translation keys starting with "." are scoped to the class
+  def t(key, **)
+    key = "#{self.class.name.underscore.tr('/', '.')}#{key}" if key.start_with?(".")
+    I18n.t(key, **)
+  end
 
   # The built-in PDF fonts only support Windows-1252
   # Any other character will be replaced to prevent issues
@@ -34,4 +44,8 @@ class Pdfs::Base
   def printable(string)
     string.to_s.encode("Windows-1252", undef: :replace, invalid: :replace, replace: "?").encode("UTF-8")
   end
+
+  def split_string(string) = string.split.join("\n")
+
+  def document_options = { page_size: "A4", margin: PAGE_MARGIN }
 end
