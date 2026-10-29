@@ -46,6 +46,20 @@ RSpec.describe Pdfs::Base do
     end
   end
 
+  describe "#height" do
+    let(:pdf_class) do
+      Class.new(Pdfs::Base) do
+        def pdf_template
+          move_down 50
+        end
+      end
+    end
+
+    it "returns rendered height" do
+      expect(pdf.height).to eq 50
+    end
+  end
+
   describe "#t" do
     let(:pdf_class) do
       Class.new(Pdfs::Base) do
