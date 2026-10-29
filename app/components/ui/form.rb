@@ -78,6 +78,10 @@ class Components::Ui::Form < Components::Base
     field_for(Components::Ui::Form::SelectField, attribute, choices:, **)
   end
 
+  def toggle_group_field(attribute, options, **)
+    field_for(Components::Ui::Form::ToggleGroupField, attribute, options:, **)
+  end
+
   def country_select_field(attribute, **)
     select_field(attribute, country_select_options, **)
   end

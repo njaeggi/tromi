@@ -2,6 +2,7 @@
 
 class Product < ApplicationRecord
   LINE_VALUES = ["M", "W", "U", "K", "A"].freeze
+  SIZES = ["XXS", "XS", "S", "M", "L", "XL", "XXL"].freeze
 
   enum :line, LINE_VALUES.index_by(&:itself), prefix: true, validate: { allow_nil: true }
 

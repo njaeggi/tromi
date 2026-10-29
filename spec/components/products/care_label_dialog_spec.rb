@@ -10,11 +10,28 @@ RSpec.describe Components::Products::CareLabelDialog do
   it "renders dialog" do
     expect(page).to have_element(:dialog, id: "care-label-dialog", data: { controller: "dialog" }, visible: false)
     expect(page).to have_element(:p, text: "Denim Jacket (PRODUCT-123)", visible: false)
-    expect(page).to have_button("Cancel", visible: false)
     expect(page).to have_element(:button, text: "Cancel", data: { action: "dialog#close" }, visible: false)
-    expect(page).to have_link(
-      "Download PDF", href: collection_product_care_label_path(product.collection, product), visible: false
-    )
-    expect(page).to have_element(:a, text: "Download PDF", data: { turbo: "false" }, visible: false)
+  end
+
+  it "renders size form" do
+    expect(page).to have_element(:form, id: "care-label-form",
+                                        action: collection_product_care_label_path(product.collection, product),
+                                        method: "get",
+                                        data: { turbo: "false" },
+                                        visible: false)
+
+    expect(page).to have_element(:legend, text: "Size", visible: false)
+    expect(page).to have_element(:input, name: "size", count: 7, visible: false)
+    expect(page).to have_field("XXS", type: "radio", with: "XXS", visible: false, checked: true)
+    expect(page).to have_field("XS", type: "radio", with: "XS", visible: false)
+    expect(page).to have_field("S", type: "radio", with: "S", visible: false)
+    expect(page).to have_field("M", type: "radio", with: "M", visible: false)
+    expect(page).to have_field("L", type: "radio", with: "L", visible: false)
+    expect(page).to have_field("XL", type: "radio", with: "XL", visible: false)
+    expect(page).to have_field("XXL", type: "radio", with: "XXL", visible: false)
+
+    expect(page).to have_element(:button, text: "Download PDF",
+                                          type: "submit", form: "care-label-form",
+                                          visible: false)
   end
 end

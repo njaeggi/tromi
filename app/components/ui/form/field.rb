@@ -65,10 +65,12 @@ class Components::Ui::Form::Field < Components::Base
   def addons? = @prefix || @suffix
 
   def render_label
-    label(for: @form.field_id(@attribute), class: LABEL_CLASSES) do
-      plain @label || default_label
-      span(class: REQUIRED_CLASSES) { "*" } if required?
-    end
+    label(for: @form.field_id(@attribute), class: LABEL_CLASSES) { render_label_text }
+  end
+
+  def render_label_text
+    plain @label || default_label
+    span(class: REQUIRED_CLASSES) { "*" } if required?
   end
 
   def readonly?
