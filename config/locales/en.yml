@@ -107,6 +107,8 @@ en:
       setting:
         brand_name: "Brand name"
         brand_code: "Brand code"
+        brand_legal_name: "Legal name"
+        brand_email: "Contact email"
         product_sku_pattern: "Product SKU pattern"
         brand_logo: "Brand logo"
         brand_logo_attachment: "Brand logo attachment"
@@ -312,6 +314,9 @@ en:
         title: "Settings"
         brand:
           title: "Brand"
+          code_hint: "Short form of the brand name, can be used for SKU generation."
+          legal_name_hint: "Brand name as registered in the commercial register. Printed on care labels."
+          email_hint: "Contact address for customers. Printed on care labels."
         product_skus:
           title: "Product SKUs"
           hint: "Automatically generate SKUs for products based on a pattern."

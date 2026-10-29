@@ -34,6 +34,13 @@ RSpec.describe Setting, type: :model do
       expect(setting).to be_valid
     end
 
+    it "is invalid with non email brand_email" do
+      setting.brand_email = "tromi.ch"
+
+      expect(setting).to be_invalid
+      expect(setting.errors.full_messages).to eq ["Contact email is invalid"]
+    end
+
     it "is invalid with unknown product_sku_pattern placeholder" do
       setting.product_sku_pattern = "PRODUCT-{doesntexist}"
 

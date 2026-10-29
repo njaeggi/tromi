@@ -8,6 +8,7 @@ class Setting < ApplicationRecord
     value.presence
   })
 
+  validates :brand_email, format: { with: URI::MailTo::EMAIL_REGEXP, allow_nil: true }
   validate :product_sku_pattern_placeholders, if: :product_sku_pattern
   validates :brand_logo, content_type: -> { Rails.configuration.x.uploads.image_content_types },
                          size: { less_than_or_equal_to: -> { Rails.configuration.x.uploads.image_max_size } }

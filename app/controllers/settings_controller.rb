@@ -17,7 +17,12 @@ class SettingsController < ApplicationController
 
   def setting_params
     params.expect(setting: [
-                    :brand_name, :brand_code, :product_sku_pattern, :brand_logo
+                    :brand_name,
+                    :brand_code,
+                    :brand_legal_name,
+                    :brand_email,
+                    :product_sku_pattern,
+                    :brand_logo
                   ])
   end
 
