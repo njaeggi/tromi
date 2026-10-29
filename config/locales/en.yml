@@ -215,7 +215,7 @@ en:
           select: "Select image"
           change: "Change"
           drop: "Drop image to upload"
-          hint: "PNG, JPEG or WebP, max. 5 MB."
+          hint: "PNG or JPEG, max. 5 MB."
         nested_fields:
           add: "Add entry"
           remove: "Remove"

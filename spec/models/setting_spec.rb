@@ -45,7 +45,7 @@ RSpec.describe Setting, type: :model do
       setting.brand_logo.attach(fixture_upload("text.txt", "text/plain"))
 
       expect(setting).to be_invalid
-      expect(setting.errors.full_messages).to eq ["Brand logo must be one of PNG, JPG, WEBP"]
+      expect(setting.errors.full_messages).to eq ["Brand logo must be one of PNG, JPG"]
     end
 
     it "is invalid with too large brand_logo" do

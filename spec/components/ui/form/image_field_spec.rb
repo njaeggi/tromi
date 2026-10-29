@@ -13,9 +13,9 @@ RSpec.describe Components::Ui::Form::ImageField do
   it "renders file input" do
     expect(page).to have_field("Brand logo", type: "file")
     expect(page).to have_element(:form, enctype: "multipart/form-data")
-    expect(page).to have_element(:input, accept: "image/png,image/jpeg,image/webp")
+    expect(page).to have_element(:input, accept: "image/png,image/jpeg")
     expect(page).to have_element(:label, data: { image_field_target: "dropZone", action: /image-field#drop/ })
-    expect(page).to have_content("PNG, JPEG or WebP, max. 5 MB.")
+    expect(page).to have_content("PNG or JPEG, max. 5 MB.")
   end
 
   it "renders preview" do

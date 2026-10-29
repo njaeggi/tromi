@@ -26,7 +26,7 @@ module Tromi
 
     config.active_record.strict_loading_by_default = true
 
-    config.x.uploads.image_content_types = ["image/png", "image/jpeg", "image/webp"].freeze
+    config.x.uploads.image_content_types = ["image/png", "image/jpeg"].freeze
     config.x.uploads.image_max_size = 5.megabytes
 
     config.generators do |g|
