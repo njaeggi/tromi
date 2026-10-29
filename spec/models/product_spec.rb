@@ -69,6 +69,13 @@ RSpec.describe Product, type: :model do
       expect(product.errors.full_messages).to eq ["SKU number has already been taken"]
     end
 
+    it "is invalid without manufacturing country" do
+      product.manufacturing_country = nil
+
+      expect(product).to be_invalid
+      expect(product.errors.full_messages).to eq ["Manufacturing country can't be blank"]
+    end
+
     it "is invalid with unknown manufacturing country" do
       product.manufacturing_country = "thisdoesntexist"
 

@@ -24,7 +24,7 @@ class Product < ApplicationRecord
     validates :sku_number, presence: true
   end
 
-  validates :name, :sku, :line, presence: true
+  validates :name, :sku, :line, :manufacturing_country, presence: true
   validates :manufacturing_country, inclusion: { in: ISO3166::Country.codes }, allow_nil: true
   validates :sku, :sku_number, uniqueness: true, allow_nil: true
   validates :sku_number, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
