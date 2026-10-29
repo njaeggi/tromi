@@ -24,6 +24,8 @@ RSpec.describe "Settings", type: :request do
         setting: {
           brand_name: "Tromi",
           brand_code: "TRM",
+          brand_legal_name: "Tromi",
+          brand_email: "info@tromi.ch",
           product_sku_pattern: "PRODUCT-{sku_number}",
           brand_logo: fixture_upload("logo.png", "image/png")
         }
@@ -32,6 +34,8 @@ RSpec.describe "Settings", type: :request do
       expect(Setting.instance).to have_attributes(
         brand_name: "Tromi",
         brand_code: "TRM",
+        brand_legal_name: "Tromi",
+        brand_email: "info@tromi.ch",
         product_sku_pattern: "PRODUCT-{sku_number}"
       )
       expect(Setting.instance.brand_logo.filename.to_s).to eq "logo.png"

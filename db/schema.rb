@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_29_082321) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_29_100454) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -131,6 +131,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_082321) do
     t.string "product_sku_pattern"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "brand_email"
+    t.string "brand_legal_name"
     t.index "(true)", name: "index_settings_singleton", unique: true
   end
 
