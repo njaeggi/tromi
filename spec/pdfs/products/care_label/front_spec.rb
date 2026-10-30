@@ -9,15 +9,19 @@ RSpec.describe Pdfs::Products::CareLabel::Front do
   let(:product) { build(:product, sku: "PRODUCT-1") }
   let(:height) { described_class::MIN_HEIGHT }
 
+  before { create(:setting, brand_logo: nil) }
+
   it "renders care label front" do
     expect(text_with_position).to eq [
-      [15, 494, "FALL/WINTER"],
-      [45, 484, "2019"],
-      [40, 472, "“LARRY”"],
-      [34, 402, "SIZE M"],
-      [39, 385, "MADE IN"],
-      [27, 377, "SWITZERLAND"],
-      [36, 360, "PRODUCT-1"]
+      [15, 511, "FALL/WINTER"],
+      [45, 501, "2019"],
+      [40, 489, "“LARRY”"],
+      [34, 436, "SIZE M"],
+      [39, 419, "MADE IN"],
+      [27, 411, "SWITZERLAND"],
+      [36, 394, "PRODUCT-1"],
+      [46, 370, "TROMI"],
+      [36, 364, "info@tromi.ch"]
     ]
   end
 
@@ -26,13 +30,15 @@ RSpec.describe Pdfs::Products::CareLabel::Front do
 
     it "adjusts height without distorting sections" do
       expect(text_with_position).to eq [
-        [15, 423, "FALL/WINTER"],
-        [45, 413, "2019"],
-        [40, 401, "“LARRY”"],
-        [34, 260, "SIZE M"],
-        [39, 243, "MADE IN"],
-        [27, 235, "SWITZERLAND"],
-        [36, 219, "PRODUCT-1"]
+        [15, 440, "FALL/WINTER"],
+        [45, 430, "2019"],
+        [40, 418, "“LARRY”"],
+        [34, 294, "SIZE M"],
+        [39, 277, "MADE IN"],
+        [27, 269, "SWITZERLAND"],
+        [36, 253, "PRODUCT-1"],
+        [46, 229, "TROMI"],
+        [36, 222, "info@tromi.ch"]
       ]
     end
   end
@@ -41,5 +47,12 @@ RSpec.describe Pdfs::Products::CareLabel::Front do
     product.collection.edition = nil
 
     expect(pdf_text).not_to include("FALL/WINTER")
+  end
+
+  it "does not render legal section if legals are not set in settings" do
+    Setting.instance.update!(brand_legal_name: nil, brand_email: nil)
+
+    expect(pdf_text).not_to include("TROMI")
+    expect(pdf_text).not_to include("info@tromi.ch")
   end
 end

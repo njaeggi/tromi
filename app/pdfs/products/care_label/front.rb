@@ -8,6 +8,7 @@ class Pdfs::Products::CareLabel::Front < Pdfs::Base
   MIN_HEIGHT = 70.mm
   BRAND_SECTION_HEIGHT = 25.mm
   GARMENT_SECTION_HEIGHT = 18.mm
+  LEGAL_SECTION_HEIGHT = 12.mm
 
   ELEMENT_GAP = 3.mm
   LOGO_MAX_HEIGHT = 12.mm
@@ -25,10 +26,11 @@ class Pdfs::Products::CareLabel::Front < Pdfs::Base
   def pdf_template
     font(FONT) do
       bounding_box([0, cursor], width: bounds.width, height: @height) do
-        move_down (@height - GARMENT_SECTION_HEIGHT - BRAND_SECTION_HEIGHT) / 2
+        move_down (@height - LEGAL_SECTION_HEIGHT - GARMENT_SECTION_HEIGHT - BRAND_SECTION_HEIGHT) / 2
         draw_brand_section
-        move_cursor_to GARMENT_SECTION_HEIGHT
+        move_cursor_to LEGAL_SECTION_HEIGHT + GARMENT_SECTION_HEIGHT
         draw_product_information_section
+        draw_legal_section if setting.brand_legal_name && setting.brand_email
       end
     end
   end
@@ -49,8 +51,17 @@ class Pdfs::Products::CareLabel::Front < Pdfs::Base
     draw_sku
   end
 
+  def draw_legal_section
+    move_down ELEMENT_GAP
+    line_width DIVIDER_THICKNESS
+    stroke_horizontal_rule
+    move_down ELEMENT_GAP
+
+    draw_legal_information
+  end
+
   def draw_logo
-    logo = Setting.instance.brand_logo
+    logo = setting.brand_logo
     return unless logo.attached?
 
     image StringIO.new(logo.download), fit: [bounds.width, LOGO_MAX_HEIGHT], position: :center
@@ -105,5 +116,17 @@ class Pdfs::Products::CareLabel::Front < Pdfs::Base
                               align: :center
   end
 
+  def draw_legal_information
+    text setting.brand_legal_name.upcase, size: 6,
+                                          character_spacing: 0.5,
+                                          align: :center
+
+    text setting.brand_email, size: 6,
+                              character_spacing: 0.5,
+                              align: :center
+  end
+
   def collection = @product.collection
+
+  def setting = @setting ||= Setting.instance
 end
