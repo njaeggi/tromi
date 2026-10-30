@@ -9,6 +9,7 @@ Tromi (**T**extile & **R**esource **O**rganizer for **M**aterial **I**nventory) 
 - Products: Create products, link materials and get calculated product cost breakdowns
 - Deductions: Take used material out of stock, every deduction gets logged, monthly breakdowns of material value used for simpler accounting
 - QR codes: Print QR codes for materials, stick them to the fabric rolls for quick deduction
+- Care labels: Export a care label for any product
 
 ## Tech stack
 

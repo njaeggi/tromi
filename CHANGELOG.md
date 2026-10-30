@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.3.0] - Unsreleased
+
+### Features
+- Care labels can be exported as PDF from the product page, front and back sections can be rotated and a custom size can be selected. 
+- Legal information of the brand can be confiquired in settings and printed on care labels
+- Bill of materials can have a care label specific name
+- New product show page with its list of materials
+- New material show page with specification and sourcing attributes
+- Unit cost is displayed as per-quantity
+- Destroying a collection destroys all products within it
+
+### Fixed/Improved
+- Flash messages ease in from the side
+- Products require manufacturing_country
+- Ribbon widths are measured in mm instead of cm
+- Image uploads are limited to PNG and JPG
+
 ## [0.2.0] - 2026-10-25
 
 ### Features
