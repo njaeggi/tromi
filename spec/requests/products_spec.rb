@@ -59,6 +59,7 @@ RSpec.describe "Products", type: :request do
             bill_of_materials_attributes: {
               "0" => {
                 material_id: fabric.id,
+                care_label_name: "Lining",
                 quantity: 1.5,
                 position: 1
               }
@@ -78,6 +79,7 @@ RSpec.describe "Products", type: :request do
       )
       expect(BillOfMaterial.last).to have_attributes(
         material_id: fabric.id,
+        care_label_name: "Lining",
         quantity: 1.5,
         position: 1
       )
@@ -159,6 +161,7 @@ RSpec.describe "Products", type: :request do
               id: bill_of_material.id,
               material_id: trim.id,
               quantity: 4,
+              care_label_name: "Lining",
               position: 2
             }
           }
@@ -175,6 +178,7 @@ RSpec.describe "Products", type: :request do
       expect(bill_of_material.reload).to have_attributes(
         material_id: trim.id,
         quantity: 4,
+        care_label_name: "Lining",
         position: 2
       )
 

@@ -7,9 +7,11 @@ class Components::Products::BillOfMaterialFields < Components::Base
   end
 
   def view_template
-    div(class: "flex items-start gap-2") do
-      div(class: "flex-1") { @form.select_field :material_id, material_choices }
-      div(class: "w-32") { @form.number_field :quantity, step: "0.01" }
+    @form.row do
+      @form.select_field :material_id, material_choices
+      @form.text_field :care_label_name, maxlength: BillOfMaterial::CARE_LABEL_NAME_MAX_LENGTH,
+                                         hint: t(".care_label_name_hint")
+      @form.number_field :quantity, step: "0.01"
     end
   end
 
