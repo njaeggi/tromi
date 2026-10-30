@@ -32,7 +32,7 @@ class Components::Ui::Form::Field < Components::Base
   end
 
   def view_template
-    div(class: WRAPPER_CLASSES) do
+    render_wrapper do
       render_label
       render_control
       render_hint
@@ -41,6 +41,10 @@ class Components::Ui::Form::Field < Components::Base
   end
 
   private
+
+  def render_wrapper(&)
+    div(class: WRAPPER_CLASSES, &)
+  end
 
   def render_input
     raise NotImplementedError, "#{self.class} must implement #render_input"

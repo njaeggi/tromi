@@ -18,6 +18,9 @@ class Components::Products::CareLabelDialog < Components::Base
           data: { turbo: "false" }
         ) do |form|
           form.toggle_group_field :size, Product::SIZES, label: t(".size")
+          form.field_for Products::CareLabels::OrientationSelectField, :orientation, label: t(".orientation"),
+                                                                                     select_options: ::Products::CareLabelsController::ORIENTATIONS,
+                                                                                     selected: "normal_flipped"
         end
       end
 

@@ -196,7 +196,24 @@ en:
       care_label_dialog:
         title: "Export care label"
         size: "Size"
+        orientation: "Print orientation"
         download: "Download PDF"
+      care_labels:
+        orientation_select_field:
+          front: "F"
+          back: "B"
+          normal_normal:
+            title: "Top / Top"
+            description: "Both sides printed normal, used when seam is on the side"
+          normal_flipped:
+            title: "Top / Bottom"
+            description: "Back flipped, used when seam is at the bottom"
+          flipped_normal:
+            title: "Bottom / Top"
+            description: "Front flipped, used when seam is at the top"
+          flipped_flipped:
+            title: "Bottom / Bottom"
+            description: "Both sides flipped"
     materials:
       form:
         details:
