@@ -18,7 +18,6 @@ module PdfHelper
     inspector.positions.zip(inspector.show_text).map { |position, text| position.map(&:round) + [text] }
   end
 
-  
   # Checking rotated text or rotated positions gets quite weird and complicated
   # I haven't found a way to properly check it because there is either some
   # random space characters in the expectation strings due to letter spacing being

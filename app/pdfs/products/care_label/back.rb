@@ -33,9 +33,9 @@ class Pdfs::Products::CareLabel::Back < Pdfs::Base
   private
 
   def draw_composition_section
-    materials.each_with_index do |material, index|
+    bill_of_materials.each_with_index do |bill_of_material, index|
       move_down ROW_GAP unless index.zero?
-      draw_material(material)
+      draw_material(bill_of_material)
     end
   end
 
@@ -55,13 +55,13 @@ class Pdfs::Products::CareLabel::Back < Pdfs::Base
                                                                           align: :center
   end
 
-  def draw_material(material)
+  def draw_material(bill_of_material)
     name_bottom = column(0, NAME_COLUMN_WIDTH) do
-      text material.name.upcase, style: :bold, character_spacing: 0.5
+      text bill_of_material.name_on_care_label.upcase, style: :bold, character_spacing: 0.5
     end
 
     composition_bottom = column(NAME_COLUMN_WIDTH, bounds.width - NAME_COLUMN_WIDTH) do
-      text material.composition.upcase, align: :right
+      text bill_of_material.composition.upcase, align: :right
     end
 
     # Both columns can wrap onto multiple lines, the next row starts below the taller one.
@@ -80,5 +80,5 @@ class Pdfs::Products::CareLabel::Back < Pdfs::Base
     bottom
   end
 
-  def materials = @product.bill_of_materials.map(&:material).select { it.composition.present? }
+  def bill_of_materials = @product.bill_of_materials.select { it.composition.present? }
 end

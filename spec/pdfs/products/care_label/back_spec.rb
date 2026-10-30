@@ -33,6 +33,14 @@ RSpec.describe Pdfs::Products::CareLabel::Back do
     expect(pdf_text).to eq "BLACK\nWASHED\nDENIM\n100% WOOL\nBLACK\nWASHED\nDENIM\n100% WOOL"
   end
 
+  it "draws care label name instead of material name" do
+    product.bill_of_materials.first.care_label_name = "Lining"
+    back.pdf_template
+
+    expect(pdf_text).to eq "LINING\n100% WOOL\nBLACK\nWASHED\nDENIM\n100% WOOL\n" \
+                           "WASH INSIDE OUT\nWASH WITH SIMILAR\nCOLOURS"
+  end
+
   it "grows in height if material list becomes super long" do
     product.bill_of_materials = build_list(:bill_of_material, 7)
 

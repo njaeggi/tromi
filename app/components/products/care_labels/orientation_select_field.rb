@@ -59,8 +59,8 @@ class Components::Products::CareLabels::OrientationSelectField < Components::Ui:
 
   def render_radio_button(layout_option)
     @form.radio_button(
-      @attribute, 
-      layout_option, 
+      @attribute,
+      layout_option,
       **mix({ checked: layout_option == @selected, class: "peer sr-only" }, @html_options)
     )
   end

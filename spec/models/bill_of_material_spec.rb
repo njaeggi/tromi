@@ -52,6 +52,27 @@ RSpec.describe BillOfMaterial, type: :model do
       expect(bill_of_material).to be_invalid
       expect(bill_of_material.errors.full_messages).to eq ["Material has already been taken"]
     end
+
+    it "is invalid with too long care label name" do
+      bill_of_material.care_label_name = "superlongnamewaytoolongactuallyidkwhattowriteanymorepleaseletthisbeenough"
+
+      expect(bill_of_material).to be_invalid
+      expect(bill_of_material.errors.full_messages).to eq [
+        "Name on care label is too long (maximum is 26 characters)"
+      ]
+    end
+  end
+
+  describe "#name_on_care_label" do
+    it "returns care label name" do
+      bill_of_material.care_label_name = "Lining"
+
+      expect(bill_of_material.name_on_care_label).to eq "Lining"
+    end
+
+    it "falls back to material name" do
+      expect(bill_of_material.name_on_care_label).to eq "Black Washed Denim"
+    end
   end
 
   describe "#cost" do

@@ -44,6 +44,7 @@ en:
         material: "Material"
         material_id: "Material"
         quantity: "Quantity"
+        care_label_name: "Name on care label"
         position: "Position"
         created_at: "Created at"
         updated_at: "Updated at"
@@ -193,6 +194,8 @@ en:
           title: "Materials"
         care:
           title: "Care"
+      bill_of_material_fields:
+        care_label_name_hint: "Printed on the care label instead of the material name. Leave empty to use the material name."
       care_label_dialog:
         title: "Export care label"
         size: "Size"

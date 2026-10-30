@@ -21,6 +21,13 @@ RSpec.describe Components::Products::BillOfMaterialFields do
     )
   end
 
+  it "renders care label name field" do
+    expect(page).to have_field("Name on care label", type: "text")
+    expect(page).to have_text(
+      "Printed on the care label instead of the material name. Leave empty to use the material name."
+    )
+  end
+
   it "renders quantity field" do
     expect(page).to have_field("Quantity", with: "2.5")
   end
