@@ -1,10 +1,35 @@
 # frozen_string_literal: true
 
 module PdfHelper
+  class RotationInspector < PDF::Inspector
+    attr_reader :matrices
+
+    def initialize
+      super
+      @matrices = []
+    end
+
+    def concatenate_matrix(*values) = @matrices << values
+  end
+
   def text_with_position
     inspector = PDF::Inspector::Text.analyze(rendered_pdf)
 
     inspector.positions.zip(inspector.show_text).map { |position, text| position.map(&:round) + [text] }
+  end
+
+  
+  # Checking rotated text or rotated positions gets quite weird and complicated
+  # I haven't found a way to properly check it because there is either some
+  # random space characters in the expectation strings due to letter spacing being
+  # off
+  #
+  # I decided to just check the center of a section and check the rotation
+  # As long as the rotation from prawn doesn't break, this works just as good
+  def rotations
+    RotationInspector.analyze(rendered_pdf).matrices.each_slice(2).map do |(*, x, y), (a, b, *)|
+      [(Math.atan2(b, a) * 180 / Math::PI).round, (x / 2).round, (y / 2).round]
+    end
   end
 
   def pdf_text = PDF::Inspector::Text.analyze(rendered_pdf).strings.join("\n")
