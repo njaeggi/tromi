@@ -4,7 +4,7 @@ class Components::Ui::Form::ToggleGroupField < Components::Ui::Form::Field
   LEGEND_CLASSES = "mb-1.5"
   OPTIONS_CLASSES = "flex flex-wrap gap-2"
   OPTION_CLASSES = "input-field flex h-9 min-w-12 cursor-pointer items-center justify-center border-border px-3 " \
-                   "text-sm hover:border-primary/25 " \
+                   "text-sm peer-not-checked:hover:border-primary/40 " \
                    "peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground " \
                    "peer-focus-visible:ring-2 peer-focus-visible:ring-secondary/40"
 
@@ -15,13 +15,16 @@ class Components::Ui::Form::ToggleGroupField < Components::Ui::Form::Field
 
   private
 
-  def render_label = nil
+  def render_wrapper(&)
+    fieldset(class: WRAPPER_CLASSES, &)
+  end
+
+  def render_label
+    legend(class: [LABEL_CLASSES, LEGEND_CLASSES]) { render_label_text }
+  end
 
   def render_input
-    fieldset do
-      legend(class: [LABEL_CLASSES, LEGEND_CLASSES]) { render_label_text }
-      div(class: OPTIONS_CLASSES) { @options.each { render_option(it) } }
-    end
+    div(class: OPTIONS_CLASSES) { @options.each { render_option(it) } }
   end
 
   def render_option(option)

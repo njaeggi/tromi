@@ -30,6 +30,13 @@ RSpec.describe Components::Products::CareLabelDialog do
     expect(page).to have_field("XL", type: "radio", with: "XL", visible: false)
     expect(page).to have_field("XXL", type: "radio", with: "XXL", visible: false)
 
+    expect(page).to have_element(:legend, text: "Print orientation", visible: false)
+    expect(page).to have_element(:input, name: "orientation", count: 4, visible: false)
+    expect(page).to have_field("Top / Top", type: "radio", with: "normal_normal", visible: false)
+    expect(page).to have_field("Top / Bottom", type: "radio", with: "normal_flipped", visible: false, checked: true)
+    expect(page).to have_field("Bottom / Top", type: "radio", with: "flipped_normal", visible: false)
+    expect(page).to have_field("Bottom / Bottom", type: "radio", with: "flipped_flipped", visible: false)
+
     expect(page).to have_element(:button, text: "Download PDF",
                                           type: "submit", form: "care-label-form",
                                           visible: false)
