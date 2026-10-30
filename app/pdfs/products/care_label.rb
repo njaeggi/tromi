@@ -3,6 +3,7 @@
 class Pdfs::Products::CareLabel < Pdfs::Base
   LABEL_WIDTH = 40.mm
   LABEL_MARGIN = 4.mm
+  SEAM_ALLOWANCE = 30.mm
 
   FOLD_GAP = 20.mm
 
@@ -40,7 +41,9 @@ class Pdfs::Products::CareLabel < Pdfs::Base
     end
   end
 
-  def document_options = { page_size: [LABEL_WIDTH, care_label_height], margin: LABEL_MARGIN }
+  def document_options
+    { page_size: [LABEL_WIDTH, care_label_height], margin: [SEAM_ALLOWANCE + LABEL_MARGIN, LABEL_MARGIN] }
+  end
 
-  def care_label_height = (back_section_height * 2) + FOLD_GAP + (LABEL_MARGIN * 2)
+  def care_label_height = (back_section_height * 2) + FOLD_GAP + ((SEAM_ALLOWANCE + LABEL_MARGIN) * 2)
 end
