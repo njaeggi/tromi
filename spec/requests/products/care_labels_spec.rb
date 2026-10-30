@@ -21,7 +21,7 @@ RSpec.describe "Products::CareLabels", type: :request do
       end
 
       it "downloads pdf" do
-        get collection_product_care_label_path(collection, product, size: "M")
+        get collection_product_care_label_path(collection, product, size: "M", orientation: "normal_flipped")
 
         expect(response).to have_http_status(:success)
         expect(response.media_type).to eq "application/pdf"
@@ -30,19 +30,32 @@ RSpec.describe "Products::CareLabels", type: :request do
       end
 
       it "returns bad request without size" do
-        get collection_product_care_label_path(collection, product)
+        get collection_product_care_label_path(collection, product, orientation: "normal_flipped")
 
         expect(response).to have_http_status(:bad_request)
       end
 
       it "returns bad request with unknown size" do
-        get collection_product_care_label_path(collection, product, size: "thisdoesntexist")
+        get collection_product_care_label_path(collection, product, size: "thisdoesntexist",
+                                                                    orientation: "normal_flipped")
+
+        expect(response).to have_http_status(:bad_request)
+      end
+
+      it "returns bad request without orientation" do
+        get collection_product_care_label_path(collection, product, size: "M")
+
+        expect(response).to have_http_status(:bad_request)
+      end
+
+      it "returns bad request with unknown orientation" do
+        get collection_product_care_label_path(collection, product, size: "M", orientation: "thisdoesntexist")
 
         expect(response).to have_http_status(:bad_request)
       end
 
       it "returns not found for product of other collection" do
-        get collection_product_care_label_path(create(:collection), product, size: "M")
+        get collection_product_care_label_path(create(:collection), product, size: "M", orientation: "normal_flipped")
 
         expect(response).to have_http_status(:not_found)
       end

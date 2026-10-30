@@ -6,18 +6,32 @@ class Pdfs::Products::CareLabel < Pdfs::Base
 
   FOLD_GAP = 20.mm
 
-  def initialize(product, size:)
+  def initialize(product, size:, front_orientation:, back_orientation:)
     @product = product
     @size = size
+    @front_orientation = front_orientation
+    @back_orientation = back_orientation
   end
 
   def pdf_template
-    Back.new(document, @product).pdf_template
+    draw_section(@back_orientation) do
+      Back.new(document, @product).pdf_template
+    end
+
     move_down FOLD_GAP
-    Front.new(document, @product, size: @size, height: back_section_height).pdf_template
+
+    draw_section(@front_orientation) do
+      Front.new(document, @product, size: @size, height: back_section_height).pdf_template
+    end
   end
 
   private
+
+  def draw_section(orientation, &)
+    return yield if orientation == :normal
+
+    rotate(180, origin: [bounds.width / 2, cursor - (back_section_height / 2)], &)
+  end
 
   def back_section_height
     @back_section_height ||= begin
