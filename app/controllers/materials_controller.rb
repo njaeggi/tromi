@@ -21,7 +21,7 @@ class MaterialsController < ApplicationController
     material.attributes = material_params
 
     if material.save
-      redirect_to materials_path, notice: record_notice(material, :created)
+      redirect_to material_path(material), notice: record_notice(material, :created)
     else
       render Views::Materials::New.new(material:), status: :unprocessable_content
     end
@@ -29,7 +29,7 @@ class MaterialsController < ApplicationController
 
   def update
     if material.update(material_params)
-      redirect_to materials_path, notice: record_notice(material, :updated)
+      redirect_to material_path(material), notice: record_notice(material, :updated)
     else
       render Views::Materials::Edit.new(material:), status: :unprocessable_content
     end

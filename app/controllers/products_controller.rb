@@ -18,7 +18,7 @@ class ProductsController < ApplicationController
     product.attributes = product_params
 
     if product.save
-      redirect_to collection_path(collection), notice: record_notice(product, :created)
+      redirect_to collection_product_path(collection, product), notice: record_notice(product, :created)
     else
       render Views::Products::New.new(product:, materials:), status: :unprocessable_content
     end
@@ -26,7 +26,7 @@ class ProductsController < ApplicationController
 
   def update
     if product.update(product_params)
-      redirect_to collection_path(collection), notice: record_notice(product, :updated)
+      redirect_to collection_product_path(collection, product), notice: record_notice(product, :updated)
     else
       render Views::Products::Edit.new(product:, materials:), status: :unprocessable_content
     end

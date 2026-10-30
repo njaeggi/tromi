@@ -84,7 +84,7 @@ RSpec.describe "Products", type: :request do
         position: 1
       )
 
-      expect(response).to redirect_to(collection_path(collection))
+      expect(response).to redirect_to(collection_product_path(collection, Product.last))
       follow_redirect!
       expect(response.body).to include("Denim Vest (PRODUCT-99) has been created.")
     end
@@ -182,7 +182,7 @@ RSpec.describe "Products", type: :request do
         position: 2
       )
 
-      expect(response).to redirect_to(collection_path(collection))
+      expect(response).to redirect_to(collection_product_path(collection, product))
       follow_redirect!
       expect(response.body).to include("Denim Vest (PRODUCT-99) has been updated.")
     end

@@ -84,7 +84,7 @@ RSpec.describe "Materials", type: :request do
         moq: 100
       )
 
-      expect(response).to redirect_to(materials_path)
+      expect(response).to redirect_to(material_path(Material.last))
       follow_redirect!
       expect(response.body).to include("Raw Denim (FABRIC-99) has been created.")
     end
@@ -142,7 +142,7 @@ RSpec.describe "Materials", type: :request do
         moq: 100
       )
 
-      expect(response).to redirect_to(materials_path)
+      expect(response).to redirect_to(material_path(fabric))
       follow_redirect!
       expect(response.body).to include("Updated Denim (FABRIC-99) has been updated.")
     end
