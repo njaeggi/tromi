@@ -64,7 +64,7 @@ class Pdfs::Products::CareLabel::Front < Pdfs::Base
     logo = setting.brand_logo
     return unless logo.attached?
 
-    image StringIO.new(logo.download), fit: [bounds.width, LOGO_MAX_HEIGHT], position: :center
+    image StringIO.new(logo.variant(:pdf).processed.download), fit: [bounds.width, LOGO_MAX_HEIGHT], position: :center
   end
 
   def draw_divider

@@ -35,6 +35,8 @@ module PdfHelper
 
   def page_count = PDF::Inspector::Page.analyze(rendered_pdf).pages.size
 
+  def image_count = PDF::Reader.new(StringIO.new(rendered_pdf)).pages.sum { it.xobjects.size }
+
   def page_size_in_mm(page = 1)
     PDF::Inspector::Page.analyze(rendered_pdf).pages[page - 1][:size].map { to_mm(it) }
   end

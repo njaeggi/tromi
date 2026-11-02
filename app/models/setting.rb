@@ -1,7 +1,11 @@
 # frozen_string_literal: true
 
 class Setting < ApplicationRecord
-  has_one_attached :brand_logo
+  has_one_attached :brand_logo do |attachable|
+    # Prawn does not seem to get along with interlacing well, since
+    # prawn is the owner of the house, interlacing gets kicked out
+    attachable.variant :pdf, format: :png, saver: { interlace: false }
+  end
   # Blank settings should be nil and not empty strings
   # A setting is either defined or not present
   normalizes(*attribute_names.select { type_for_attribute(it).type == :string }, with: lambda { |value|

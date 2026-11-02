@@ -43,6 +43,16 @@ RSpec.describe Pdfs::Products::CareLabel::Front do
     end
   end
 
+  context "with interlaced logo" do
+    before do
+      Setting.instance.update!(brand_logo: Rack::Test::UploadedFile.new(file_fixture("logo.png"), "image/png"))
+    end
+
+    it "renders logo" do
+      expect(image_count).to eq 1
+    end
+  end
+
   it "does not render collection edition if not present" do
     product.collection.edition = nil
 
