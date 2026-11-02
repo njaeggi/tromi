@@ -6,6 +6,7 @@
 - Care labels can be exported as PDF from the product page, front and back sections can be rotated and a custom size can be selected. 
 - Legal information of the brand can be confiquired in settings and printed on care labels
 - Bill of materials can have a care label specific name
+- Materials can be marked as animal origin, they are marked on care labels with the non-textile parts of animal origin notice ([Regulation (EU) No 1007/2011](https://eur-lex.europa.eu/eli/reg/2011/1007/oj))
 - New product show page with its list of materials
 - New material show page with specification and sourcing attributes
 - Unit cost is displayed as per-quantity

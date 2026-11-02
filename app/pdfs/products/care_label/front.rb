@@ -5,7 +5,7 @@ class Pdfs::Products::CareLabel::Front < Pdfs::Base
 
   FONT = "Times-Roman"
 
-  MIN_HEIGHT = 70.mm
+  MIN_HEIGHT = 80.mm
   BRAND_SECTION_HEIGHT = 25.mm
   GARMENT_SECTION_HEIGHT = 18.mm
   LEGAL_SECTION_HEIGHT = 12.mm

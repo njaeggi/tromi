@@ -13,15 +13,15 @@ RSpec.describe Pdfs::Products::CareLabel::Front do
 
   it "renders care label front" do
     expect(text_with_position).to eq [
-      [15, 511, "FALL/WINTER"],
-      [45, 501, "2019"],
-      [40, 489, "“LARRY”"],
-      [34, 436, "SIZE M"],
-      [39, 419, "MADE IN"],
-      [27, 411, "SWITZERLAND"],
-      [36, 394, "PRODUCT-1"],
-      [46, 370, "TROMI"],
-      [36, 364, "info@tromi.ch"]
+      [15, 497, "FALL/WINTER"],
+      [45, 487, "2019"],
+      [40, 475, "“LARRY”"],
+      [34, 408, "SIZE M"],
+      [39, 390, "MADE IN"],
+      [27, 382, "SWITZERLAND"],
+      [36, 366, "PRODUCT-1"],
+      [46, 342, "TROMI"],
+      [36, 335, "info@tromi.ch"]
     ]
   end
 

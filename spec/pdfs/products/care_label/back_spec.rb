@@ -15,7 +15,7 @@ RSpec.describe Pdfs::Products::CareLabel::Back do
   end
 
   it "draws back section with min height" do
-    expect(to_mm(back.height)).to eq 70
+    expect(to_mm(back.height)).to eq 80
     expect(text_with_position).to eq [
       [11, 551, "BLACK"],
       [11, 544, "WASHED"],
@@ -60,9 +60,9 @@ RSpec.describe Pdfs::Products::CareLabel::Back do
   end
 
   it "grows in height if material list becomes super long" do
-    product.bill_of_materials = build_list(:bill_of_material, 7)
+    product.bill_of_materials = build_list(:bill_of_material, 8)
 
-    expect(to_mm(back.height)).to eq 76.6
+    expect(to_mm(back.height)).to eq 85.1
     expect(text_with_position).to eq [
       [11, 551, "BLACK"],
       [11, 544, "WASHED"],
@@ -92,9 +92,13 @@ RSpec.describe Pdfs::Products::CareLabel::Back do
       [11, 399, "WASHED"],
       [11, 391, "DENIM"],
       [67, 406, "100% WOOL"],
-      [26, 362, "WASH INSIDE OUT"],
-      [22, 353, "WASH WITH SIMILAR"],
-      [40, 343, "COLOURS"]
+      [11, 382, "BLACK"],
+      [11, 374, "WASHED"],
+      [11, 367, "DENIM"],
+      [67, 382, "100% WOOL"],
+      [26, 337, "WASH INSIDE OUT"],
+      [22, 328, "WASH WITH SIMILAR"],
+      [40, 319, "COLOURS"]
     ]
   end
 

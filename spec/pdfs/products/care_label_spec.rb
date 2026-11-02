@@ -8,9 +8,9 @@ RSpec.describe Pdfs::Products::CareLabel do
   let(:front_orientation) { :normal }
   let(:back_orientation) { :normal }
 
-  it "renders single 40x228mm page" do
+  it "renders single 40x248mm page" do
     expect(page_count).to eq 1
-    expect(page_size_in_mm).to eq [40, 228]
+    expect(page_size_in_mm).to eq [40, 248]
   end
 
   context "both sides normal" do
@@ -27,7 +27,7 @@ RSpec.describe Pdfs::Products::CareLabel do
     let(:back_orientation) { :normal }
 
     it "rotates front around its center" do
-      expect(rotations).to eq [[180, 57, 196]]
+      expect(rotations).to eq [[180, 57, 210]]
     end
   end
 
@@ -36,7 +36,7 @@ RSpec.describe Pdfs::Products::CareLabel do
     let(:back_orientation) { :flipped }
 
     it "rotates back around its center" do
-      expect(rotations).to eq [[180, 57, 451]]
+      expect(rotations).to eq [[180, 57, 493]]
     end
   end
 
@@ -45,7 +45,7 @@ RSpec.describe Pdfs::Products::CareLabel do
     let(:back_orientation) { :flipped }
 
     it "rotates both around their centers" do
-      expect(rotations).to eq [[180, 57, 451], [180, 57, 196]]
+      expect(rotations).to eq [[180, 57, 493], [180, 57, 210]]
     end
   end
 end
