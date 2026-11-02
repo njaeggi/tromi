@@ -7,22 +7,29 @@ RSpec.describe Pdfs::Products::CareLabel::Back do
 
   let(:document) { Prawn::Document.new(page_size: [40.mm, 200.mm], margin: 4.mm) }
   let(:back) { described_class.new(document, product) }
-  let(:product) { build(:product, bill_of_materials: build_list(:bill_of_material, 2)) }
+  let(:product) do
+    build(:product, bill_of_materials: [
+            build(:bill_of_material, material: build(:fabric, animal_origin: true)),
+            build(:bill_of_material)
+          ])
+  end
 
   it "draws back section with min height" do
     expect(to_mm(back.height)).to eq 70
     expect(text_with_position).to eq [
       [11, 551, "BLACK"],
       [11, 544, "WASHED"],
-      [11, 537, "DENIM"],
+      [11, 537, "DENIM*"],
       [67, 551, "100% WOOL"],
       [11, 527, "BLACK"],
       [11, 520, "WASHED"],
       [11, 513, "DENIM"],
       [67, 527, "100% WOOL"],
-      [26, 483, "WASH INSIDE OUT"],
-      [22, 474, "WASH WITH SIMILAR"],
-      [40, 465, "COLOURS"]
+      [11, 494, "* CONTAINS NON-TEXTILE"],
+      [11, 487, "PARTS OF ANIMAL ORIGIN"],
+      [26, 458, "WASH INSIDE OUT"],
+      [22, 449, "WASH WITH SIMILAR"],
+      [40, 439, "COLOURS"]
     ]
   end
 
@@ -30,14 +37,25 @@ RSpec.describe Pdfs::Products::CareLabel::Back do
     product.care_instructions = nil
     back.pdf_template
 
-    expect(pdf_text).to eq "BLACK\nWASHED\nDENIM\n100% WOOL\nBLACK\nWASHED\nDENIM\n100% WOOL"
+    expect(pdf_text).to eq "BLACK\nWASHED\nDENIM*\n100% WOOL\nBLACK\nWASHED\nDENIM\n100% WOOL\n" \
+                           "* CONTAINS NON-TEXTILE\nPARTS OF ANIMAL ORIGIN"
   end
 
   it "draws care label name instead of material name" do
     product.bill_of_materials.first.care_label_name = "Lining"
     back.pdf_template
 
-    expect(pdf_text).to eq "LINING\n100% WOOL\nBLACK\nWASHED\nDENIM\n100% WOOL\n" \
+    expect(pdf_text).to eq "LINING*\n100% WOOL\nBLACK\nWASHED\nDENIM\n100% WOOL\n" \
+                           "* CONTAINS NON-TEXTILE\nPARTS OF ANIMAL ORIGIN\n" \
+                           "WASH INSIDE OUT\nWASH WITH SIMILAR\nCOLOURS"
+  end
+
+  it "draws material name if care label name is blank" do
+    product.bill_of_materials.first.care_label_name = ""
+    back.pdf_template
+
+    expect(pdf_text).to eq "BLACK\nWASHED\nDENIM*\n100% WOOL\nBLACK\nWASHED\nDENIM\n100% WOOL\n" \
+                           "* CONTAINS NON-TEXTILE\nPARTS OF ANIMAL ORIGIN\n" \
                            "WASH INSIDE OUT\nWASH WITH SIMILAR\nCOLOURS"
   end
 
@@ -86,31 +104,33 @@ RSpec.describe Pdfs::Products::CareLabel::Back do
                                 "Do not wring\nDo not bleach\nTumble dry low\nIron on medium\n" \
                                 "Do not iron print\nDo not dry clean"
 
-    expect(to_mm(back.height)).to eq 72.5
+    expect(to_mm(back.height)).to eq 81.4
     expect(text_with_position).to eq [
       [11, 551, "BLACK"],
       [11, 544, "WASHED"],
-      [11, 537, "DENIM"],
+      [11, 537, "DENIM*"],
       [67, 551, "100% WOOL"],
       [11, 527, "BLACK"],
       [11, 520, "WASHED"],
       [11, 513, "DENIM"],
       [67, 527, "100% WOOL"],
-      [18, 483, "WASH AT 30°C GENTLE"],
-      [46, 474, "CYCLE"],
-      [26, 465, "WASH INSIDE OUT"],
-      [22, 456, "WASH WITH SIMILAR"],
-      [40, 446, "COLOURS"],
-      [24, 437, "WASH SEPARATELY"],
-      [11, 428, "REMOVE LEATHER STRAPS"],
-      [33, 419, "FOR WASHING"],
-      [33, 410, "DO NOT SOAK"],
-      [31, 401, "DO NOT WRING"],
-      [29, 392, "DO NOT BLEACH"],
-      [26, 382, "TUMBLE DRY LOW"],
-      [28, 373, "IRON ON MEDIUM"],
-      [23, 364, "DO NOT IRON PRINT"],
-      [23, 355, "DO NOT DRY CLEAN"]
+      [11, 494, "* CONTAINS NON-TEXTILE"],
+      [11, 487, "PARTS OF ANIMAL ORIGIN"],
+      [18, 458, "WASH AT 30°C GENTLE"],
+      [46, 449, "CYCLE"],
+      [26, 439, "WASH INSIDE OUT"],
+      [22, 430, "WASH WITH SIMILAR"],
+      [40, 421, "COLOURS"],
+      [24, 412, "WASH SEPARATELY"],
+      [11, 403, "REMOVE LEATHER STRAPS"],
+      [33, 394, "FOR WASHING"],
+      [33, 385, "DO NOT SOAK"],
+      [31, 375, "DO NOT WRING"],
+      [29, 366, "DO NOT BLEACH"],
+      [26, 357, "TUMBLE DRY LOW"],
+      [28, 348, "IRON ON MEDIUM"],
+      [23, 339, "DO NOT IRON PRINT"],
+      [23, 330, "DO NOT DRY CLEAN"]
     ]
   end
 end

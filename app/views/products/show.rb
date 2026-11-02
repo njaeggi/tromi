@@ -61,10 +61,12 @@ class Views::Products::Show < Views::Base
 
   def render_bill_of_materials
     Ui::Table(@product.bill_of_materials) do |table|
-      table.column(t(".table.material")) { Ui::NameWithSku(it) }
-      table.column(t(".table.composition")) { it.composition }
-      table.column(t(".table.quantity")) { value_with_unit(it.quantity, it.quantity_unit) }
-      table.column(t(".table.cost_per_unit")) { currency_per_unit(it.unit_cost, it.quantity_unit) }
+      table.column(t(".table.material")) { Ui::NameWithSku(it.material) }
+      table.column(t(".table.composition")) { it.material_composition }
+      table.column(t(".table.quantity")) { value_with_unit(it.quantity, it.material_quantity_unit) }
+      table.column(t(".table.cost_per_unit")) do |bill_of_material|
+        currency_per_unit(bill_of_material.material_unit_cost, bill_of_material.material_quantity_unit)
+      end
       table.column(t(".table.cost")) { number_to_currency(it.cost) }
     end
   end

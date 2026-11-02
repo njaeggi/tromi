@@ -9,6 +9,7 @@ class Pdfs::Products::CareLabel::Back < Pdfs::Base
 
   NAME_COLUMN_WIDTH = 14.mm
   ROW_GAP = 1.mm
+  ANIMAL_ORIGIN_MARK = "*"
 
   DIVIDER_THICKNESS = 1
 
@@ -37,6 +38,15 @@ class Pdfs::Products::CareLabel::Back < Pdfs::Base
       move_down ROW_GAP unless index.zero?
       draw_material(bill_of_material)
     end
+
+    return unless bill_of_materials.any?(&:material_animal_origin?)
+
+    move_down SECTION_GAP
+    draw_animal_origin_notice
+  end
+
+  def draw_animal_origin_notice
+    text "#{ANIMAL_ORIGIN_MARK} #{t('.animal_origin_notice').upcase}"
   end
 
   def draw_divider
@@ -57,11 +67,11 @@ class Pdfs::Products::CareLabel::Back < Pdfs::Base
 
   def draw_material(bill_of_material)
     name_bottom = column(0, NAME_COLUMN_WIDTH) do
-      text bill_of_material.name_on_care_label.upcase, style: :bold, character_spacing: 0.5
+      text name_on_care_label(bill_of_material), style: :bold, character_spacing: 0.5
     end
 
     composition_bottom = column(NAME_COLUMN_WIDTH, bounds.width - NAME_COLUMN_WIDTH) do
-      text bill_of_material.composition.upcase, align: :right
+      text bill_of_material.material_composition.upcase, align: :right
     end
 
     # Both columns can wrap onto multiple lines, the next row starts below the taller one.
@@ -80,5 +90,10 @@ class Pdfs::Products::CareLabel::Back < Pdfs::Base
     bottom
   end
 
-  def bill_of_materials = @product.bill_of_materials.select { it.composition.present? }
+  def name_on_care_label(bill_of_material)
+    name = (bill_of_material.care_label_name || bill_of_material.material_name).upcase
+    bill_of_material.material_animal_origin? ? "#{name}#{ANIMAL_ORIGIN_MARK}" : name
+  end
+
+  def bill_of_materials = @product.bill_of_materials.select { it.material_composition.present? }
 end

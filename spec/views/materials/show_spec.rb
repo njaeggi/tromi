@@ -28,6 +28,7 @@ RSpec.describe Views::Materials::Show do
   it "renders specifications" do
     expect(page).to have_selector("section h2", text: "Specifications")
     expect(page).to have_selector("section div", exact_text: "Composition100% Wool")
+    expect(page).to have_selector("section div", exact_text: "Animal originNo")
     expect(page).to have_selector("section div", exact_text: "Width150 cm")
     expect(page).to have_selector("section div", exact_text: "Weight465 g/m²")
     expect(page).to have_selector("section div", exact_text: "TypeFabric")

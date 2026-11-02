@@ -74,6 +74,10 @@ class Components::Ui::Form < Components::Base
     field_for(Components::Ui::Form::ImageField, attribute, **)
   end
 
+  def checkbox_field(attribute, **)
+    field_for(Components::Ui::Form::CheckboxField, attribute, **)
+  end
+
   def select_field(attribute, choices, **)
     field_for(Components::Ui::Form::SelectField, attribute, choices:, **)
   end

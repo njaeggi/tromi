@@ -14,7 +14,7 @@ RSpec.describe Components::Ui::LabeledAttribute do
 
   context "with block" do
     subject(:html) do
-      described_class.new(label: "Width", value: 150).render_in(view_context) { |value| "#{value} cm" }
+      described_class.new(label: "Some label", value: 150).render_in(view_context) { |value| "#{value} cm" }
     end
 
     it "renders formatted value" do
@@ -22,9 +22,35 @@ RSpec.describe Components::Ui::LabeledAttribute do
     end
   end
 
-  context "with blank value" do
+  context "with true value" do
+    subject(:html) { described_class.new(label: "Some label", value: true).render_in(view_context) }
+
+    it "renders yes" do
+      expect(page).to have_selector("div.text-primary", exact_text: "Yes")
+    end
+  end
+
+  context "with false value" do
+    subject(:html) { described_class.new(label: "Some label", value: false).render_in(view_context) }
+
+    it "renders no" do
+      expect(page).to have_selector("div.text-primary", exact_text: "No")
+    end
+  end
+
+  context "with nil value" do
     subject(:html) do
-      described_class.new(label: "Width", value: "").render_in(view_context) { |value| "#{value} cm" }
+      described_class.new(label: "Some label", value: nil).render_in(view_context) { |value| "#{value} cm" }
+    end
+
+    it "renders dash" do
+      expect(page).to have_selector("div.text-primary", exact_text: "–")
+    end
+  end
+
+  context "with empty string value" do
+    subject(:html) do
+      described_class.new(label: "Some label", value: "").render_in(view_context) { |value| "#{value} cm" }
     end
 
     it "renders dash" do

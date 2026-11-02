@@ -46,7 +46,10 @@ class Views::Materials::Show < Views::Base
   def render_specifications
     Ui::Card(title: t(".specifications.title")) do
       div(class: "grid grid-cols-2 gap-4 sm:grid-cols-3") do
-        render_attribute(:composition, @material.composition) unless @material.is_a?(Material::Trim)
+        unless @material.is_a?(Material::Trim)
+          render_attribute(:composition, @material.composition)
+          render_attribute(:animal_origin, @material.animal_origin?)
+        end
 
         @material.specifications.each do |attribute, unit|
           render_attribute(attribute, @material[attribute]) { |value| value_with_unit(value, unit) }

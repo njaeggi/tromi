@@ -63,15 +63,11 @@ RSpec.describe BillOfMaterial, type: :model do
     end
   end
 
-  describe "#name_on_care_label" do
-    it "returns care label name" do
-      bill_of_material.care_label_name = "Lining"
+  describe "normalization" do
+    it "normalizes blank care_label_name to nil" do
+      bill_of_material.care_label_name = ""
 
-      expect(bill_of_material.name_on_care_label).to eq "Lining"
-    end
-
-    it "falls back to material name" do
-      expect(bill_of_material.name_on_care_label).to eq "Black Washed Denim"
+      expect(bill_of_material.care_label_name).to be_nil
     end
   end
 

@@ -31,7 +31,10 @@ class Components::Materials::Form < Components::Base
         form.text_field :sku
       end
 
-      form.text_field :composition unless @material.is_a?(Material::Trim)
+      unless @material.is_a?(Material::Trim)
+        form.text_field :composition
+        form.checkbox_field :animal_origin, hint: t(".details.animal_origin_hint")
+      end
     end
   end
 

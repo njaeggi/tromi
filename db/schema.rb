@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_30_113754) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_02_085924) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -93,6 +93,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_30_113754) do
     t.string "country_of_origin"
     t.integer "moq"
     t.integer "size"
+    t.boolean "animal_origin", default: false, null: false
     t.index ["sku"], name: "index_materials_on_sku", unique: true
     t.index ["type"], name: "index_materials_on_type"
     t.check_constraint "country_of_origin::text ~ '^[A-Z]{2}$'::text", name: "materials_country_of_origin_check"

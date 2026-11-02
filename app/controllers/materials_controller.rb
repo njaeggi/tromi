@@ -55,7 +55,7 @@ class MaterialsController < ApplicationController
 
   def material_params
     permitted = [
-      :name, :sku, :quantity, :composition, :width, :weight, :size,
+      :name, :sku, :quantity, :composition, :animal_origin, :width, :weight, :size,
       :manufacturer, :supplier, :supplier_sku, :country_of_origin, :moq
     ]
     permitted << :unit_cost if material.new_record?
