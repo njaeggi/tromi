@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.3.0] - Unreleased
+## [0.3.0] - 2026-11-06
 
 ### Features
 - Care labels can be exported as PDF from the product page, front and back sections can be rotated and a custom size can be selected. 
