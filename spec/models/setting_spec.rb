@@ -41,6 +41,20 @@ RSpec.describe Setting, type: :model do
       expect(setting.errors.full_messages).to eq ["Contact email is invalid"]
     end
 
+    it "is invalid with too long brand_legal_name" do
+      setting.brand_legal_name = "superlongnamewowthisissoexcitingwhywouldyounameyourcompanylikethis"
+
+      expect(setting).to be_invalid
+      expect(setting.errors.full_messages).to eq ["Legal name is too long (maximum is 16 characters)"]
+    end
+
+    it "is invalid with too long brand_email" do
+      setting.brand_email = "superlongnamewowthisissoexcitingwhywouldyounameyourcompanylikethis@example.com"
+
+      expect(setting).to be_invalid
+      expect(setting.errors.full_messages).to eq ["Contact email is too long (maximum is 16 characters)"]
+    end
+
     it "is invalid with unknown product_sku_pattern placeholder" do
       setting.product_sku_pattern = "PRODUCT-{doesntexist}"
 
