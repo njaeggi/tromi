@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Features
+- Transactions overview page
+- Tables support pagination
+
 ## [0.3.0] - 2026-11-06
 
 ### Features

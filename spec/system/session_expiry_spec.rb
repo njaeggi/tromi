@@ -6,12 +6,7 @@ RSpec.describe "session expiry", type: :system do
   let(:user) { create(:user) }
 
   before do
-    visit new_session_path
-    fill_in "Email address", with: user.email_address
-    fill_in "Password", with: "password123456789"
-    click_on "Sign in"
-
-    expect(page).to have_selector("nav")
+    sign_in_as(user)
   end
 
   it "breaks out of frame to login" do

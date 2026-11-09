@@ -14,6 +14,10 @@ RSpec.describe Components::Ui::Table do
       end
     end
 
+    it "renders table in frame" do
+      expect(page).to have_element("turbo-frame", id: "table_frame", target: "main_content")
+    end
+
     it "renders header cell per column" do
       expect(page).to have_selector("thead th", count: 2)
       expect(page).to have_selector("thead th", exact_text: "Material")
@@ -30,6 +34,10 @@ RSpec.describe Components::Ui::Table do
 
     it "does not render no record message" do
       expect(page).to have_no_text("No entries found")
+    end
+
+    it "does not render pagination" do
+      expect(page).to have_no_text("Showing")
     end
   end
 
@@ -57,6 +65,19 @@ RSpec.describe Components::Ui::Table do
     it "renders empty header cell" do
       expect(page).to have_selector("thead th", count: 2)
       expect(page).to have_selector("thead th.w-px", exact_text: "")
+    end
+  end
+
+  context "with pagination" do
+    subject(:html) do
+      described_class.new(
+        [fabric], pagination: build_pagy(count: 2, page: 1, limit: 1)
+      ).render_in(view_context) { |table| table.column("Material") { it.name } }
+    end
+
+    it "renders pagination below table" do
+      expect(page).to have_text("Showing 1–1 of 2")
+      expect(page).to have_link("2", href: "/?page=2")
     end
   end
 

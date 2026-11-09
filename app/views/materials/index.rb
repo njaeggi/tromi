@@ -11,7 +11,7 @@ class Views::Materials::Index < Views::Base
       render_new_material_button
     end
 
-    render_table
+    Materials::Table(materials: @materials)
   end
 
   private
@@ -31,24 +31,6 @@ class Views::Materials::Index < Views::Base
       Material::TYPES.each do |type|
         menu.link_item(type.constantize.model_name.human, new_material_path(type:))
       end
-    end
-  end
-
-  def render_table
-    Ui::Table(@materials, href: -> { material_path(it) }) do |table|
-      table.column(t(".table.material")) { Ui::NameWithSku(it) }
-      table.column(t(".table.quantity")) { value_with_unit(it.quantity, it.quantity_unit) }
-      table.column(t(".table.cost_per_unit")) { currency_per_unit(it.unit_cost, it.quantity_unit) }
-
-      table.actions { render_actions(it) }
-    end
-  end
-
-  def render_actions(material)
-    Ui::Button(href: material_qr_code_path(material), icon: "qr-code", variant: :plain, data: { turbo: "false" })
-    Ui::Button(href: edit_material_path(material), icon: "pencil", variant: :plain)
-    Ui::Dropdown(icon: "ellipsis", variant: :plain, chevron: false) do |menu|
-      menu.destroy_item(material_path(material))
     end
   end
 end

@@ -1,6 +1,10 @@
 # frozen_string_literal: true
 
 class Components::Ui::Table < Components::Base
+  include Phlex::Rails::Helpers::TurboFrameTag
+
+  FRAME_ID = "table_frame"
+
   TABLE_CLASSES = "w-full border-separate border-spacing-0 text-left text-xs sm:text-sm"
   HEADER_CELL_CLASSES = "whitespace-nowrap border-b border-border px-3 py-2.5 text-xs font-medium uppercase " \
                         "tracking-wider text-muted sm:px-5"
@@ -16,21 +20,17 @@ class Components::Ui::Table < Components::Base
 
   Column = Data.define(:header, :html_options, :content, :actions)
 
-  def initialize(records, href: nil)
+  def initialize(records, href: nil, pagination: nil)
     @records = records
     @href = href
+    @pagination = pagination
     @columns = []
   end
 
   def view_template(&)
     vanish(self, &)
 
-    div(class: "rounded-corner w-full overflow-x-auto") do
-      table(class: TABLE_CLASSES) do
-        render_head
-        render_body
-      end
-    end
+    turbo_frame_tag(FRAME_ID, target: "main_content") { render_table }
   end
 
   def column(header = nil, **html_options, &content)
@@ -42,6 +42,19 @@ class Components::Ui::Table < Components::Base
   end
 
   private
+
+  def render_table
+    div(class: "rounded-corner w-full overflow-hidden") do
+      div(class: "overflow-x-auto") do
+        table(class: TABLE_CLASSES) do
+          render_head
+          render_body
+        end
+      end
+
+      Ui::Pagination(@pagination, turbo_frame: FRAME_ID, class: "border-t border-border") if @pagination
+    end
+  end
 
   def render_head
     thead(class: "bg-background/60") do

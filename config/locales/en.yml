@@ -190,6 +190,10 @@ en:
         details:
           title: "Details"
           code_hint: "Short identifier used to generate product SKUs."
+      table:
+        collection: "Collection"
+        edition: "Edition"
+        products: "Products"
     products:
       form:
         details:
@@ -200,6 +204,15 @@ en:
           title: "Care"
       bill_of_material_fields:
         care_label_name_hint: "Printed on the care label instead of the material name. Leave empty to use the material name."
+      bill_of_materials_table:
+        material: "Material"
+        composition: "Composition"
+        quantity: "Quantity"
+        cost_per_unit: "Cost / unit"
+        cost: "Cost"
+      table:
+        product: "Product / SKU"
+        material_cost: "Material cost"
       care_label_dialog:
         title: "Export care label"
         size: "Size"
@@ -233,11 +246,23 @@ en:
         sourcing:
           title: "Sourcing"
           supplier_sku_hint: "The supplier's article number for this material, used when ordering."
+      table:
+        material: "Material / SKU"
+        quantity: "Quantity"
+        cost_per_unit: "Cost / Unit"
+      quantity_logs_table:
+        date: "Date"
+        material: "Material / SKU"
+        quantity: "Quantity"
+        total_cost: "Total cost"
+        user: "User"
     ui:
       dropdown:
         destroy: "Delete…"
       table:
         empty: "No entries found"
+      pagination:
+        summary: "Showing %{from}–%{to} of %{count}"
       form:
         image_field:
           select: "Select image"
@@ -257,6 +282,7 @@ en:
       dashboard: "Dashboard"
       materials: "Materials"
       collections: "Collections"
+      transactions: "Transactions"
       settings: "Settings"
   views:
     dashboard:
@@ -272,10 +298,6 @@ en:
       index:
         title: "Materials"
         qr_codes: "Download QR codes"
-        table:
-          material: "Material / SKU"
-          quantity: "Quantity"
-          cost_per_unit: "Cost / Unit"
       show:
         specifications:
           title: "Specifications"
@@ -297,18 +319,14 @@ en:
         new:
           quantity_label: "Quantity to deduct"
           submit: "Deduct"
+      quantity_logs:
+        index:
+          title: "Transactions"
     collections:
       index:
         title: "Collections"
-        table:
-          collection: "Collection"
-          edition: "Edition"
-          products: "Products"
       show:
         new_product: "New product"
-        table:
-          product: "Product / SKU"
-          material_cost: "Material cost"
       new:
         title: "New collection"
       edit:
@@ -325,12 +343,6 @@ en:
             title: "Line"
           country_of_origin:
             title: "Country of origin"
-        table:
-          material: "Material"
-          composition: "Composition"
-          quantity: "Quantity"
-          cost_per_unit: "Cost / unit"
-          cost: "Cost"
       new:
         title: "New product"
       edit:

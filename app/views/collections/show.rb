@@ -19,22 +19,6 @@ class Views::Collections::Show < Views::Base
       end
     end
 
-    render_table
-  end
-
-  private
-
-  def render_table
-    Ui::Table(@products, href: -> { collection_product_path(@collection, it) }) do |table|
-      table.column(t(".table.product")) { Ui::NameWithSku(it) }
-      table.column(t(".table.material_cost")) { number_to_currency(it.material_cost) }
-
-      table.actions do |product|
-        Ui::Button(href: edit_collection_product_path(@collection, product), icon: "pencil", variant: :plain)
-        Ui::Dropdown(icon: "ellipsis", variant: :plain, chevron: false) do |menu|
-          menu.destroy_item(collection_product_path(@collection, product))
-        end
-      end
-    end
+    Products::Table(collection: @collection, products: @products)
   end
 end

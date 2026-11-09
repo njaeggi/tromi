@@ -11,6 +11,7 @@ RSpec.describe Components::Layout::Menu::LeftNav do
     expect(page).to have_link("Dashboard", href: "/")
     expect(page).to have_link("Materials", href: "/materials")
     expect(page).to have_link("Collections", href: "/collections")
+    expect(page).to have_link("Transactions", href: "/quantity_logs")
     expect(page).to have_link("Settings", href: "/settings/edit")
   end
 
