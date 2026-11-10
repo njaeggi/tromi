@@ -5,6 +5,7 @@
 ### Features
 - Transactions overview page
 - Tables support pagination
+- Transaction table is now orderable by date, quantity and total cost
 
 ## [0.3.0] - 2026-11-06
 

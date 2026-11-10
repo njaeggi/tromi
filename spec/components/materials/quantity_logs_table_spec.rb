@@ -4,14 +4,21 @@ require "rails_helper"
 
 RSpec.describe Components::Materials::QuantityLogsTable do
   let(:quantity_log) { create(:material_quantity_log, quantity: 2.5) }
-  subject(:html) { described_class.new(quantity_logs: [quantity_log]).render_in(view_context) }
+  let(:current_order) { Orderable::CurrentOrder.new(key: :date, direction: "desc") }
+  subject(:html) { described_class.new(quantity_logs: [quantity_log], current_order:).render_in(view_context) }
+
+  before do
+    view_context.request.path_parameters = { controller: "materials/quantity_logs", action: "index" }
+  end
 
   it "renders table headers" do
-    expect(page).to have_selector("th", text: "Date")
-    expect(page).to have_selector("th", text: "Material / SKU")
-    expect(page).to have_selector("th", text: "Quantity")
-    expect(page).to have_selector("th", text: "Total cost")
-    expect(page).to have_selector("th", text: "User")
+    expect(page).to have_link("Date", href: "/quantity_logs?order=date&order_direction=asc")
+    expect(page).to have_selector("th", exact_text: "Material / SKU")
+    expect(page).to have_link("Quantity", href: "/quantity_logs?order=quantity&order_direction=asc")
+    expect(page).to have_link("Total cost", href: "/quantity_logs?order=total_cost&order_direction=asc")
+    expect(page).to have_selector("th", exact_text: "User")
+    expect(page).to have_no_link("Material / SKU")
+    expect(page).to have_no_link("User")
   end
 
   it "renders records" do

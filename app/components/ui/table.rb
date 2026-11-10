@@ -2,12 +2,16 @@
 
 class Components::Ui::Table < Components::Base
   include Phlex::Rails::Helpers::TurboFrameTag
+  include Phlex::Rails::Helpers::URLFor
+  include Phlex::Rails::Helpers::Request
 
   FRAME_ID = "table_frame"
 
   TABLE_CLASSES = "w-full border-separate border-spacing-0 text-left text-xs sm:text-sm"
   HEADER_CELL_CLASSES = "whitespace-nowrap border-b border-border px-3 py-2.5 text-xs font-medium uppercase " \
                         "tracking-wider text-muted sm:px-5"
+  ORDER_LINK_CLASSES = "-mx-1 inline-flex items-center gap-1 rounded-sm px-1 uppercase transition-colors focus-ring " \
+                       "hover:text-primary"
 
   ROW_CLASSES = "group transition-colors not-last:*:border-b *:border-border/60 hover:bg-border/60 " \
                 "focus-within:bg-border/40"
@@ -18,12 +22,13 @@ class Components::Ui::Table < Components::Base
   EMPTY_ROW_CLASSES = "px-5 py-16 text-center"
   EMPTY_ROW_ICON_CLASSES = "mx-auto mb-3 grid size-10 place-items-center rounded-full bg-background text-muted"
 
-  Column = Data.define(:header, :html_options, :content, :actions)
+  Column = Data.define(:header, :order_key, :html_options, :content, :actions)
 
-  def initialize(records, href: nil, pagination: nil)
+  def initialize(records, href: nil, pagination: nil, current_order: nil)
     @records = records
     @href = href
     @pagination = pagination
+    @current_order = current_order
     @columns = []
   end
 
@@ -33,12 +38,12 @@ class Components::Ui::Table < Components::Base
     turbo_frame_tag(FRAME_ID, target: "main_content") { render_table }
   end
 
-  def column(header = nil, **html_options, &content)
-    @columns << Column.new(header:, html_options:, content:, actions: false)
+  def column(header = nil, order_key: nil, **html_options, &content)
+    @columns << Column.new(header:, order_key:, html_options:, content:, actions: false)
   end
 
   def actions(&content)
-    @columns << Column.new(header: nil, html_options: {}, content:, actions: true)
+    @columns << Column.new(header: nil, order_key: nil, html_options: {}, content:, actions: true)
   end
 
   private
@@ -58,13 +63,37 @@ class Components::Ui::Table < Components::Base
 
   def render_head
     thead(class: "bg-background/60") do
-      tr do
-        @columns.each do |column|
-          next th(class: [HEADER_CELL_CLASSES, "w-px"]) unless column.header
+      tr { @columns.each { render_header_cell(it) } }
+    end
+  end
 
-          th(class: HEADER_CELL_CLASSES) { column.header }
-        end
+  def render_header_cell(column)
+    th(class: [HEADER_CELL_CLASSES, ("w-px" unless column.header)]) do
+      if orderable?(column)
+        render_order_link(column)
+      else
+        plain column.header
       end
+    end
+  end
+
+  def render_order_link(column)
+    a(
+      href: order_url(column.order_key),
+      class: ORDER_LINK_CLASSES,
+      data: { turbo_frame: FRAME_ID, turbo_action: "advance" }
+    ) do
+      plain column.header
+      render_order_icon(column)
+    end
+  end
+
+  def render_order_icon(column)
+    if @current_order.ordered_by?(column.order_key)
+      icon = @current_order.direction == "asc" ? "chevron-up" : "chevron-down"
+      render PhlexIcons::Icon.new(icon, class: "size-3.5")
+    else
+      render PhlexIcons::Icon.new("chevrons-up-down", class: "size-3.5 opacity-50")
     end
   end
 
@@ -114,4 +143,10 @@ class Components::Ui::Table < Components::Base
       end
     end
   end
+
+  def order_url(key)
+    url_for(request.query_parameters.merge(order: key, order_direction: @current_order.next_direction(key), page: nil))
+  end
+
+  def orderable?(column) = @current_order && column.order_key
 end

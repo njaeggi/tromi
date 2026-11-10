@@ -27,6 +27,15 @@ RSpec.describe "Materials::QuantityLogs", type: :request do
           expect(response.body).to include("Black Washed Denim")
         end
 
+        it "renders quantity logs in requested order" do
+          create(:material_quantity_log, material: create(:fabric, name: "Wool"), quantity: 3)
+          create(:material_quantity_log, material: create(:fabric, name: "Cotton"), quantity: 1)
+
+          get quantity_logs_path(order: "quantity", order_direction: "asc")
+
+          expect(response.body).to match(/Cotton.*Wool/m)
+        end
+
         it "renders only table for table frame request" do
           create(:material_quantity_log)
 

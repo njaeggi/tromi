@@ -81,6 +81,31 @@ RSpec.describe Components::Ui::Table do
     end
   end
 
+  context "with order" do
+    subject(:html) do
+      described_class.new([fabric], current_order:).render_in(view_context) do |table|
+        table.column("Material", order_key: :material) { it.name }
+        table.column("Width") { it.width }
+      end
+    end
+
+    let(:current_order) { Orderable::CurrentOrder.new(key: :material, direction: "asc") }
+
+    before do
+      view_context.request.path_parameters = { controller: "materials", action: "index" }
+    end
+
+    it "renders order links in header" do
+      expect(page).to have_link("Material", href: "/materials?order=material&order_direction=desc")
+      expect(page).to have_element(:a, text: "Material", data: { turbo_frame: "table_frame", turbo_action: "advance" })
+    end
+
+    it "renders header without order as text" do
+      expect(page).to have_selector("thead th", exact_text: "Width")
+      expect(page).to have_no_link("Width")
+    end
+  end
+
   context "with href" do
     subject(:html) do
       described_class.new([fabric], href: ->(_material) { materials_path }).render_in(view_context) do |table|
