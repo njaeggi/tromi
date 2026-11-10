@@ -28,6 +28,8 @@ gem "ruby-vips", "~> 2.2", require: false
 
 gem "phlex-icons-lucide", "~> 2.56"
 gem "phlex-rails", "~> 2.4"
+# refract 1.1.0 still references Prism::MissingNode, which was removed in prism 2.0
+gem "prism", "< 2"
 gem "tailwindcss-rails", "~> 4.6"
 
 gem "pdf-inspector", "~> 1.3", group: :test, require: "pdf/inspector"
