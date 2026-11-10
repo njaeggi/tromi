@@ -43,7 +43,7 @@ RSpec.describe "Materials::QuantityLogs", type: :request do
 
           expect(response.body).to start_with("<turbo-frame id=\"table_frame\"")
           expect(response.body).to include("Black Washed Denim")
-          expect(response.body).not_to include("h1")
+          expect(response.body).not_to include("<h1")
         end
       end
     end

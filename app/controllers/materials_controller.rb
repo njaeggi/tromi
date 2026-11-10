@@ -1,8 +1,14 @@
 # frozen_string_literal: true
 
 class MaterialsController < ApplicationController
+  include Orderable
+  include TableRendering
+
+  orderable_by name: :name, quantity: :quantity, unit_cost: :unit_cost, default: [:name, :asc]
+
   def index
-    render Views::Materials::Index.new(materials:)
+    render_page_or_table Views::Materials::Index.new(materials:, current_order:),
+                         Components::Materials::Table.new(materials:, current_order:)
   end
 
   def show
@@ -64,5 +70,5 @@ class MaterialsController < ApplicationController
 
   def material = @material ||= params[:id] ? Material.find(params.expect(:id)) : build_material
 
-  def materials = @materials ||= Material.order(:name)
+  def materials = @materials ||= ordered(Material.all)
 end

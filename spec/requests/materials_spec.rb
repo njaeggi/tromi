@@ -14,11 +14,25 @@ RSpec.describe "Materials", type: :request do
   end
 
   describe "GET#index" do
-    it "renders table" do
+    it "renders table ordered by name" do
       get materials_path
 
       expect(response).to have_http_status(:success)
+      expect(response.body).to match(/Black Washed Denim.*Brass Zipper/m)
+    end
+
+    it "renders materials in requested order" do
+      get materials_path(order: "quantity", order_direction: "desc")
+
+      expect(response.body).to match(/Brass Zipper.*Black Washed Denim/m)
+    end
+
+    it "renders only table for table frame request" do
+      get materials_path, headers: { "Turbo-Frame" => "table_frame" }
+
+      expect(response.body).to start_with("<turbo-frame id=\"table_frame\"")
       expect(response.body).to include("Black Washed Denim")
+      expect(response.body).not_to include("<h1")
     end
   end
 

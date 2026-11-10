@@ -6,6 +6,7 @@
 - Transactions overview page
 - Tables support pagination
 - Transaction table is now orderable by date, quantity and total cost
+- Material table is now sortable by name, quantity and unit cost
 
 ## [0.3.0] - 2026-11-06
 
