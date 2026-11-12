@@ -2,13 +2,15 @@
 
 class MaterialsController < ApplicationController
   include Orderable
+  include Filterable
   include TableRendering
 
   orderable_by name: :name, quantity: :quantity, unit_cost: :unit_cost, default: [:name, :asc]
+  filterable_by type: Filterable::Choice.new(Material::TYPES)
 
   def index
-    render_page_or_table Views::Materials::Index.new(materials:, current_order:),
-                         Components::Materials::Table.new(materials:, current_order:)
+    render_page_or_table Views::Materials::Index.new(materials:, current_order:, current_filters:),
+                         Components::Materials::Table.new(materials:, current_order:, current_filters:)
   end
 
   def show
@@ -70,5 +72,5 @@ class MaterialsController < ApplicationController
 
   def material = @material ||= params[:id] ? Material.find(params.expect(:id)) : build_material
 
-  def materials = @materials ||= ordered(Material.all)
+  def materials = @materials ||= ordered(filtered(Material.all))
 end

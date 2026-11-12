@@ -24,18 +24,26 @@ class Components::Ui::Table < Components::Base
 
   Column = Data.define(:header, :order_key, :html_options, :content, :actions)
 
-  def initialize(records, href: nil, pagination: nil, current_order: nil)
+  def initialize(records, href: nil, pagination: nil, current_order: nil, current_filters: {})
     @records = records
     @href = href
     @pagination = pagination
     @current_order = current_order
+    @current_filters = current_filters
     @columns = []
   end
 
   def view_template(&)
     vanish(self, &)
 
-    turbo_frame_tag(FRAME_ID, target: "main_content") { render_table }
+    turbo_frame_tag(FRAME_ID, target: "main_content") do
+      Ui::TableFilters(@current_filters, &@filters) if @filters
+      render_table
+    end
+  end
+
+  def filters(&content)
+    @filters = content
   end
 
   def column(header = nil, order_key: nil, **html_options, &content)

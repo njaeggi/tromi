@@ -5,6 +5,8 @@ module ViewContextHelper
     @view_context ||= begin
       controller = ApplicationController.new
       controller.set_request!(ActionDispatch::TestRequest.create)
+      # Components building urls from the current request need a route
+      controller.request.path_parameters = { controller: "materials", action: "index" }
       controller.set_response!(ApplicationController.make_response!(controller.request))
       controller.view_context
     end

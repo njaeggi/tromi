@@ -91,10 +91,6 @@ RSpec.describe Components::Ui::Table do
 
     let(:current_order) { Orderable::CurrentOrder.new(key: :material, direction: "asc") }
 
-    before do
-      view_context.request.path_parameters = { controller: "materials", action: "index" }
-    end
-
     it "renders order links in header" do
       expect(page).to have_link("Material", href: "/materials?order=material&order_direction=desc")
       expect(page).to have_element(:a, text: "Material", data: { turbo_frame: "table_frame", turbo_action: "advance" })
@@ -103,6 +99,20 @@ RSpec.describe Components::Ui::Table do
     it "renders header without order as text" do
       expect(page).to have_selector("thead th", exact_text: "Width")
       expect(page).to have_no_link("Width")
+    end
+  end
+
+  context "with filters" do
+    subject(:html) do
+      described_class.new([fabric], current_filters: { type: "Material::Fabric" }).render_in(view_context) do |table|
+        table.filters { |filters| filters.pills(:type, [["Fabric", "Material::Fabric"]]) }
+        table.column("Material") { it.name }
+      end
+    end
+
+    it "renders filters" do
+      expect(page.find("turbo-frame#table_frame > div:first-child")).to have_link("Fabric")
+      expect(page).to have_element(:a, text: "Fabric", aria: { current: "true" })
     end
   end
 

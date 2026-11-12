@@ -170,6 +170,7 @@ en:
 
   global:
     new: "New"
+    all: "All"
     edit: "Edit"
     save: Save
     cancel: "Cancel"

@@ -7,14 +7,18 @@ RSpec.describe Components::Materials::Table do
   let(:current_order) { Orderable::CurrentOrder.new(key: :name, direction: "asc") }
   subject(:html) { described_class.new(materials: [fabric], current_order:).render_in(view_context) }
 
-  before do
-    view_context.request.path_parameters = { controller: "materials", action: "index" }
-  end
-
   it "renders table headers" do
     expect(page).to have_link("Material / SKU", href: "/materials?order=name&order_direction=desc")
     expect(page).to have_link("Quantity", href: "/materials?order=quantity&order_direction=asc")
     expect(page).to have_link("Cost / Unit", href: "/materials?order=unit_cost&order_direction=asc")
+  end
+
+  it "renders type filter" do
+    expect(page).to have_link("All", href: "/materials")
+    expect(page).to have_link("Fabric", href: "/materials?type=Material%3A%3AFabric")
+    expect(page).to have_link("Button", href: "/materials?type=Material%3A%3AButton")
+    expect(page).to have_link("Ribbon", href: "/materials?type=Material%3A%3ARibbon")
+    expect(page).to have_link("Trim", href: "/materials?type=Material%3A%3ATrim")
   end
 
   it "renders records" do

@@ -34,6 +34,14 @@ RSpec.describe "Materials", type: :request do
       expect(response.body).to include("Black Washed Denim")
       expect(response.body).not_to include("<h1")
     end
+
+    it "renders materials filtered by type" do
+      get materials_path(type: "Material::Trim")
+
+      expect(response.body).to include("Brass Zipper")
+      expect(response.body).not_to include("Black Washed Denim")
+      expect(response.body).to include("aria-current=\"true\">Trim</a>")
+    end
   end
 
   describe "GET#show" do

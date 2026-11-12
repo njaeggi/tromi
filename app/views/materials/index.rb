@@ -1,9 +1,10 @@
 # frozen_string_literal: true
 
 class Views::Materials::Index < Views::Base
-  def initialize(materials:, current_order: nil)
+  def initialize(materials:, current_order: nil, current_filters: {})
     @materials = materials
     @current_order = current_order
+    @current_filters = current_filters
   end
 
   def view_template
@@ -12,7 +13,11 @@ class Views::Materials::Index < Views::Base
       render_new_material_button
     end
 
-    Materials::Table(materials: @materials, current_order: @current_order)
+    Materials::Table(
+      materials: @materials,
+      current_order: @current_order,
+      current_filters: @current_filters
+    )
   end
 
   private
