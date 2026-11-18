@@ -6,7 +6,8 @@ RSpec.describe Views::Dashboard::Show do
   subject(:html) do
     described_class.new(
       monthly_costs: [Materials::ConsumptionCalculator::Month.new(date: Date.new(2026, 1, 1), total: 21.to_d)],
-      month_cost: 42.5.to_d
+      month_cost: 42.5.to_d,
+      recent_quantity_logs: [build(:material_quantity_log, created_at: Time.current)]
     ).render_in(view_context)
   end
 
@@ -34,5 +35,11 @@ RSpec.describe Views::Dashboard::Show do
   it "renders monthly costs chart" do
     expect(page).to have_selector("section h2", text: "Last 12 months")
     expect(page).to have_selector("section span", exact_text: "Jan")
+  end
+
+  it "renders recent transactions" do
+    expect(page).to have_selector("section h2", text: "Recent transactions")
+    expect(page).to have_selector("td", text: "Black Washed Denim")
+    expect(page).to have_link("See all transactions", href: "/quantity_logs")
   end
 end

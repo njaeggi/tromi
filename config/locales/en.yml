@@ -297,6 +297,9 @@ en:
         stock_value:
           title: "Stock value"
           subtitle: "Current value of all materials in stock"
+        recent_transactions:
+          title: "Recent transactions"
+          see_all: "See all transactions"
     materials:
       index:
         title: "Materials"

@@ -22,7 +22,7 @@ RSpec.describe Components::Materials::QuantityLogsTable do
   end
 
   it "renders records" do
-    expect(page).to have_selector("td", text: "Black Washed Denim#{quantity_log.material.sku}")
+    expect(page).to have_selector("td", text: "Black Washed Denim (#{quantity_log.material.sku})")
     expect(page).to have_selector("td", exact_text: "2.5 m")
     expect(page).to have_selector("td", exact_text: "CHF 26.25")
     expect(page).to have_selector("td", exact_text: quantity_log.user.email_address)
