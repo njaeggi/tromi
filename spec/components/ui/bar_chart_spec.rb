@@ -25,9 +25,12 @@ RSpec.describe Components::Ui::BarChart do
     expect(page).to have_element(:span, exact_text: "150 pcs", style: "bottom: 100.0%")
   end
 
-  it "renders bar heights relative to highest point" do
+  it "renders bars relative to highest point with staggering animation" do
     expect(page).to have_element(:div, style: "height: 80.0%", exact_text: "120")
     expect(page).to have_element(:div, style: "height: 0.0%", exact_text: "0")
     expect(page).to have_element(:div, style: "height: 40.0%", exact_text: "60")
+    expect(page).to have_element(:div, style: "--bar-delay: 0ms", exact_text: "120")
+    expect(page).to have_element(:div, style: "--bar-delay: 60ms", exact_text: "0")
+    expect(page).to have_element(:div, style: "--bar-delay: 120ms", exact_text: "60")
   end
 end

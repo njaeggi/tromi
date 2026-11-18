@@ -6,7 +6,9 @@ class Components::Ui::BarChart < Components::Base
   POINT_CLASSES = "absolute right-0 translate-y-1/2 whitespace-nowrap text-xs text-muted"
   BARS_CLASSES = "relative flex h-full items-end gap-2 sm:gap-4"
   BAR_COLUMN_CLASSES = "group flex h-full min-w-0 flex-1 items-end justify-center"
-  BAR_CLASSES = "relative w-full max-w-12 rounded-t-md bg-secondary transition-colors group-hover:bg-secondary/85"
+  BAR_CLASSES = "relative w-full max-w-12 rounded-t-md bg-secondary transition-colors group-hover:bg-secondary/85 " \
+                "motion-safe:animate-bar-grow motion-safe:[animation-delay:var(--bar-delay)]"
+  BAR_DELAY_MS = 60
   VALUE_CLASSES = "invisible absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap text-xs " \
                   "font-semibold text-primary group-hover:visible"
   LABEL_CLASSES = "min-w-0 flex-1 truncate text-center text-xs text-muted"
@@ -56,12 +58,12 @@ class Components::Ui::BarChart < Components::Base
 
   def render_bars
     div(class: BARS_CLASSES) do
-      @data.each { render_bar(it) }
+      @data.each_with_index { |value, index| render_bar(value, index) }
     end
   end
 
-  def render_bar(value)
-    div(class: BAR_COLUMN_CLASSES) do
+  def render_bar(value, index)
+    div(class: BAR_COLUMN_CLASSES, style: "--bar-delay: #{index * BAR_DELAY_MS}ms") do
       div(class: BAR_CLASSES, style: "height: #{percentage(value)}%") { span(class: VALUE_CLASSES) { value } }
     end
   end
