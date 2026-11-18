@@ -9,7 +9,7 @@ class Material::QuantityLog < ApplicationRecord
 
   before_validation :calculate_total_cost, on: :create
 
-  scope :in_period, ->(from, to) { where(created_at: from..to) }
+  scope :in_period, ->(dates) { where(created_at: dates.begin.beginning_of_day..dates.end.end_of_day) }
 
   private
 

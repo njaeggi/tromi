@@ -21,7 +21,6 @@ Rails.application.routes.draw do
   end
 
   resources :quantity_logs, only: :index, module: :materials
-
   get "up" => "rails/health#show", as: :rails_health_check
 
   root "dashboard#show"

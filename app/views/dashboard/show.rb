@@ -1,11 +1,19 @@
 # frozen_string_literal: true
 
 class Views::Dashboard::Show < Views::Base
+  def initialize(monthly_costs:, month_cost:)
+    @monthly_costs = monthly_costs
+    @month_cost = month_cost
+  end
+
   def view_template
     Ui::PageHeader(title: t(".title"))
 
     div(class: "flex flex-col gap-6") do
       render_stats
+      Ui::Card(title: t(".consumption_chart.title")) do
+        Consumptions::BarChart(months: @monthly_costs)
+      end
     end
   end
 
@@ -13,10 +21,7 @@ class Views::Dashboard::Show < Views::Base
 
   def render_stats
     div(class: "grid gap-4 sm:grid-cols-2 xl:grid-cols-4") do
-      render_stat(:month_cost, number_to_currency(Material::QuantityLog.in_period(
-        Time.zone.now.beginning_of_month,
-        Time.zone.now
-      ).sum(:total_cost).to_d))
+      render_stat(:month_cost, number_to_currency(@month_cost))
       render_stat(:stock_value, number_to_currency(Material.total_stock_value))
     end
   end

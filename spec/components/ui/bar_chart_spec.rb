@@ -1,0 +1,33 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Components::Ui::BarChart do
+  subject(:html) do
+    described_class.new(
+      x_axis: ["Jan", "Feb", "Mar"],
+      y_axis: { 0 => "0 pcs", 50 => "50 pcs", 100 => "100 pcs", 150 => "150 pcs" },
+      data: [120, 0, 60]
+    ).render_in(view_context)
+  end
+
+  it "renders x axis labels in order" do
+    expect(page).to have_selector("span", exact_text: "Jan")
+    expect(page).to have_selector("span", exact_text: "Feb")
+    expect(page).to have_selector("span", exact_text: "Mar")
+    expect(html).to match(/Jan.*Feb.*Mar/m)
+  end
+
+  it "renders y axis points" do
+    expect(page).to have_element(:span, exact_text: "0 pcs", style: "bottom: 0.0%")
+    expect(page).to have_element(:span, exact_text: "50 pcs", style: "bottom: 33.33%")
+    expect(page).to have_element(:span, exact_text: "100 pcs", style: "bottom: 66.67%")
+    expect(page).to have_element(:span, exact_text: "150 pcs", style: "bottom: 100.0%")
+  end
+
+  it "renders bar heights relative to highest point" do
+    expect(page).to have_element(:div, style: "height: 80.0%", exact_text: "120")
+    expect(page).to have_element(:div, style: "height: 0.0%", exact_text: "0")
+    expect(page).to have_element(:div, style: "height: 40.0%", exact_text: "60")
+  end
+end

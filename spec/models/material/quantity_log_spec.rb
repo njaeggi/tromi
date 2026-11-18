@@ -46,9 +46,9 @@ RSpec.describe Material::QuantityLog, type: :model do
     let!(:material_quantity_log2) { create(:material_quantity_log, created_at: 1.day.from_now) }
     let!(:too_late) { create(:material_quantity_log, created_at: 7.days.from_now) }
 
-    it "returns logs within the period including boundaries" do
+    it "returns logs within dates including full boundary days" do
       expect(
-        Material::QuantityLog.in_period(5.days.ago, 5.days.from_now)
+        Material::QuantityLog.in_period(5.days.ago..5.days.from_now)
       ).to contain_exactly(material_quantity_log1, material_quantity_log2)
     end
   end
