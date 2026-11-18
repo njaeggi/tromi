@@ -22,7 +22,7 @@ Tromi (**T**extile & **R**esource **O**rganizer for **M**aterial **I**nventory) 
 
 You need:
 
-- Ruby 3.4.7
+- Ruby 3.4
 - PostgreSQL running locally
 
 Then:
