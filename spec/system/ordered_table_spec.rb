@@ -6,7 +6,7 @@ RSpec.describe "ordered table", type: :system do
   let(:user) { create(:user) }
 
   before do
-    create_list(:material_quantity_log, 15, user:)
+    create_list(:material_quantity_log, 20, user:)
     create(:material_quantity_log, material: create(:fabric, name: "Alpaca Wool"), user:, created_at: 100.years.ago)
 
     sign_in_as(user)
@@ -34,7 +34,7 @@ RSpec.describe "ordered table", type: :system do
 
     within("turbo-frame#table_frame") { click_on "2" }
 
-    expect(page).to have_content("Showing 16–16 of 16")
+    expect(page).to have_content("Showing 21–21 of 21")
     expect(page).to have_no_content("Alpaca Wool")
     expect(page).to have_current_path(quantity_logs_path(order: "date", order_direction: "asc", page: 2))
   end
