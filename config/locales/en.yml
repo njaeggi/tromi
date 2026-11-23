@@ -186,6 +186,10 @@ en:
       deleted: "%{record} has been deleted."
 
   components:
+    dashboard:
+      month_overview:
+        month_cost:
+          title: "Consumption"
     collections:
       form:
         details:
@@ -291,8 +295,6 @@ en:
         title: "Dashboard"
         consumption_chart:
           title: "Consumption per month"
-        month_cost:
-          title: "Consumption"
     materials:
       index:
         title: "Materials"

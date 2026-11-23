@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
 class Views::Dashboard::Show < Views::Base
-  def initialize(monthly_costs:, month_cost:)
+  def initialize(monthly_costs:, month:, month_cost:)
     @monthly_costs = monthly_costs
+    @month = month
     @month_cost = month_cost
   end
 
@@ -11,23 +12,13 @@ class Views::Dashboard::Show < Views::Base
 
     div(class: "flex flex-col gap-6") do
       Ui::Card(title: t(".consumption_chart.title")) do
-        Consumptions::BarChart(months: @monthly_costs)
+        Consumptions::BarChart(
+          months: @monthly_costs,
+          selected: @month,
+          turbo_frame: Components::Dashboard::MonthOverview::FRAME_ID
+        )
       end
-      render_stats
-    end
-  end
-
-  private
-
-  def render_stats
-    div(class: "grid gap-4 sm:grid-cols-2") do
-      render_stat(:month_cost, number_to_currency(@month_cost))
-    end
-  end
-
-  def render_stat(key, value)
-    Ui::Card(title: t(".#{key}.title")) do
-      div(class: "text-2xl font-semibold tracking-tight text-primary") { value }
+      Dashboard::MonthOverview(month_cost: @month_cost)
     end
   end
 end

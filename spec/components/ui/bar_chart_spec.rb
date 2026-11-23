@@ -7,7 +7,10 @@ RSpec.describe Components::Ui::BarChart do
     described_class.new(
       x_axis: ["Jan", "Feb", "Mar"],
       y_axis: { 0 => "0 pcs", 50 => "50 pcs", 100 => "100 pcs", 150 => "150 pcs" },
-      data: [120, 0, 60]
+      data: [120, 0, 60],
+      links: ["/jan", "/feb", "/mar"],
+      selected: 1,
+      turbo_frame: "details"
     ).render_in(view_context)
   end
 
@@ -29,8 +32,27 @@ RSpec.describe Components::Ui::BarChart do
     expect(page).to have_element(:div, style: "height: 80.0%", exact_text: "120")
     expect(page).to have_element(:div, style: "height: 0.0%", exact_text: "0")
     expect(page).to have_element(:div, style: "height: 40.0%", exact_text: "60")
-    expect(page).to have_element(:div, style: "--bar-delay: 0ms", exact_text: "120")
-    expect(page).to have_element(:div, style: "--bar-delay: 60ms", exact_text: "0")
-    expect(page).to have_element(:div, style: "--bar-delay: 120ms", exact_text: "60")
+    expect(page).to have_element(:a, style: "--bar-delay: 0ms", exact_text: "120")
+    expect(page).to have_element(:a, style: "--bar-delay: 60ms", exact_text: "0")
+    expect(page).to have_element(:a, style: "--bar-delay: 120ms", exact_text: "60")
+  end
+
+  it "renders bars as links into turbo frame" do
+    expect(page).to have_element(:a, href: "/jan",
+                                     exact_text: "120",
+                                     data: { turbo_frame: "details", turbo_action: "advance" })
+    expect(page).to have_element(:a, href: "/feb",
+                                     exact_text: "0",
+                                     data: { turbo_frame: "details", turbo_action: "advance" })
+    expect(page).to have_element(:a, href: "/mar",
+                                     exact_text: "60",
+                                     data: { turbo_frame: "details", turbo_action: "advance" })
+  end
+
+  it "marks selected bar" do
+    expect(page).to have_element(:div, data: { controller: "current" })
+    expect(page).to have_element(:a, href: "/feb",
+                                     aria: { current: "true" },
+                                     data: { current_target: "item", action: "current#select" })
   end
 end

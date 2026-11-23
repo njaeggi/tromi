@@ -8,7 +8,9 @@ RSpec.describe Components::Consumptions::BarChart do
       months: [
         Materials::ConsumptionCalculator::Month.new(date: Date.new(2026, 1, 1), total: 3481.5.to_d),
         Materials::ConsumptionCalculator::Month.new(date: Date.new(2026, 2, 1), total: 120.to_d)
-      ]
+      ],
+      selected: Date.new(2026, 2, 1),
+      turbo_frame: "month_overview"
     ).render_in(view_context)
   end
 
@@ -27,5 +29,12 @@ RSpec.describe Components::Consumptions::BarChart do
   it "renders costs as bar heights" do
     expect(page).to have_element(:div, style: "height: 58.03%", exact_text: "3481.5")
     expect(page).to have_element(:div, style: "height: 2.0%", exact_text: "120.0")
+  end
+
+  it "links bars to month" do
+    expect(page).to have_link(href: "/?month=1&year=2026", exact_text: "3481.5")
+    expect(page).to have_element(:a, href: "/?month=2&year=2026",
+                                     data: { turbo_frame: "month_overview" },
+                                     aria: { current: "true" })
   end
 end

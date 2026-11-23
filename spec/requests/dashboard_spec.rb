@@ -44,6 +44,15 @@ RSpec.describe "Dashboard", type: :request do
         expect(response.body).to include("CHF 42.00")
       end
 
+      it "renders only month overview for frame request" do
+        create(:material_quantity_log, created_at: Time.zone.local(2026, 3, 15))
+
+        get root_path(year: 2026, month: 3), headers: { "Turbo-Frame" => "month_overview" }
+
+        expect(response.body).to include("CHF 21.00")
+        expect(response.body).not_to include("Consumption per month")
+      end
+
       it "falls back to current month for invalid params" do
         create(:material_quantity_log)
 

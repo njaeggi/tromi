@@ -1,15 +1,20 @@
 # frozen_string_literal: true
 
 class Components::Consumptions::BarChart < Components::Base
-  def initialize(months:)
+  def initialize(months:, selected:, turbo_frame: nil)
     @months = months
+    @selected = selected
+    @turbo_frame = turbo_frame
   end
 
   def view_template
     Ui::BarChart(
       x_axis: formatted_months,
       y_axis: formatted_amount_points,
-      data: data
+      data: data,
+      links: links,
+      selected: @months.index { it.date == @selected },
+      turbo_frame: @turbo_frame
     )
   end
 
@@ -24,4 +29,6 @@ class Components::Consumptions::BarChart < Components::Base
   end
 
   def data = @months.map { it.total.to_f }
+
+  def links = @months.map { root_path(year: it.date.year, month: it.date.month) }
 end
