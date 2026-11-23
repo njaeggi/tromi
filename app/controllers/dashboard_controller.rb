@@ -1,13 +1,12 @@
 # frozen_string_literal: true
 
 class DashboardController < ApplicationController
+  include PeriodSelectable
+
   def show
     render Views::Dashboard::Show.new(
-      monthly_costs: consumption_calculator.monthly_totals(
-        Date.current.prev_month(11).beginning_of_month..Date.current
-      ),
-      month_cost: consumption_calculator.monthly_total(Date.current),
-      recent_quantity_logs: recent_quantity_logs
+      monthly_costs: consumption_calculator.monthly_totals(month.all_year),
+      month_cost: consumption_calculator.monthly_total(month)
     )
   end
 
@@ -15,9 +14,5 @@ class DashboardController < ApplicationController
 
   def consumption_calculator = @consumption_calculator ||= Materials::ConsumptionCalculator.new
 
-  def recent_quantity_logs
-    Material::QuantityLog.includes(:material, :user)
-                         .order(created_at: :desc)
-                         .limit(10)
-  end
+  def month = @month ||= Date.new(selected_year || Date.current.year, selected_month || Date.current.month)
 end

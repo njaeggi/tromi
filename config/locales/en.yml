@@ -290,16 +290,9 @@ en:
       show:
         title: "Dashboard"
         consumption_chart:
-          title: "Last 12 months"
+          title: "Consumption per month"
         month_cost:
-          title: "Consumption this month"
-          subtitle: "Total cost of materials used this month"
-        stock_value:
-          title: "Stock value"
-          subtitle: "Current value of all materials in stock"
-        recent_transactions:
-          title: "Recent transactions"
-          see_all: "See all transactions"
+          title: "Consumption"
     materials:
       index:
         title: "Materials"
