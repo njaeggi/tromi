@@ -23,7 +23,7 @@ gem "bootsnap", require: false
 gem "thruster", require: false
 
 gem "active_storage_validations", "~> 4.1"
-gem "image_processing", "~> 2.1"
+gem "image_processing", "~> 2.3"
 gem "ruby-vips", "~> 2.2", require: false
 
 gem "phlex-icons-lucide", "~> 2.56"
