@@ -64,6 +64,7 @@ group :development do
 end
 
 group :test do
-  gem "capybara"
+  # TODO: Back to the released gem once the Chrome 158 fix (teamcapybara/capybara#2868) is released
+  gem "capybara", github: "teamcapybara/capybara"
   gem "selenium-webdriver"
 end
