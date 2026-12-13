@@ -34,6 +34,15 @@ class Components::Layout::Menu < Components::Base
 
   def render_bottom_items = render_links(BOTTOM_ITEMS)
 
+  def render_version
+    a(href: Rails.configuration.x.changelog_url,
+      target: "_blank",
+      rel: "noopener noreferrer",
+      class: "block rounded-lg px-2.5 text-xs text-muted transition-colors hover:text-primary focus-ring") do
+      t("layout.menu.version", version: Rails.configuration.x.version)
+    end
+  end
+
   def render_links(items)
     items.each do |item|
       li { render link_for(item) }

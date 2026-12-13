@@ -19,6 +19,12 @@ RSpec.describe Components::Layout::Menu::Mobile do
     expect(page).to have_link("Settings", href: "/settings/edit", visible: false)
   end
 
+  it "renders version with to changelog" do
+    expect(page).to have_link(
+      "Version Development", href: "https://github.com/njaeggi/tromi/blob/main/CHANGELOG.md", visible: false
+    )
+  end
+
   it "marks link for current page as active" do
     expect(page.find_link("Dashboard", visible: false)[:"aria-current"]).to eq("page")
     expect(page.find_link("Materials", visible: false)[:"aria-current"]).to be_nil

@@ -18,6 +18,7 @@ class Components::Layout::Menu::Mobile < Components::Layout::Menu
       nav(class: PANEL_CLASSES, data: { controller: "menu", action: "#{CONTROLLER_ACTIONS} click->details#close" }) do
         ul(class: "flex flex-col gap-1") { render_items }
         ul(class: "mt-3 flex flex-col gap-1 border-t border-border pt-3") { render_bottom_items }
+        div(class: "mt-3") { render_version }
       end
     end
   end

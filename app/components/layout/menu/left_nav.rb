@@ -6,7 +6,10 @@ class Components::Layout::Menu::LeftNav < Components::Layout::Menu
         data: { controller: "menu", action: CONTROLLER_ACTIONS }) do
       div(class: "sticky top-20 flex h-[calc(100vh-6rem)] flex-col justify-between") do
         ul(class: "flex flex-col gap-1") { render_items }
-        ul(class: "flex flex-col gap-1") { render_bottom_items }
+        div(class: "flex flex-col gap-3") do
+          ul(class: "flex flex-col gap-1") { render_bottom_items }
+          render_version
+        end
       end
     end
   end

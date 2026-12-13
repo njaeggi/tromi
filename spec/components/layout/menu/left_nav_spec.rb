@@ -15,6 +15,12 @@ RSpec.describe Components::Layout::Menu::LeftNav do
     expect(page).to have_link("Settings", href: "/settings/edit")
   end
 
+  it "renders version with to changelog" do
+    expect(page).to have_link(
+      "Version Development", href: "https://github.com/njaeggi/tromi/blob/main/CHANGELOG.md"
+    )
+  end
+
   it "marks link for current page as active" do
     expect(page.find_link("Dashboard")[:"aria-current"]).to eq("page")
     expect(page.find_link("Materials")[:"aria-current"]).to be_nil
