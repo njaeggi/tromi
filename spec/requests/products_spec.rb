@@ -162,6 +162,7 @@ RSpec.describe "Products", type: :request do
               material_id: trim.id,
               quantity: 4,
               care_label_name: "Lining",
+              exclude_from_care_label: "1",
               position: 2
             }
           }
@@ -179,6 +180,7 @@ RSpec.describe "Products", type: :request do
         material_id: trim.id,
         quantity: 4,
         care_label_name: "Lining",
+        exclude_from_care_label: true,
         position: 2
       )
 

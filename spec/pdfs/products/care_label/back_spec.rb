@@ -59,6 +59,13 @@ RSpec.describe Pdfs::Products::CareLabel::Back do
                            "WASH INSIDE OUT\nWASH WITH SIMILAR\nCOLOURS"
   end
 
+  it "does not draw materials excluded from care label" do
+    product.bill_of_materials.first.exclude_from_care_label = true
+    back.pdf_template
+
+    expect(pdf_text).to eq "BLACK\nWASHED\nDENIM\n100% WOOL\nWASH INSIDE OUT\nWASH WITH SIMILAR\nCOLOURS"
+  end
+
   it "grows in height if material list becomes super long" do
     product.bill_of_materials = build_list(:bill_of_material, 8)
 

@@ -95,5 +95,7 @@ class Pdfs::Products::CareLabel::Back < Pdfs::Base
     bill_of_material.material_animal_origin? ? "#{name}#{ANIMAL_ORIGIN_MARK}" : name
   end
 
-  def bill_of_materials = @product.bill_of_materials.select { it.material_composition.present? }
+  def bill_of_materials
+    @product.bill_of_materials.select { !it.exclude_from_care_label? && it.material_composition.present? }
+  end
 end

@@ -13,22 +13,17 @@ RSpec.describe Components::Products::BillOfMaterialFields do
     end.render_in(view_context)
   end
 
-  it "renders material select" do
+  it "renders fields" do
     expect(page).to have_select(
       "Material",
       options: ["Please select", "Black Washed Denim (FABRIC-1)", "Cotton Twill Ribbon (RIBBON-1)"],
       selected: "Cotton Twill Ribbon (RIBBON-1)"
     )
-  end
-
-  it "renders care label name field" do
     expect(page).to have_field("Name on care label", type: "text")
     expect(page).to have_text(
       "Printed on the care label instead of the material name. Leave empty to use the material name."
     )
-  end
-
-  it "renders quantity field" do
     expect(page).to have_field("Quantity", with: "2.5")
+    expect(page).to have_unchecked_field("Exclude from care label")
   end
 end

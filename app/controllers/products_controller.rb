@@ -46,7 +46,7 @@ class ProductsController < ApplicationController
     params.expect(product: [
                     :name, :sku, :sku_number, :line, :manufacturing_country, :care_instructions, {
                       bill_of_materials_attributes: [
-                        [:id, :material_id, :quantity, :care_label_name, :position, :_destroy]
+                        [:id, :material_id, :quantity, :care_label_name, :exclude_from_care_label, :position, :_destroy]
                       ]
                     }
                   ])

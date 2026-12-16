@@ -45,6 +45,7 @@ en:
         material_id: "Material"
         quantity: "Quantity"
         care_label_name: "Name on care label"
+        exclude_from_care_label: "Exclude from care label"
         position: "Position"
         created_at: "Created at"
         updated_at: "Updated at"
