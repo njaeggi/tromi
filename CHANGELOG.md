@@ -3,11 +3,17 @@
 ## [Unreleased]
 
 ### Features
-- Transactions overview page
-- Tables support pagination
+- Introduce transactions overview page
+- Tables now support pagination, currently only active on transation table
 - Transaction table is now orderable by date, quantity and total cost
 - Material table is now sortable by name, quantity and unit cost
 - Material table can be filtered by type
+- Introduce dashboard graphs
+- Bill of materials can be excluded from the care label
+- Version number is displayed in the navigation
+
+### Fixed/Improved
+- Uploaded files are persisted in a Docker volume
 
 ## [0.3.0] - 2026-11-06
 
