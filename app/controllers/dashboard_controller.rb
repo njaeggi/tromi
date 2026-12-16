@@ -5,17 +5,17 @@ class DashboardController < ApplicationController
 
   def show
     if turbo_frame_request_id == Components::Dashboard::MonthOverview::FRAME_ID
-      render Components::Dashboard::MonthOverview.new(month_cost:)
+      render Components::Dashboard::MonthOverview.new(material_totals:)
     else
-      render Views::Dashboard::Show.new(monthly_costs:, month:, month_cost:)
+      render Views::Dashboard::Show.new(monthly_costs:, month:, material_totals:)
     end
   end
 
   private
 
-  def monthly_costs = consumption_calculator.monthly_totals(month.all_year)
+  def material_totals = consumption_calculator.totals_by_material(month)
 
-  def month_cost = consumption_calculator.monthly_total(month)
+  def monthly_costs = consumption_calculator.totals_by_month(month.all_year)
 
   def consumption_calculator = @consumption_calculator ||= Materials::ConsumptionCalculator.new
 

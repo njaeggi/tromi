@@ -7,15 +7,17 @@ RSpec.describe Views::Dashboard::Show do
     described_class.new(
       monthly_costs: [Materials::ConsumptionCalculator::Month.new(date: Date.new(2026, 1, 1), total: 21.to_d)],
       month: Date.new(2026, 1, 1),
-      month_cost: 42.5.to_d
+      material_totals: [material_total.new(material: build(:fabric), quantity: 2.to_d, total: 42.5.to_d)]
     ).render_in(view_context)
   end
+
+  let(:material_total) { Materials::ConsumptionCalculator::MaterialTotal }
 
   it "renders title" do
     expect(page).to have_selector("h1", text: "Dashboard")
   end
 
-  it "renders cost of materials consumed this month" do
+  it "renders consumption of selected month" do
     expect(page).to have_selector("turbo-frame#month_overview", text: "CHF 42.50")
   end
 
@@ -26,7 +28,7 @@ RSpec.describe Views::Dashboard::Show do
                                      data: { turbo_frame: "month_overview" })
   end
 
-  it "renders chart above stats" do
+  it "renders chart above month overview" do
     expect(html).to match(/Consumption per month.*CHF 42.50/m)
   end
 end
