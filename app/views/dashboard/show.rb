@@ -18,7 +18,7 @@ class Views::Dashboard::Show < Views::Base
           turbo_frame: Components::Dashboard::MonthOverview::FRAME_ID
         )
       end
-      Dashboard::MonthOverview(material_totals: @material_totals)
+      Dashboard::MonthOverview(month: @month, material_totals: @material_totals)
     end
   end
 end

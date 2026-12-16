@@ -187,6 +187,9 @@ en:
       deleted: "%{record} has been deleted."
 
   components:
+    dashboard:
+      month_overview:
+        range: "%{from} – %{to}"
     consumptions:
       material_breakdown:
         title: "Consumption"

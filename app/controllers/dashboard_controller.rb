@@ -5,7 +5,7 @@ class DashboardController < ApplicationController
 
   def show
     if turbo_frame_request_id == Components::Dashboard::MonthOverview::FRAME_ID
-      render Components::Dashboard::MonthOverview.new(material_totals:)
+      render Components::Dashboard::MonthOverview.new(month:, material_totals:)
     else
       render Views::Dashboard::Show.new(monthly_costs:, month:, material_totals:)
     end
