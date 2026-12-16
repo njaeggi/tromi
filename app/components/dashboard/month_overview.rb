@@ -5,23 +5,13 @@ class Components::Dashboard::MonthOverview < Components::Base
 
   FRAME_ID = "month_overview"
 
-  def initialize(month_cost:)
-    @month_cost = month_cost
+  def initialize(material_totals:)
+    @material_totals = material_totals
   end
 
   def view_template
-    turbo_frame_tag(FRAME_ID) do
-      div(class: "grid gap-4 sm:grid-cols-2") do
-        render_stat(:month_cost, number_to_currency(@month_cost))
-      end
-    end
-  end
-
-  private
-
-  def render_stat(key, value)
-    Ui::Card(title: t(".#{key}.title")) do
-      div(class: "text-2xl font-semibold tracking-tight text-primary") { value }
+    turbo_frame_tag(FRAME_ID, class: "flex flex-col gap-6") do
+      Consumptions::MaterialBreakdown(materials: @material_totals)
     end
   end
 end

@@ -187,10 +187,14 @@ en:
       deleted: "%{record} has been deleted."
 
   components:
-    dashboard:
-      month_overview:
-        month_cost:
-          title: "Consumption"
+    consumptions:
+      material_breakdown:
+        title: "Consumption"
+        total: "Total"
+        material: "Material"
+        used: "Used"
+        cost: "Cost"
+        other: "Other"
     collections:
       form:
         details:
