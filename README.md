@@ -1,5 +1,9 @@
 # Tromi
 
+[![CI](https://github.com/njaeggi/tromi/actions/workflows/ci.yml/badge.svg)](https://github.com/njaeggi/tromi/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/njaeggi/tromi)](https://github.com/njaeggi/tromi/releases)
+[![License: MIT](https://img.shields.io/github/license/njaeggi/tromi)](LICENSE)
+
 **T**extile & **R**esource **O**rganizer for **M**aterial **I**nventory
 
 ![Tromi dashboard](docs/screenshots/dashboard.png)
