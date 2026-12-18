@@ -3,7 +3,6 @@
 source "https://rubygems.org"
 
 gem "importmap-rails"
-gem "jbuilder"
 gem "pg", "~> 1.7"
 gem "propshaft"
 gem "puma", ">= 5.0"
