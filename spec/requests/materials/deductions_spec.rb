@@ -54,6 +54,7 @@ RSpec.describe "Materials::Deductions", type: :request do
         end.not_to change(Material::QuantityLog, :count)
 
         expect(response).to have_http_status(:unprocessable_content)
+        expect(flash[:alert]).to eq("Quantity can't exceed the current stock level")
       end
     end
   end

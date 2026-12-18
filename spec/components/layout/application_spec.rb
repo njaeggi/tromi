@@ -16,9 +16,10 @@ RSpec.describe Components::Layout::Application do
     expect(page).to have_no_element(:meta, name: "turbo-visit-control", visible: false)
   end
 
-  it "renders content without navigation" do
-    expect(page).to have_selector("main.px-6", text: "content")
-    expect(page).to have_no_selector("header")
+  it "renders content with simple header" do
+    expect(page).to have_selector("main.px-4", text: "content")
+    expect(page).to have_selector("header", text: "Tromi")
+    expect(page).to have_no_selector("nav")
   end
 
   it "renders content with navigation when authenticated" do
@@ -29,14 +30,15 @@ RSpec.describe Components::Layout::Application do
     expect(page).to have_selector("main div", text: "content")
   end
 
-  describe "minimal" do
-    let(:component) { described_class.new(minimal: true) }
+  describe "without navigation" do
+    let(:component) { described_class.new(render_navigation: false) }
 
     it "renders content without navigation when authenticated" do
       allow(view_context).to receive(:authenticated?).and_return(true)
 
       expect(page).to have_selector("main.px-4", text: "content")
-      expect(page).to have_no_selector("header")
+      expect(page).to have_selector("header", text: "Tromi")
+      expect(page).to have_no_selector("nav")
     end
   end
 end

@@ -13,6 +13,7 @@ class Materials::DeductionsController < ApplicationController
     if quantity_log.persisted?
       redirect_to material_deduct_path(material), notice: t(".success", quantity: quantity_log.quantity)
     else
+      flash.now[:alert] = quantity_log.errors.full_messages.to_sentence
       render Views::Materials::Deductions::New.new(material:, quantity_log:), status: :unprocessable_content
     end
   end

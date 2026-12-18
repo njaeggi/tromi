@@ -7,39 +7,31 @@ class Views::Materials::Deductions::New < Views::Base
   end
 
   def view_template
-    div(class: "mx-auto w-full max-w-sm pt-12") do
+    div(class: "mx-auto flex w-full max-w-sm flex-col gap-4 py-4") do
       render_material
-      render_form
+
+      Ui::Keypad(
+        model: @quantity_log,
+        path: material_deduct_path(@material),
+        attribute: :quantity,
+        label: t(".amount_label"),
+        unit: human_unit(@material.quantity_unit),
+        submit: t(".submit")
+      )
     end
   end
 
   private
 
-  def layout_options = { minimal: true }
+  def layout_options = { render_navigation: false }
 
   def render_material
-    div(class: "rounded-corner p-4 sm:p-5") do
-      Ui::NameWithSku(@material)
+    div(class: "flex items-start justify-between gap-4") do
+      div(class: "min-w-0") { Ui::NameWithSku(@material) }
 
-      div(class: "mt-5 text-sm text-muted") { @material.class.human_attribute_name(:quantity) }
-      div(class: "text-2xl font-semibold tabular-nums sm:text-3xl") do
-        value_with_unit(@material.quantity, @material.quantity_unit)
-      end
-    end
-  end
-
-  def render_form
-    Ui::Form(model: @quantity_log, path: material_deduct_path(@material),
-             scope: "material_quantity_log", class: "mt-6") do |form|
-      form.number_field :quantity, label: t(".quantity_label"),
-                                   step: "0.05",
-                                   min: "0.05",
-                                   required: true,
-                                   autofocus: true,
-                                   suffix: human_unit(@material.quantity_unit)
-
-      form.actions do
-        form.submit t(".submit"), class: "w-full"
+      div(class: "shrink-0 text-right") do
+        div(class: "text-xs text-muted") { t(".current_stock") }
+        div(class: "font-semibold tabular-nums") { value_with_unit(@material.quantity, @material.quantity_unit) }
       end
     end
   end

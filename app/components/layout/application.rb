@@ -8,8 +8,8 @@ class Components::Layout::Application < Components::Base
 
   register_value_helper :authenticated?
 
-  def initialize(minimal: false, requires_reload: false)
-    @minimal = minimal
+  def initialize(render_navigation: true, requires_reload: false)
+    @render_navigation = render_navigation
     @requires_reload = requires_reload
   end
 
@@ -45,9 +45,9 @@ class Components::Layout::Application < Components::Base
   end
 
   def render_body(&)
-    if navigation?
-      Layout::Header()
+    Layout::Header(render_navigation: navigation?)
 
+    if navigation?
       div(class: "flex min-h-[calc(100vh-3.5rem)]") do
         render Components::Layout::Menu::LeftNav.new
         main(class: "flex-1 min-w-0") do
@@ -55,9 +55,9 @@ class Components::Layout::Application < Components::Base
         end
       end
     else
-      main(class: @minimal ? "px-4" : "px-6", &)
+      main(class: "px-4", &)
     end
   end
 
-  def navigation? = !@minimal && authenticated?
+  def navigation? = @render_navigation && authenticated?
 end

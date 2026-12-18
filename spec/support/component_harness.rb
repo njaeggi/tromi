@@ -21,7 +21,7 @@ module ComponentHarness
     end
 
     def view_template
-      Components::Layout::Application(minimal: true) { instance_exec(&@content) }
+      Components::Layout::Application(render_navigation: false) { instance_exec(&@content) }
     end
   end
 

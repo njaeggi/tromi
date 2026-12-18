@@ -327,7 +327,8 @@ en:
         title: "Edit material"
       deductions:
         new:
-          quantity_label: "Quantity to deduct"
+          current_stock: "Current stock"
+          amount_label: "Deduct"
           submit: "Deduct"
       quantity_logs:
         index:
