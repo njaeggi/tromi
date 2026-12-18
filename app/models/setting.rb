@@ -1,11 +1,7 @@
 # frozen_string_literal: true
 
 class Setting < ApplicationRecord
-  # I will currently limit this to 16, it works for my usecase
-  # The care label feature is pretty specific for my usecase anyways because there is
-  # no cusomization option for the layout. Maybe I will add that someday
-  # or change this limit because the legal info will be used for something else.
-  # For now this is the simplest solution to make sure that nothing breaks :)
+  # The care label layout is fixed, longer legal information would not fit on it
   LEGAL_INFORMATION_MAX_LENGTH = 16
 
   has_one_attached :brand_logo do |attachable|

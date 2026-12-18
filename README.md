@@ -1,62 +1,95 @@
 # Tromi
 
-Tromi (**T**extile & **R**esource **O**rganizer for **M**aterial **I**nventory) is a small app for keeping track of sewing materials and the products you make from them. It tells you what you have in stock, what it's worth, and what you've used up. Stick a QR code on a fabric roll, scan it with your phone, and deduct what you just cut.
+**T**extile & **R**esource **O**rganizer for **M**aterial **I**nventory
 
-## What it can do
+![Tromi dashboard](docs/screenshots/dashboard.png)
 
-- Materials: Manage fabrics, ribbons, buttons and trims
-- Collections: Group products into collections
-- Products: Create products, link materials and get calculated product cost breakdowns
-- Deductions: Take used material out of stock, every deduction gets logged, monthly breakdowns of material value used for simpler accounting
-- QR codes: Print QR codes for materials, stick them to the fabric rolls for quick deduction
-- Care labels: Export a care label for any product
+Tromi keeps track of the fabrics, ribbons, buttons and trims in your studio and the products you make from them. It shows what you have in stock, what it is worth and what you have used up. Stick a QR code on a fabric roll, scan it with your phone and deduct what you just cut.
+
+## Features
+
+- Materials: Manage fabrics, ribbons, buttons and trims with specifications and sourcing details.
+- QR code deductions: Print QR code sheets for your materials. Scanning a code opens a mobile keypad to take the used quantity out of stock.
+- Transaction log: Every deduction is logged with who made it.
+- Dashboard: Material consumption per month and a breakdown per material for each month, for simpler accounting.
+- Collections & products: Group products into collections, attach their bill of materials and get a calculated cost breakdown.
+- Care labels: Export print ready care label PDFs with all the relevant information.
 
 ## Tech stack
 
-- Ruby 3.4 / Rails 8.1
-- PostgreSQL
-- [Phlex](https://www.phlex.fun/) for views, Tailwind CSS for styling
-- RSpec + FactoryBot for tests
+- Ruby 4.0, Rails 8.1
+- PostgreSQL 16
+- Phlex 2.4
+- Tailwind CSS 4.3
+- Hotwire (Turbo 2.0, Stimulus 1.3)
+- Prawn 2.5
+- RSpec, FactoryBot, Capybara
 
-## Running it locally
+## Hosting with Docker
 
-You need:
+Tromi ships as a Docker image on the GitHub Container Registry. The included `docker-compose.yml` runs the app, PostgreSQL and an nginx reverse proxy.
 
-- Ruby 3.4
-- PostgreSQL running locally
+1. Download the compose file and the environment template:
 
-Then:
+   ```sh
+   mkdir tromi && cd tromi
+   curl -LO https://raw.githubusercontent.com/njaeggi/tromi/main/docker-compose.yml
+   curl -L https://raw.githubusercontent.com/njaeggi/tromi/main/.env.example -o .env
+   ```
+
+2. Fill in `.env`:
+
+   | Variable            | Description                                                  |
+   | ------------------- | ------------------------------------------------------------ |
+   | `TROMI_DOMAIN`      | Domain Tromi is reachable at                                 |
+   | `LETSENCRYPT_EMAIL` | Email for certificate expiry notices                         |
+   | `SECRET_KEY_BASE`   | Generate with `openssl rand -hex 64`                         |
+   | `POSTGRES_PASSWORD` | Generate with `openssl rand -hex 32`                         |
+   | `TROMI_VERSION`     | Optional image tag to run, e.g. `0.4.0`. Defaults to `latest` |
+
+3. Start everything:
+
+   ```sh
+   docker compose up -d
+   ```
+
+   The database is created and migrated on startup.
+
+4. Create your first user:
+
+   ```sh
+   docker compose exec app bin/rails users:create
+   ```
+
+   You will be prompted for an email and a password. There is no sign up page for new users so adding more has to be done with the rake task.
+
+### Updating
+
+Set `TROMI_VERSION` in `.env` to the new version, then pull and restart. Pending migrations run automatically.
 
 ```sh
-bin/setup
+docker compose pull && docker compose up -d
 ```
 
-This installs the gems, creates and migrates the database, and starts the dev server. If you only want to start the server later, run `bin/dev`.
+Check the [changelog](CHANGELOG.md) before updating.
 
-To get some sample data, seed the database:
+## Development
+
+**Requirements**
+
+- Ruby 4.0 (see [`.ruby-version`](.ruby-version))
+- PostgreSQL 16+
+- [libvips](https://www.libvips.org/) for image processing
+
+**Setup**
 
 ```sh
+bin/setup --skip-server
 bin/rails db:seed
+bin/dev
 ```
 
-The seeds also create a test user you can log in with:
-
-- Email: `test@tromi.local`
-- Password: `password123456789`
-
-## Creating users
-
-Users are created from the command line for now. Use this to create the first user after deploying:
-
-```sh
-bin/rails users:create
-```
-
-You will be prompted for the email and the password. For non-interactive environments (e.g. Docker, CI), pass the values via `EMAIL` and `PASSWORD`:
-
-```sh
-bin/rails users:create EMAIL=test@example.com PASSWORD=somesecurepassword
-```
+The seeded development test user is `test@tromi.local` with the password `password123456789`.
 
 ## License
 
