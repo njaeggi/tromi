@@ -57,3 +57,7 @@ You will be prompted for the email and the password. For non-interactive environ
 ```sh
 bin/rails users:create EMAIL=test@example.com PASSWORD=somesecurepassword
 ```
+
+## License
+
+Tromi is released under the [MIT License](LICENSE).
