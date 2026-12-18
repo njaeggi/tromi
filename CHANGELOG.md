@@ -4,7 +4,7 @@
 
 ### Features
 - Introduce transactions overview page
-- Tables now support pagination, currently only active on transation table
+- Tables now support pagination, currently only active on transaction table
 - Transaction table is now orderable by date, quantity and total cost
 - Material table is now sortable by name, quantity and unit cost
 - Material table can be filtered by type
@@ -18,7 +18,7 @@
 ## [0.3.0] - 2026-11-06
 
 ### Features
-- Care labels can be exported as PDF from the product page, front and back sections can be rotated and a custom size can be selected. 
+- Care labels can be exported as PDF from the product page, front and back sections can be rotated and a custom size can be selected.
 - Legal information of the brand can be configured in settings and printed on care labels
 - Bill of materials can have a care label specific name
 - Materials can be marked as animal origin, they are marked on care labels with the non-textile parts of animal origin notice ([Regulation (EU) No 1007/2011](https://eur-lex.europa.eu/eli/reg/2011/1007/oj))
