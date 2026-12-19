@@ -40,6 +40,15 @@ RSpec.describe Material::QuantityLog, type: :model do
     end
   end
 
+  describe "#calculate_stock_after" do
+    it "calculates from material quantity on create" do
+      material_quantity_log.validate
+
+      expect(material_quantity_log.stock_after).to eq 8
+      expect(material_quantity_log.stock_before).to eq 10
+    end
+  end
+
   describe "#in_period" do
     let!(:too_early) { create(:material_quantity_log, created_at: 15.days.ago) }
     let!(:material_quantity_log1) { create(:material_quantity_log, created_at: 3.days.ago) }

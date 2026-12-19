@@ -85,6 +85,7 @@ en:
         user_id: "User"
         quantity: "Quantity"
         total_cost: "Total cost"
+        stock_after: "Stock after"
         created_at: "Created at"
         updated_at: "Updated at"
       product:
@@ -330,6 +331,11 @@ en:
           current_stock: "Current stock"
           amount_label: "Deduct"
           submit: "Deduct"
+        show:
+          title: "Deducted %{quantity}"
+          stock: "Stock"
+          by: "By"
+          deduct_more: "Deduct more %{material}"
       quantity_logs:
         index:
           title: "Transactions"
@@ -376,10 +382,6 @@ en:
         email_label: "Email address"
         password_label: "Password"
         submit: "Sign in"
-  materials:
-    deductions:
-      create:
-        success: "Deducted %{quantity} from stock."
   settings:
     update:
       success: "Settings have been saved."

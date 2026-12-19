@@ -56,4 +56,10 @@ RSpec.describe User, type: :model do
 
     expect { user.destroy }.to raise_error(ActiveRecord::DeleteRestrictionError)
   end
+
+  describe "#to_s" do
+    it "returns email address" do
+      expect(user.to_s).to eq "downcased@example.com"
+    end
+  end
 end

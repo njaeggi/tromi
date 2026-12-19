@@ -15,8 +15,7 @@ Rails.application.routes.draw do
     scope module: :materials do
       resource :qr_code, only: :show
       # Printed on the QR codes, keep the path stable
-      get :deduct, to: "deductions#new"
-      post :deduct, to: "deductions#create"
+      resources :deductions, only: [:show, :new, :create]
     end
   end
 

@@ -12,7 +12,7 @@ class Materials::QrCodesController < ApplicationController
   private
 
   def send_labels(materials, filename:)
-    pdf = Pdfs::Materials::QrCodes.new(materials) { |material| material_deduct_url(material) }
+    pdf = Pdfs::Materials::QrCodes.new(materials) { |material| new_material_deduction_url(material) }
 
     send_data pdf.render, type: "application/pdf",
                           disposition: "attachment",

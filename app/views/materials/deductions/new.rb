@@ -12,7 +12,7 @@ class Views::Materials::Deductions::New < Views::Base
 
       Ui::Keypad(
         model: @quantity_log,
-        path: material_deduct_path(@material),
+        path: material_deductions_path(@material),
         attribute: :quantity,
         label: t(".amount_label"),
         unit: human_unit(@material.quantity_unit),

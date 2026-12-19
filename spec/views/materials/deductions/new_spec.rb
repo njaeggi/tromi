@@ -15,7 +15,7 @@ RSpec.describe Views::Materials::Deductions::New do
   end
 
   it "renders deduction keypad" do
-    expect(page).to have_element(:form, action: material_deduct_path(material), data: { controller: "keypad" })
+    expect(page).to have_element(:form, action: material_deductions_path(material), data: { controller: "keypad" })
     expect(page).to have_button("Deduct", disabled: true)
   end
 

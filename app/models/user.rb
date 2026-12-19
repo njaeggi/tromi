@@ -11,4 +11,6 @@ class User < ApplicationRecord
   validates :password, length: { minimum: 15 }, allow_nil: true
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
+
+  def to_s = email_address
 end
