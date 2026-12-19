@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.4.0] - 2026-12-19
 
 ### Features
 - Introduce transactions overview page
@@ -11,9 +11,11 @@
 - Introduce dashboard graphs
 - Bill of materials can be excluded from the care label
 - Version number is displayed in the navigation
+- Material quantity is entered with a keypad on the deduct page
 
 ### Fixed/Improved
 - Uploaded files are persisted in a Docker volume
+- Content security policy is enforced
 
 ## [0.3.0] - 2026-11-06
 
