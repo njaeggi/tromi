@@ -5,6 +5,7 @@ class User < ApplicationRecord
   has_many :sessions, dependent: :destroy
   has_many :material_quantity_logs, class_name: "Material::QuantityLog", dependent: :restrict_with_exception
 
+  validates :first_name, :last_name, presence: true
   validates :email_address, presence: true,
                             uniqueness: true,
                             format: { with: URI::MailTo::EMAIL_REGEXP, allow_blank: true }
@@ -12,5 +13,5 @@ class User < ApplicationRecord
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 
-  def to_s = email_address
+  def to_s = "#{first_name} #{last_name}"
 end

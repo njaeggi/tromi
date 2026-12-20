@@ -14,24 +14,39 @@ RSpec.describe User, type: :model do
       expect(user).to be_valid
     end
 
+    it "is invalid without first_name" do
+      user.first_name = ""
+
+      expect(user).to be_invalid
+      expect(user.errors.full_messages).to eq ["First name can't be blank"]
+    end
+
+    it "is invalid without last_name" do
+      user.last_name = ""
+
+
+      expect(user).to be_invalid
+      expect(user.errors.full_messages).to eq ["Last name can't be blank"]
+    end
+
     it "is invalid without email" do
       user.email_address = ""
 
-      expect(user).not_to be_valid
+      expect(user).to be_invalid
       expect(user.errors.full_messages).to eq ["E-Mail can't be blank"]
     end
 
     it "is invalid with invalid email format" do
       user.email_address = "yeahthisisnotanemail"
 
-      expect(user).not_to be_valid
+      expect(user).to be_invalid
       expect(user.errors.full_messages).to eq ["E-Mail is invalid"]
     end
 
     it "is invalid with duplicated email" do
       user2 = build(:user, email_address: user.email_address)
 
-      expect(user2).not_to be_valid
+      expect(user2).to be_invalid
       expect(user2.errors.full_messages).to eq ["E-Mail has already been taken"]
     end
 
@@ -39,14 +54,14 @@ RSpec.describe User, type: :model do
       user.password = "123"
       user.password_confirmation = "123"
 
-      expect(user).not_to be_valid
+      expect(user).to be_invalid
       expect(user.errors.full_messages).to eq ["Password is too short (minimum is 15 characters)"]
     end
 
     it "is invalid if password confirmation does not match password" do
       user.password = "somenewpassword"
 
-      expect(user).not_to be_valid
+      expect(user).to be_invalid
       expect(user.errors.full_messages).to eq ["Password confirmation doesn't match Password"]
     end
   end
@@ -58,8 +73,8 @@ RSpec.describe User, type: :model do
   end
 
   describe "#to_s" do
-    it "returns email address" do
-      expect(user.to_s).to eq "downcased@example.com"
+    it "returns full name" do
+      expect(user.to_s).to eq "Tony Tromi"
     end
   end
 end

@@ -4,14 +4,13 @@ require "rails_helper"
 
 RSpec.describe Views::Materials::Deductions::Show do
   let(:material) { create(:button, quantity: 6000) }
-  let(:user) { create(:user, email_address: "cutter@tromi.local") }
-  let(:quantity_log) { material.deduct(50, user:) }
+  let(:quantity_log) { material.deduct(50, user: create(:user)) }
   subject(:html) { described_class.new(material:, quantity_log:).render_in(view_context) }
 
   it "renders deduction" do
     expect(page).to have_text("Deducted 50 pcs")
     expect(page).to have_text("6000 → 5950 pcs")
-    expect(page).to have_text("cutter@tromi.local")
+    expect(page).to have_text("Tony Tromi")
     expect(page).to have_link("Deduct more Corozo Button", href: new_material_deduction_path(material))
   end
 
