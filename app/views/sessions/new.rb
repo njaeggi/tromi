@@ -6,10 +6,10 @@ class Views::Sessions::New < Views::Base
   end
 
   def view_template
-    div(class: "mx-auto w-full max-w-sm pt-24") do
-      h1(class: "text-xl font-semibold tracking-tight sm:text-2xl") { t(".title") }
-
+    div(class: "mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12") do
+      h1(class: "mb-6 text-center text-lg font-semibold tracking-tight") { t(".title") }
       render_form
+      Layout::VersionLink(class: "mt-6 self-center")
     end
   end
 
@@ -24,20 +24,21 @@ class Views::Sessions::New < Views::Base
   def layout_options = { requires_reload: true }
 
   def render_form
-    Ui::Form(path: session_path, class: "mt-8", data: { turbo_frame: "_top" }) do |form|
-      form.email_field :email_address, label: t(".email_label"),
-                                       value: @email_address,
+    div(class: "rounded-corner p-5") do
+      Ui::Form(path: session_path, data: { turbo_frame: "_top" }) do |form|
+        form.email_field :email_address, label: t(".email_label"),
+                                         value: @email_address,
+                                         required: true,
+                                         autofocus: true,
+                                         autocomplete: "username"
+
+        form.password_field :password, label: t(".password_label"),
                                        required: true,
-                                       autofocus: true,
-                                       autocomplete: "username"
-
-      form.password_field :password, label: t(".password_label"),
-                                     required: true,
-                                     autocomplete: "current-password",
-                                     maxlength: 72
-
-      form.actions do
-        form.submit t(".submit"), class: "w-full"
+                                       autocomplete: "current-password",
+                                       maxlength: 72
+        form.actions do
+          form.submit t(".submit"), class: "w-full"
+        end
       end
     end
   end

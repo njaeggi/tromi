@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Components::Ui::Dialog < Components::Base
-  CLASSES = "rounded-corner m-auto w-[calc(100%-2rem)] max-w-md text-primary backdrop:bg-primary/40"
+  CLASSES = "rounded-corner inset-x-4 m-auto w-auto max-w-md text-primary backdrop:bg-primary/40"
   HEADER_CLASSES = "flex items-start justify-between gap-4 border-b border-border px-4 py-3 sm:px-5 sm:py-4"
   BODY_CLASSES = "p-4 text-sm sm:p-5"
   FOOTER_CLASSES = "flex justify-end gap-2 rounded-b-2xl border-t border-border bg-background px-4 py-3 sm:px-5"

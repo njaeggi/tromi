@@ -192,6 +192,9 @@ en:
       deleted: "%{record} has been deleted."
 
   components:
+    layout:
+      version_link:
+        title: "Version %{version}"
     dashboard:
       month_overview:
         range: "%{from} – %{to}"
@@ -317,7 +320,6 @@ en:
       transactions: "Transactions"
       users: "Users"
       settings: "Settings"
-      version: "Version %{version}"
   views:
     dashboard:
       show:
@@ -405,7 +407,7 @@ en:
           pattern_hint: "Template for generated product SKUs, e.g. PRODUCT-{sku_number}. Available placeholders are: %{placeholders}."
     sessions:
       new:
-        title: "Sign in"
+        title: "Sign in to Tromi"
         email_label: "Email address"
         password_label: "Password"
         submit: "Sign in"

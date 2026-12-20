@@ -18,7 +18,7 @@ class Components::Layout::Application < Components::Base
 
     html(lang: I18n.locale) do
       render_head
-      body(class: "bg-background text-primary") { render_body(&) }
+      body(class: "flex min-h-dvh flex-col bg-background text-primary") { render_body(&) }
     end
   end
 
@@ -48,14 +48,14 @@ class Components::Layout::Application < Components::Base
     Layout::Header(render_navigation: navigation?)
 
     if navigation?
-      div(class: "flex min-h-[calc(100vh-3.5rem)]") do
+      div(class: "flex flex-1") do
         render Components::Layout::Menu::LeftNav.new
         main(class: "flex-1 min-w-0") do
           div(class: "px-4 py-4 sm:px-6 sm:py-6", &)
         end
       end
     else
-      main(class: "px-4", &)
+      main(class: "flex flex-1 flex-col px-4", &)
     end
   end
 
