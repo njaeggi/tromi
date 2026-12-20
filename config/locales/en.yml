@@ -123,6 +123,7 @@ en:
         first_name: "First name"
         last_name: "Last name"
         deactivated_at: "Deactivated at"
+        last_sign_in_at: "Last sign in"
         email_address: "E-Mail"
         password: "Password"
         sessions: "Sessions"
@@ -218,6 +219,8 @@ en:
         status: "Status"
         active: "Active"
         deactivated: "Deactivated"
+        last_sign_in_at: "Last sign in"
+        never: "Never"
         activate: "Activate"
         deactivate: "Deactivate"
     products:

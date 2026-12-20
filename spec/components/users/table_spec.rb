@@ -10,6 +10,7 @@ RSpec.describe Components::Users::Table do
     expect(page).to have_selector("th", text: "Name")
     expect(page).to have_selector("th", text: "E-Mail")
     expect(page).to have_selector("th", text: "Status")
+    expect(page).to have_selector("th", text: "Last sign in")
   end
 
   context "with active user" do
@@ -17,6 +18,13 @@ RSpec.describe Components::Users::Table do
       expect(page).to have_selector("td", exact_text: "Tony Tromi")
       expect(page).to have_selector("td", exact_text: "tony@tromi.local")
       expect(page).to have_selector("td", exact_text: "Active")
+      expect(page).to have_selector("td", exact_text: "20 Dec 14:30")
+    end
+
+    it "renders never without last sign in" do
+      user.update!(last_sign_in_at: nil)
+
+      expect(page).to have_selector("td", exact_text: "Never")
     end
 
     it "renders deactivate action" do

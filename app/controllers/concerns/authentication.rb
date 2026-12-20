@@ -42,10 +42,12 @@ module Authentication
   end
 
   def start_new_session_for(user)
-    user.sessions.create!(user_agent: request.user_agent, ip_address: request.remote_ip).tap do |session|
-      Current.session = session
-      cookies.signed.permanent[:session_id] = { value: session.id, httponly: true, same_site: :lax }
+    Current.session = user.transaction do
+      user.update!(last_sign_in_at: Time.current)
+      user.sessions.create!(user_agent: request.user_agent, ip_address: request.remote_ip)
     end
+
+    cookies.signed.permanent[:session_id] = { value: Current.session.id, httponly: true, same_site: :lax }
   end
 
   def terminate_session
