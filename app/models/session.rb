@@ -6,4 +6,5 @@ class Session < ApplicationRecord
   belongs_to :user
 
   scope :unexpired, -> { where(created_at: LIFETIME.ago..) }
+  scope :expired, -> { where(created_at: ...LIFETIME.ago) }
 end

@@ -12,4 +12,10 @@ RSpec.describe Session, type: :model do
       expect(described_class.unexpired).to eq([session])
     end
   end
+
+  describe "expired scope" do
+    it "returns only sessions older than 30 days" do
+      expect(described_class.expired).to eq([older_session])
+    end
+  end
 end
