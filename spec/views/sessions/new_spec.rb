@@ -13,4 +13,3 @@ RSpec.describe Views::Sessions::New do
     expect(page).to have_text("Version Development")
   end
 end
-

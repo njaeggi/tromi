@@ -2,9 +2,9 @@
 
 require "io/console"
 
-namespace :users do
+namespace :users do # rubocop:disable Metrics/BlockLength
   desc "Create a user"
-  task create: :environment do
+  task create: :environment do # rubocop:disable Metrics/BlockLength
     email = ENV.fetch("EMAIL") do
       print "E-Mail: "
       $stdin.gets.to_s.chomp
