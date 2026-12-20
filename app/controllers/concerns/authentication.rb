@@ -41,7 +41,6 @@ module Authentication
     session.delete(:return_to_after_authenticating) || root_url
   end
 
-  # Without remember the cookie is a browser session cookie
   def start_new_session_for(user, remember: false)
     Current.session = user.transaction do
       user.update!(last_sign_in_at: Time.current)
