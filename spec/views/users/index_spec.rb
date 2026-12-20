@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe Views::Users::Index do
-  subject(:html) { described_class.new(users: [build(:user)]).render_in(view_context) }
+  subject(:html) { described_class.new(users: [create(:user)]).render_in(view_context) }
 
   it "renders title and users table" do
     expect(page).to have_text("Users")

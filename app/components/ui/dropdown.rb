@@ -5,8 +5,11 @@ class Components::Ui::Dropdown < Components::Base
   MENU_CLASSES = "absolute right-0 z-20 mt-2 min-w-44 origin-top-right rounded-xl border border-border " \
                  "bg-surface p-1 shadow-lg shadow-primary/10"
   ITEM_CLASSES = "flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-sm transition-colors cursor-pointer"
-  DEFAULT_ITEM_CLASSES = "#{ITEM_CLASSES} text-primary hover:bg-primary/5".freeze
-  DESTROY_ITEM_CLASSES = "#{ITEM_CLASSES} text-red-600 hover:bg-red-50".freeze
+  ITEM_VARIANTS = {
+    default: "text-primary hover:bg-primary/5",
+    destroy: "text-red-600 hover:bg-red-50"
+  }.freeze
+  DEFAULT_ITEM_CLASSES = [ITEM_CLASSES, ITEM_VARIANTS[:default]].freeze
 
   ICON_CLASSES = Components::Ui::Button::ICON_CLASSES
   CHEVRON_CLASSES = "#{ICON_CLASSES} opacity-70 group-open:rotate-180".freeze
@@ -40,13 +43,22 @@ class Components::Ui::Dropdown < Components::Base
     ) { title }
   end
 
-  def destroy_item(url)
-    button_to(
-      url, method: :delete, class: DESTROY_ITEM_CLASSES, data: { turbo_confirm: t("global.confirm_destroy") }
-    ) do
-      render PhlexIcons::Icon.new("trash-2", class: ICON_CLASSES)
-      plain t(".destroy")
+  def button_item(title, url, icon: nil, variant: :default, **)
+    button_to(url, class: [ITEM_CLASSES, ITEM_VARIANTS.fetch(variant)], **) do
+      render PhlexIcons::Icon.new(icon, class: ICON_CLASSES) if icon
+      plain title
     end
+  end
+
+  def destroy_item(url)
+    button_item(
+      t(".destroy"),
+      url,
+      method: :delete,
+      icon: "trash-2",
+      variant: :destroy,
+      data: { turbo_confirm: t("global.confirm_destroy") }
+    )
   end
 
   private

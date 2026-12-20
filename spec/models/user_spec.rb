@@ -24,7 +24,6 @@ RSpec.describe User, type: :model do
     it "is invalid without last_name" do
       user.last_name = ""
 
-
       expect(user).to be_invalid
       expect(user.errors.full_messages).to eq ["Last name can't be blank"]
     end
@@ -75,6 +74,36 @@ RSpec.describe User, type: :model do
   describe "#to_s" do
     it "returns full name" do
       expect(user.to_s).to eq "Tony Tromi"
+    end
+  end
+
+  describe "#active?" do
+    it "returns true without deactivated_at" do
+      expect(user).to be_active
+    end
+
+    it "returns false with deactivated_at" do
+      user.deactivated_at = Time.current
+
+      expect(user).not_to be_active
+    end
+  end
+
+  describe "#activate!" do
+    it "activates user" do
+      user.deactivated_at = Time.current
+
+      user.activate!
+
+      expect(user.reload.deactivated_at).to be_nil
+    end
+  end
+
+  describe "#deactivate!" do
+    it "deactivates user" do
+      user.deactivate!
+
+      expect(user.reload.deactivated_at).to be_present
     end
   end
 end

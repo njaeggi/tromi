@@ -56,6 +56,32 @@ RSpec.describe Components::Ui::Dropdown do
     end
   end
 
+  context "with button item" do
+    subject(:html) do
+      described_class.new(title: "More").render_in(view_context) do |menu|
+        menu.button_item("Activate", "/users/1/activation", icon: "user-check")
+      end
+    end
+
+    it "renders button in form" do
+      expect(page).to have_element(:form, action: "/users/1/activation", visible: false)
+      expect(page).to have_button("Activate", visible: false)
+    end
+  end
+
+  context "with destroy item" do
+    subject(:html) do
+      described_class.new(title: "More").render_in(view_context) do |menu|
+        menu.destroy_item("/materials/1")
+      end
+    end
+
+    it "renders destroy button with confirmation" do
+      expect(page).to have_element(:form, action: "/materials/1", visible: false)
+      expect(page).to have_element(:button, text: "Delete…", data: { turbo_confirm: true }, visible: false)
+    end
+  end
+
   context "without chevron" do
     subject(:html) do
       described_class.new(icon: "ellipsis", chevron: false).render_in(view_context) do |menu|
