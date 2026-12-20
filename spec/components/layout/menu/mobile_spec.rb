@@ -16,6 +16,7 @@ RSpec.describe Components::Layout::Menu::Mobile do
     expect(page).to have_link("Materials", href: "/materials", visible: false)
     expect(page).to have_link("Collections", href: "/collections", visible: false)
     expect(page).to have_link("Transactions", href: "/quantity_logs", visible: false)
+    expect(page).to have_link("Users", href: "/users", visible: false)
     expect(page).to have_link("Settings", href: "/settings/edit", visible: false)
   end
 

@@ -11,6 +11,7 @@ class Components::Layout::Menu < Components::Base
   ].freeze
 
   BOTTOM_ITEMS = [
+    { i18n_key: :users, path: :users_path, icon: "users" },
     { i18n_key: :settings, path: :edit_settings_path, icon: "settings" }
   ].freeze
 

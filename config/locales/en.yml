@@ -210,6 +210,10 @@ en:
         collection: "Collection"
         edition: "Edition"
         products: "Products"
+    users:
+      table:
+        name: "Name"
+        email_address: "E-Mail"
     products:
       form:
         details:
@@ -299,6 +303,7 @@ en:
       materials: "Materials"
       collections: "Collections"
       transactions: "Transactions"
+      users: "Users"
       settings: "Settings"
       version: "Version %{version}"
   views:
@@ -341,6 +346,9 @@ en:
       quantity_logs:
         index:
           title: "Transactions"
+    users:
+      index:
+        title: "Users"
     collections:
       index:
         title: "Collections"

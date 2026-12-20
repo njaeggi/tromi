@@ -8,6 +8,7 @@ Rails.application.routes.draw do
     end
   end
   resource :settings, only: [:edit, :update]
+  resources :users, only: :index
 
   resources :materials do
     get :qr_codes, on: :collection, to: "materials/qr_codes#index"
