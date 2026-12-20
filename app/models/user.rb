@@ -13,11 +13,18 @@ class User < ApplicationRecord
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 
+  scope :active, -> { where(deactivated_at: nil) }
+
   def to_s = "#{first_name} #{last_name}"
 
   def active? = deactivated_at.nil?
 
   def activate! = update!(deactivated_at: nil)
 
-  def deactivate! = update!(deactivated_at: Time.current)
+  def deactivate!
+    transaction do
+      update!(deactivated_at: Time.current)
+      sessions.destroy_all
+    end
+  end
 end

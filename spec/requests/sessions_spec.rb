@@ -44,6 +44,15 @@ RSpec.describe "Sessions", type: :request do
 
       expect(response.body).to include("Try another email address or password.")
     end
+
+    it "does not sign in deactivated user" do
+      user.deactivate!
+
+      post session_path, params: { email_address: user.email_address, password: "password123456789" }
+
+      expect(response).to redirect_to(new_session_path)
+      expect(cookies[:session_id]).to be_nil
+    end
   end
 
   describe "DELETE#destroy" do

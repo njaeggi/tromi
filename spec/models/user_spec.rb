@@ -100,10 +100,21 @@ RSpec.describe User, type: :model do
   end
 
   describe "#deactivate!" do
-    it "deactivates user" do
+    it "deactivates user and destroys sessions" do
+      user.sessions.create!
+
       user.deactivate!
 
       expect(user.reload.deactivated_at).to be_present
+      expect(user.sessions).to be_empty
+    end
+  end
+
+  describe "active scope" do
+    it "returns only active users" do
+      create(:user).deactivate!
+
+      expect(described_class.active).to eq([user])
     end
   end
 end
