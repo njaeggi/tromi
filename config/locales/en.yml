@@ -223,6 +223,9 @@ en:
         never: "Never"
         activate: "Activate"
         deactivate: "Deactivate"
+      form:
+        details:
+          title: "Details"
     products:
       form:
         details:
@@ -358,6 +361,11 @@ en:
     users:
       index:
         title: "Users"
+        add_user: "Add user"
+      new:
+        title: "New user"
+      edit:
+        title: "Edit %{user}"
     collections:
       index:
         title: "Collections"

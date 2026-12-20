@@ -19,6 +19,7 @@ class Components::Users::Table < Components::Base
   private
 
   def render_actions(user)
+    Ui::Button(href: edit_user_path(user), icon: "pencil", variant: :plain)
     Ui::Dropdown(icon: "ellipsis", variant: :plain, chevron: false) do |menu|
       if user.active?
         menu.button_item(t(".deactivate"), user_activation_path(user), method: :delete, icon: "user-x")

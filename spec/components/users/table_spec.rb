@@ -27,6 +27,10 @@ RSpec.describe Components::Users::Table do
       expect(page).to have_selector("td", exact_text: "Never")
     end
 
+    it "renders actions" do
+      expect(page).to have_link(href: edit_user_path(user))
+    end
+
     it "renders deactivate action" do
       expect(page).to have_button("Deactivate", visible: false)
       expect(page).to have_no_button("Activate", visible: false)
