@@ -20,7 +20,7 @@ RSpec.describe Components::Layout::Menu::Mobile do
     expect(page).to have_link("Settings", href: "/settings/edit", visible: false)
   end
 
-  it "renders version with to changelog" do
+  it "renders version with link to changelog" do
     expect(page).to have_link(
       "Version Development", href: "https://github.com/njaeggi/tromi/blob/main/CHANGELOG.md", visible: false
     )
