@@ -410,6 +410,7 @@ en:
         title: "Sign in to Tromi"
         email_label: "Email address"
         password_label: "Password"
+        remember_me: "Keep me signed in"
         submit: "Sign in"
   settings:
     update:

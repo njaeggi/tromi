@@ -17,6 +17,15 @@ RSpec.describe "Sessions", type: :request do
       expect(response.body).to include("<meta name=\"turbo-visit-control\" content=\"reload\">")
     end
 
+    it "requires sign in when session is older than 30 days" do
+      sign_in_as(user)
+      Current.session.update!(created_at: 31.days.ago)
+
+      get root_path
+
+      expect(response).to redirect_to(new_session_path)
+    end
+
     it "redirects to dashboard when signed in" do
       sign_in_as(user)
 
@@ -34,6 +43,17 @@ RSpec.describe "Sessions", type: :request do
 
       expect(response).to redirect_to(root_path)
       expect(cookies[:session_id]).to be_present
+      expect(cookies.get_cookie("session_id").expires).to be_nil
+    end
+
+    it "keeps user signed in for 30 days with remember me" do
+      post session_path, params: {
+        email_address: user.email_address,
+        password: "password123456789",
+        remember_me: "1"
+      }
+
+      expect(cookies.get_cookie("session_id").expires).to be_within(1.minute).of(30.days.from_now)
     end
 
     it "does not sign in with invalid credentials" do

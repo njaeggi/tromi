@@ -14,7 +14,7 @@ class SessionsController < ApplicationController
 
   def create
     if (user = User.active.authenticate_by(params.permit(:email_address, :password)))
-      start_new_session_for user
+      start_new_session_for user, remember: remember_user?
       redirect_to after_authentication_url
     else
       redirect_to new_session_path, alert: t(".invalid_credentials")
@@ -29,4 +29,6 @@ class SessionsController < ApplicationController
   private
 
   def redirect_to_root = redirect_to root_path
+
+  def remember_user? = ActiveModel::Type::Boolean.new.cast(params[:remember_me])
 end

@@ -29,7 +29,7 @@ module Authentication
   end
 
   def find_session_by_cookie
-    Session.find_by(id: cookies.signed[:session_id]) if cookies.signed[:session_id]
+    Session.unexpired.find_by(id: cookies.signed[:session_id]) if cookies.signed[:session_id]
   end
 
   def request_authentication
@@ -41,13 +41,19 @@ module Authentication
     session.delete(:return_to_after_authenticating) || root_url
   end
 
-  def start_new_session_for(user)
+  # Without remember the cookie is a browser session cookie
+  def start_new_session_for(user, remember: false)
     Current.session = user.transaction do
       user.update!(last_sign_in_at: Time.current)
       user.sessions.create!(user_agent: request.user_agent, ip_address: request.remote_ip)
     end
 
-    cookies.signed.permanent[:session_id] = { value: Current.session.id, httponly: true, same_site: :lax }
+    cookies.signed[:session_id] = {
+      value: Current.session.id,
+      expires: (Session::LIFETIME.from_now if remember),
+      httponly: true,
+      same_site: :lax
+    }
   end
 
   def terminate_session

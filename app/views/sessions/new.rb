@@ -36,6 +36,9 @@ class Views::Sessions::New < Views::Base
                                        required: true,
                                        autocomplete: "current-password",
                                        maxlength: 72
+
+        form.checkbox_field :remember_me, label: t(".remember_me")
+
         form.actions do
           form.submit t(".submit"), class: "w-full"
         end
