@@ -1,6 +1,9 @@
 en:
   application_mailer:
     salutation: "Hi %{name}"
+  test_mail:
+    subject: "Tromi test mail"
+    body: "Your mail server settings work."
   user_mailer:
     password_reset:
       subject: "Reset your Tromi password"
