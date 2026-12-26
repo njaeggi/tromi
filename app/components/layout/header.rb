@@ -23,9 +23,12 @@ class Components::Layout::Header < Components::Base
   def render_title
     a(
       href: root_path,
-      class: "text-sm font-semibold tracking-tight text-primary",
+      class: "flex items-center text-lg font-semibold tracking-tight text-primary",
       data: { turbo_frame: ("main_content" if @render_navigation) }
-    ) { "Tromi" }
+    ) do
+      Layout::Logo(class: "size-10")
+      span { "Tromi" }
+    end
   end
 
   def render_actions

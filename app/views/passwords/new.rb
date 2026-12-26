@@ -6,6 +6,7 @@ class Views::Passwords::New < Views::Base
 
   def view_template
     div(class: CONTAINER_CLASSES) do
+      Layout::Logo(class: "mb-2 size-20 self-center")
       h1(class: TITLE_CLASSES) { t(".title") }
       render_form
       render_back_button

@@ -1,3 +1,11 @@
-<svg width="512" height="512" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="256" cy="256" r="256" fill="red"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <mask id="cutout">
+      <rect width="512" height="512" fill="#FFFFFF" />
+      <circle cx="256.0" cy="166.4" r="27.73" fill="#000000" />
+      <path d="M183.47,243.2 H328.53 V281.6 H277.33 V392.53 H234.67 V281.6 H183.47 Z" fill="#000000" />
+    </mask>
+  </defs>
+  <path d="M145.07,452.27 V174.93 H170.67 V149.33 H196.27 V123.73 H315.73 V149.33 H341.33 V174.93 H366.93 V452.27 Z" fill="#6B1426" mask="url(#cutout)" />
+  <rect x="244.27" y="59.73" width="23.47" height="98.13" fill="#6B1426" />
 </svg>

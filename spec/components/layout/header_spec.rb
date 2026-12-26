@@ -9,6 +9,7 @@ RSpec.describe Components::Layout::Header do
 
   it "title link uses main content turbo frame" do
     expect(page).to have_element(:a, data: { turbo_frame: "main_content" }, text: "Tromi")
+    expect(page.find_link("Tromi")).to have_element(:img, src: "/icon.svg")
   end
 
   it "renders sign out button" do

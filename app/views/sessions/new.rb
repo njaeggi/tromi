@@ -7,6 +7,7 @@ class Views::Sessions::New < Views::Base
 
   def view_template
     div(class: "mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12") do
+      Layout::Logo(class: "mb-2 size-20 self-center")
       h1(class: "mb-6 text-center text-lg font-semibold tracking-tight") { t(".title") }
       render_form
       render_forgot_password_button
