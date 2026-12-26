@@ -2,6 +2,7 @@
 
 Rails.application.routes.draw do
   resource :session
+  resources :passwords, param: :token, only: [:new, :create, :edit, :update]
   resources :collections do
     resources :products, except: :index do
       resource :care_label, only: :show, module: :products

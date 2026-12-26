@@ -4,8 +4,8 @@ class SessionsController < ApplicationController
   allow_unauthenticated_access only: [:new, :create]
 
   before_action :redirect_to_root, only: :new, if: :authenticated?
-  rate_limit to: 10, within: 3.minutes, only: :create, with: lambda {
-    redirect_to new_session_path, alert: t("sessions.rate_limited")
+  rate_limit to: 5, within: 3.minutes, only: :create, with: lambda {
+    redirect_to new_session_path, alert: t("global.flash.rate_limited")
   }
 
   def new

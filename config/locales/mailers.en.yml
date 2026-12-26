@@ -1,0 +1,11 @@
+en:
+  application_mailer:
+    salutation: "Hi %{name}"
+  user_mailer:
+    password_reset:
+      subject: "Reset your Tromi password"
+      body: "We received a request to reset your Tromi password. Use the link below to choose a new one."
+      action: "Reset password"
+      expiry:
+        one: "This link expires in %{count} minute and can only be used once."
+        other: "This link expires in %{count} minutes and can only be used once."

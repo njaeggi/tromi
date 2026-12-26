@@ -190,6 +190,7 @@ en:
       created: "%{record} has been created."
       updated: "%{record} has been updated."
       deleted: "%{record} has been deleted."
+      rate_limited: "Try again later."
 
   components:
     layout:
@@ -412,6 +413,19 @@ en:
         password_label: "Password"
         remember_me: "Keep me signed in"
         submit: "Sign in"
+        forgot_password: "Forgot password?"
+    passwords:
+      new:
+        title: "Forgot your password?"
+        email_label: "Email address"
+        submit: "Send reset link"
+        back: "Back to sign in"
+      edit:
+        title: "Update your password"
+        password_label: "New password"
+        password_hint: "At least 15 characters."
+        password_confirmation_label: "Repeat new password"
+        submit: "Save"
   settings:
     update:
       success: "Settings have been saved."
@@ -432,4 +446,9 @@ en:
   sessions:
     create:
       invalid_credentials: "Try another email address or password."
-    rate_limited: "Try again later."
+  passwords:
+    create:
+      notice: "If an account exists for this email address, a reset link has been sent."
+    update:
+      notice: "Your password has been reset."
+    invalid_token: "Password reset link is invalid, has expired or the account is deactivated."

@@ -51,8 +51,7 @@ RSpec.describe "Users", type: :request do
       expect(User.last.password_digest).to be_present
 
       expect(response).to redirect_to(users_path)
-      follow_redirect!
-      expect(response.body).to include("Foo Boo has been created.")
+      expect(flash[:notice]).to eq("Foo Boo has been created.")
     end
 
     it "renders form again when invalid" do
@@ -91,8 +90,7 @@ RSpec.describe "Users", type: :request do
       )
 
       expect(response).to redirect_to(users_path)
-      follow_redirect!
-      expect(response.body).to include("Foo Boo has been updated.")
+      expect(flash[:notice]).to eq("Foo Boo has been updated.")
     end
 
     it "renders form again when invalid" do
