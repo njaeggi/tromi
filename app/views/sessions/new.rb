@@ -9,7 +9,8 @@ class Views::Sessions::New < Views::Base
     div(class: "mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12") do
       h1(class: "mb-6 text-center text-lg font-semibold tracking-tight") { t(".title") }
       render_form
-      Layout::VersionLink(class: "mt-6 self-center")
+      render_forgot_password_button
+      render_version_link
     end
   end
 
@@ -21,7 +22,7 @@ class Views::Sessions::New < Views::Base
   # rendering the login inside the app.
   def render_layout? = true
 
-  def layout_options = { requires_reload: true }
+  def layout_options = { requires_reload: turbo_frame_request? }
 
   def render_form
     div(class: "rounded-corner p-5") do
@@ -44,5 +45,13 @@ class Views::Sessions::New < Views::Base
         end
       end
     end
+  end
+
+  def render_forgot_password_button
+    Ui::Button(title: t(".forgot_password"), href: new_password_path, variant: :plain, class: "mt-4 self-center")
+  end
+
+  def render_version_link
+    Layout::VersionLink(class: "mt-6 self-center")
   end
 end

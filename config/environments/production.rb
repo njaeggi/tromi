@@ -57,6 +57,25 @@ Rails.application.configure do
   config.active_job.queue_adapter = :solid_queue
   config.solid_queue.connects_to = { database: { writing: :queue } }
 
+  domain = ENV.fetch("TROMI_DOMAIN", nil)
+  config.action_mailer.default_url_options = {
+    host: domain,
+    protocol: "https"
+  }
+
+  # Set TROMI_MAILER_FROM to send mails from a different address.
+  config.action_mailer.default_options = {
+    from: ENV.fetch("TROMI_MAILER_FROM", "Tromi <noreply@#{domain}>")
+  }
+
+  config.action_mailer.smtp_settings = {
+    address: ENV.fetch("SMTP_ADDRESS", nil),
+    port: ENV.fetch("SMTP_PORT", 587).to_i,
+    user_name: ENV.fetch("SMTP_USERNAME", nil),
+    password: ENV.fetch("SMTP_PASSWORD", nil),
+    enable_starttls: true
+  }
+
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
   # the I18n.default_locale when a translation cannot be found).
   config.i18n.fallbacks = true

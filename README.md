@@ -43,13 +43,18 @@ Tromi ships as a Docker image on the GitHub Container Registry. The included `do
 
 2. Fill in `.env`:
 
-   | Variable            | Description                                                  |
-   | ------------------- | ------------------------------------------------------------ |
-   | `TROMI_DOMAIN`      | Domain Tromi is reachable at                                 |
-   | `LETSENCRYPT_EMAIL` | Email for certificate expiry notices                         |
-   | `SECRET_KEY_BASE`   | Generate with `openssl rand -hex 64`                         |
-   | `POSTGRES_PASSWORD` | Generate with `openssl rand -hex 32`                         |
+   | Variable            | Description                                                   |
+   | ------------------- | ------------------------------------------------------------- |
+   | `TROMI_DOMAIN`      | Domain Tromi is reachable at                                  |
+   | `LETSENCRYPT_EMAIL` | Email for certificate expiry notices                          |
+   | `SECRET_KEY_BASE`   | Generate with `openssl rand -hex 64`                          |
+   | `POSTGRES_PASSWORD` | Generate with `openssl rand -hex 32`                          |
    | `TROMI_VERSION`     | Optional image tag to run, e.g. `0.4.0`. Defaults to `latest` |
+   | `SMTP_ADDRESS`      | Mail server for password reset emails  |
+   | `SMTP_PORT`         | Optional, defaults to `587`                                   |
+   | `SMTP_USERNAME`     | Username for the mail server                                  |
+   | `SMTP_PASSWORD`     | Password for the mail server                                  |
+   | `TROMI_MAILER_FROM` | Optional sender, defaults to `Tromi <noreply@TROMI_DOMAIN>`   |
 
 3. Start everything:
 
@@ -66,6 +71,10 @@ Tromi ships as a Docker image on the GitHub Container Registry. The included `do
    ```
 
    You will be prompted for an email and a password. There is no sign up page for new users so adding more has to be done with the rake task.
+
+### Emails
+
+To be able to use the email features of Tromi, you have to connect it to a mail server. Set the `SMTP_*` variables in `.env` and restart with `docker compose up -d`. Without them Tromi still works, but no emails are sent.
 
 ### Updating
 

@@ -11,6 +11,7 @@ RSpec.describe Views::Sessions::New do
     expect(page).to have_field("Password", type: "password")
     expect(page).to have_field("Keep me signed in", type: "checkbox", checked: false)
     expect(page).to have_button("Sign in")
+    expect(page).to have_link("Forgot password?", href: "/passwords/new")
     expect(page).to have_text("Version Development")
   end
 end

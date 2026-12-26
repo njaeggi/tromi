@@ -17,6 +17,12 @@ RSpec.describe "Sessions", type: :request do
       expect(response.body).to include("<meta name=\"turbo-visit-control\" content=\"reload\">")
     end
 
+    it "does not requre full page reload for normal request" do
+      get new_session_path
+
+      expect(response.body).not_to include("turbo-visit-control")
+    end
+
     it "requires sign in when session is older than 30 days" do
       sign_in_as(user)
       Current.session.update!(created_at: 31.days.ago)
@@ -63,10 +69,7 @@ RSpec.describe "Sessions", type: :request do
 
       expect(response).to redirect_to(new_session_path)
       expect(cookies[:session_id]).to be_nil
-
-      follow_redirect!
-
-      expect(response.body).to include("Try another email address or password.")
+      expect(flash[:alert]).to eq("Try another email address or password.")
     end
 
     it "does not sign in deactivated user" do

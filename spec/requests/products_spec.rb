@@ -85,8 +85,7 @@ RSpec.describe "Products", type: :request do
       )
 
       expect(response).to redirect_to(collection_product_path(collection, Product.last))
-      follow_redirect!
-      expect(response.body).to include("Denim Vest (PRODUCT-99) has been created.")
+      expect(flash[:notice]).to eq("Denim Vest (PRODUCT-99) has been created.")
     end
 
     it "ignores blank bill of material rows" do
@@ -185,8 +184,7 @@ RSpec.describe "Products", type: :request do
       )
 
       expect(response).to redirect_to(collection_product_path(collection, product))
-      follow_redirect!
-      expect(response.body).to include("Denim Vest (PRODUCT-99) has been updated.")
+      expect(flash[:notice]).to eq("Denim Vest (PRODUCT-99) has been updated.")
     end
 
     it "ignores collection change" do
@@ -224,10 +222,7 @@ RSpec.describe "Products", type: :request do
       end.to change(Product, :count).by(-1)
       expect(response).to redirect_to(collection_path(collection))
       expect(response).to have_http_status(:see_other)
-
-      follow_redirect!
-
-      expect(response.body).to include("Denim Jacket (#{product.sku}) has been deleted.")
+      expect(flash[:notice]).to eq("Denim Jacket (#{product.sku}) has been deleted.")
     end
 
     it "does show alert message if destroy fails" do
@@ -240,10 +235,7 @@ RSpec.describe "Products", type: :request do
 
       expect(response).to redirect_to(collection_path(collection))
       expect(response).to have_http_status(:see_other)
-
-      follow_redirect!
-
-      expect(response.body).to include("Cannot be deleted because I want to")
+      expect(flash[:alert]).to eq("Cannot be deleted because I want to")
     end
   end
 end

@@ -58,8 +58,7 @@ RSpec.describe "Collections", type: :request do
       expect(Collection.last).to have_attributes(name: "Sphinx", code: "23", edition: "S/S 2023")
 
       expect(response).to redirect_to(collection_path(Collection.last))
-      follow_redirect!
-      expect(response.body).to include("S/S 2023 Sphinx has been created.")
+      expect(flash[:notice]).to eq("S/S 2023 Sphinx has been created.")
     end
 
     it "renders form again when invalid" do
@@ -90,8 +89,7 @@ RSpec.describe "Collections", type: :request do
       expect(collection.reload).to have_attributes(name: "Babel", code: "1", edition: "Drop 01")
 
       expect(response).to redirect_to(collection_path(collection))
-      follow_redirect!
-      expect(response.body).to include("Drop 01 Babel has been updated.")
+      expect(flash[:notice]).to eq("Drop 01 Babel has been updated.")
     end
 
     it "renders form again when invalid" do
@@ -109,10 +107,7 @@ RSpec.describe "Collections", type: :request do
       end.to change(Collection, :count).by(-1)
       expect(response).to redirect_to(collections_path)
       expect(response).to have_http_status(:see_other)
-
-      follow_redirect!
-
-      expect(response.body).to include("Fall/Winter 2019 Larry has been deleted.")
+      expect(flash[:notice]).to eq("Fall/Winter 2019 Larry has been deleted.")
     end
 
     it "shows alert if destroy fails" do
@@ -125,8 +120,7 @@ RSpec.describe "Collections", type: :request do
 
       expect(response).to redirect_to(collection_path(collection))
       expect(response).to have_http_status(:see_other)
-      follow_redirect!
-      expect(response.body).to include("Cannot be deleted because I want to")
+      expect(flash[:alert]).to eq("Cannot be deleted because I want to")
     end
   end
 end

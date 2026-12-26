@@ -41,8 +41,7 @@ RSpec.describe "Settings", type: :request do
       expect(Setting.instance.brand_logo.filename.to_s).to eq "logo.png"
 
       expect(response).to redirect_to(edit_settings_path)
-      follow_redirect!
-      expect(response.body).to include("Settings have been saved.")
+      expect(flash[:notice]).to eq("Settings have been saved.")
     end
 
     it "rerenders form with invalid setting" do
